@@ -56,6 +56,18 @@ const MAPS_URL = missing(C.MAPS_URL)
 
 if (PRODUCTS.length !== 20) console.warn('⚠ Số sản phẩm hiện là', PRODUCTS.length, '(yêu cầu 20)');
 
+// Google Search Console + Cloudflare Web Analytics (config.js). Chấp nhận dán cả thẻ hoặc chỉ mã; mã sai dạng thì bỏ qua.
+const GSC_CODE = missing(C.GSC_VERIFICATION) ? '' : ((String(C.GSC_VERIFICATION).match(/content=["']([^"']+)["']/) || [, String(C.GSC_VERIFICATION)])[1].trim());
+const CF_TOKEN = missing(C.CF_ANALYTICS_TOKEN) ? '' : ((String(C.CF_ANALYTICS_TOKEN).match(/"token"\s*:\s*"([^"]+)"/) || [, String(C.CF_ANALYTICS_TOKEN)])[1].trim());
+const GSC_OK = /^[A-Za-z0-9_-]{20,80}$/.test(GSC_CODE);
+const ANALYTICS_ON = /^[a-f0-9]{32}$/.test(CF_TOKEN);
+if (GSC_CODE && !GSC_OK) console.warn('⚠ Mã Search Console sai dạng, bỏ qua:', GSC_CODE);
+if (CF_TOKEN && !ANALYTICS_ON) console.warn('⚠ Token Cloudflare Web Analytics sai dạng, bỏ qua:', CF_TOKEN);
+if (!GSC_OK) HIDDEN.push('Thẻ xác minh Google Search Console (chờ mã)');
+if (!ANALYTICS_ON) HIDDEN.push('Cloudflare Web Analytics (chờ token)');
+const ANALYTICS_TAGS = (GSC_OK ? `<meta name="google-site-verification" content="${GSC_CODE}">\n` : '')
+  + (ANALYTICS_ON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CF_TOKEN}"}'></script>\n` : '');
+
 // Form đặt hoa đang bật hay tạm ẩn (config.js → ORDER_FORM_ENABLED)
 const FORM_ON = C.ORDER_FORM_ENABLED === true;
 
@@ -92,7 +104,7 @@ ${g.items.map(([q, a]) => `        <details class="qa reveal"><summary><h4>${esc
     </div>`).join('\n');
 
 /* ---- Chính sách (tools/content/chinh-sach.mjs) ---- */
-const POLICY = (await import('./content/chinh-sach.mjs')).default({ C, FORM_ON, WISH_ON })
+const POLICY = (await import('./content/chinh-sach.mjs')).default({ C, FORM_ON, WISH_ON, ANALYTICS_ON })
   .filter((s) => shown(`Chính sách › ${s.title}`, ...s.paras));
 const POLICY_ON = POLICY.length > 0;
 const POLICY_TOC = POLICY.length > 1
@@ -502,6 +514,7 @@ for (const pg of ALL_PAGES) {
     HOME_URL: ch.U('home'),
     LANG_SWITCH: `      <details class="lang"><summary class="lang__btn" aria-label="${esc(ch.T.lang_label)}: ${LANG_NAMES[pg.lang]}">${esc(ch.T.lang_cur)}<svg aria-hidden="true"><use href="#i-arrow"/></svg></summary><ul class="lang__list">${langLinks(pg)}</ul></details>`,
     HREFLANG: hreflang(pg),
+    ANALYTICS: ANALYTICS_TAGS,
     LANG_NOTE: ch.T.lang_note && !hasPlaceholder(ch.T.lang_note) ? `<p class="lang-note">${esc(ch.T.lang_note)}</p>` : '',
     PAGE: pg.key,
     ROBOTS: noindex(pg) ? 'noindex, follow' : 'index, follow, max-image-preview:large',

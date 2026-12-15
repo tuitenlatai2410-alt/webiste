@@ -34,4 +34,11 @@ window.QNF_CONFIG = {
   // Form liên hệ
   WEB3FORMS_ACCESS_KEY: '[CHƯA CÓ – Web3Forms access key]',
   TURNSTILE_SITE_KEY: '[CHƯA CÓ – Turnstile site key]',
+
+  // Google Search Console — mã xác minh "Thẻ HTML" (dán cả thẻ <meta …> hoặc chỉ phần content đều được).
+  // Không phải mật khẩu, để công khai được. Chưa có thì web không in thẻ.
+  GSC_VERIFICATION: '[CHƯA CÓ – mã xác minh Google Search Console]',
+  // Cloudflare Web Analytics — token trong đoạn mã data-cf-beacon (dán cả đoạn <script …> hoặc chỉ token).
+  // Không cookie, không thu thông tin cá nhân. Chưa có thì web không đo lượt truy cập.
+  CF_ANALYTICS_TOKEN: '[CHƯA CÓ – token Cloudflare Web Analytics]',
 };
