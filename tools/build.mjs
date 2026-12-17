@@ -328,7 +328,7 @@ const HOME_STORIES = POSTS.length >= 2 ? `<section class="section stories" aria-
 </section>
 ` : '';
 
-/* ---- Trang chủ: nhóm sản phẩm + lưới mẫu đang có (ảnh nền trắng, theo thứ tự trong products.js) ---- */
+/* ---- Trang chủ: nhóm sản phẩm + lưới mẫu đang có (ảnh chụp gốc, theo thứ tự trong products.js) ---- */
 const cardSizes = 'sizes="(min-width:1024px) 290px, 46vw"';
 const pimg = (p) => img(p.images[0], `${p.name}: ${p.look || ''}`, false).replace('sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"', cardSizes);
 const CATS = [
