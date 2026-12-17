@@ -682,3 +682,22 @@ a.footer__row:hover span{text-decoration:underline;text-underline-offset:3px}
 .stories .label{display:none}
 .mband>img{object-position:30% 75%}
 @media (min-width:768px){.mband::before{background:linear-gradient(270deg,rgba(246,243,240,.95) 0%,rgba(246,243,240,.82) 40%,rgba(246,243,240,0) 68%)}.mband__txt{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.mband__txt p{margin-left:auto}}
+
+/* Trang riêng từng mẫu (/san-pham/sp-XX/) — phẳng, nền trắng, ảnh nguyên bó */
+.sp-page__grid{display:grid;gap:24px}
+.sp-page__img{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sp-page__img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff}
+.sp-page__title{margin:6px 0 14px;font:600 clamp(1.9rem,6vw,2.6rem)/1.15 var(--serif);color:var(--black)}
+.sp-page__lead{font-size:1.05rem;line-height:1.65;color:var(--black)}
+.sp-page__dl{margin:20px 0;border-top:1px solid var(--line)}
+.sp-page__dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sp-page__dl dt{font-weight:600;color:var(--sage-ink)}
+.sp-page__dl a{color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
+.sp-page__look{color:var(--gray-700);font-size:.95rem}
+.sp-page__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sp-page__note{margin-top:14px;font-size:.92rem;color:var(--gray-700)}
+.sp-page__note a{color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
+.sp-rel{padding-top:8px}
+@media (min-width:768px){.sp-rel__grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px){.sp-page__grid{grid-template-columns:minmax(0,560px) 1fr;gap:48px;align-items:start}.sp-page__info{padding-top:12px}}
+.pm__page{display:inline-block;margin-top:8px;font-size:.92rem;color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}

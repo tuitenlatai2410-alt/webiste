@@ -251,7 +251,7 @@ const PRODUCT_CARDS = PRODUCTS.map((p, i) => {
     ? `\n        <button type="button" class="pcard__wish" data-wish="${p.id}" aria-pressed="false" aria-label="Lưu “${esc(p.name)}” vào mẫu yêu thích"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>`
     : '';
   return `      <li class="pcard" id="${p.id}" ${data}>
-        <a class="pcard__link" href="#${p.id}">
+        <a class="pcard__link" href="${real ? `/san-pham/${p.id}/` : `#${p.id}`}">
           <div class="pcard__media">${media}</div>
           <span class="pcard__id" aria-hidden="true">${p.id.toUpperCase().replace('SP-', 'SP ')}</span>
           <div class="pcard__info"><h2 class="pcard__name">${esc(p.name)}</h2>${real && !missing(p.size) ? `<p class="pcard__size">${esc(p.size)}</p>` : ''}<p class="pcard__price">Liên hệ báo giá</p></div>
@@ -341,11 +341,92 @@ const CATS = [
 const HOME_FEATURED = REAL.length >= 5 ? `<section class="section mtiles" aria-labelledby="featured-title">
   <div class="wrap">
     <div class="mtiles__head reveal"><h2 id="featured-title" class="mtiles__t">Mẫu đang có</h2><a class="mlink" href="/san-pham/">Xem tất cả ${REAL.length} mẫu</a></div>
-    <ul class="mtiles__grid">${REAL.slice(0, 5).map((p) => `<li class="reveal"><a class="mtile" href="/san-pham/#${p.id}"><span class="mtile__img">${pimg(p).replace(cardSizes, 'sizes="(min-width:1024px) 230px, 46vw"')}</span><span class="mtile__t">${esc(p.name)}</span><span class="mtile__p">Liên hệ báo giá</span></a></li>`).join('')}</ul>
+    <ul class="mtiles__grid">${REAL.slice(0, 5).map((p) => `<li class="reveal"><a class="mtile" href="/san-pham/${p.id}/"><span class="mtile__img">${pimg(p).replace(cardSizes, 'sizes="(min-width:1024px) 230px, 46vw"')}</span><span class="mtile__t">${esc(p.name)}</span><span class="mtile__p">Liên hệ báo giá</span></a></li>`).join('')}</ul>
   </div>
 </section>
 ` : '';
 const HERO_P = REAL.find((p) => p.id === 'sp-14') || REAL[0];
+
+/* ---- Trang riêng từng mẫu: /san-pham/sp-01/ … (URL theo mã, đổi tên mẫu không hỏng link) ---- */
+const listVi = (xs) => xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' và ' + xs[xs.length - 1];
+const kindOf = (p) => /^Túi\s/.test(p.name) ? 'túi hoa sáp' : 'bó hoa sáp';
+const occNames = (p) => (p.occasions || []).filter((k) => OCC[k]).map((k) => OCC[k]);
+// Đoạn trả lời ngắn đầu trang — chỉ ghép từ dữ liệu thật trong products.js
+const productLead = (p) => {
+  const occ = occNames(p);
+  return `${p.name} là ${kindOf(p)} gồm ${listVi(p.flowers || [])}, tông ${listVi(p.colors || [])}`
+    + (occ.length ? `, hợp tặng dịp ${listVi(occ)}` : '') + `. Mẫu do Quỳnh Như Florist làm tại Thủ Dầu Một, nhắn Zalo ${C.PHONE_DISPLAY} để hỏi giá và đặt mẫu.`;
+};
+const productTitle = (p) => {
+  const full = `${p.name} – hoa sáp | ${C.SHOP_NAME}`;
+  if ([...full].length <= 60) return full;
+  const mid = `${p.name} | ${C.SHOP_NAME}`;
+  return [...mid].length <= 60 ? mid : p.name;
+};
+const productDesc = (p) => {
+  const len = (x) => [...x].length;
+  const occ = occNames(p);
+  const tail = ` Tiệm ở Thủ Dầu Một, nhắn Zalo ${C.PHONE_DISPLAY} để hỏi giá.`;
+  let head = `${cap(kindOf(p))} ${(p.flowers || []).slice(0, 3).join(', ')}, tông ${(p.colors || []).slice(0, 3).join(', ')}`
+    + (occ.length ? `, hợp dịp ${occ.map((o) => o.split(' – ')[0]).join(', ')}` : '');
+  // Thêm dần chi tiết nhìn thấy trong ảnh (look) cho tới khi đủ 120–155 ký tự
+  for (const bit of String(p.look || '').split(/,\s*/).filter((b) => [...b].length >= 10)) {
+    if (len(head + tail) + 1 >= 120) break;
+    if (head.includes(bit)) continue;
+    const next = head + (head.includes(';') ? ', ' : '; ') + bit;
+    if (len(next + '.' + tail) > 155) break;
+    head = next;
+  }
+  return head + '.' + tail;
+};
+// Mẫu liên quan: chung màu/hoa nhiều nhất
+const related = (p) => REAL.filter((q) => q.id !== p.id)
+  .map((q, i) => [q, (q.colors || []).filter((c) => (p.colors || []).includes(c)).length * 2 + (q.flowers || []).filter((f) => (p.flowers || []).includes(f)).length, i])
+  .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 4).map(([q]) => q);
+const bigImg = (p) => img(p.images[0], `${p.name}: ${p.look || ''} – Quỳnh Như Florist`, true)
+  .replace('sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"', 'sizes="(min-width:1024px) 560px, 100vw"');
+function productHTML(p) {
+  const occ = (p.occasions || []).filter((k) => OCC[k]);
+  const rows = [
+    ['Kiểu', kieuOf(p).map((k) => KIEU_LABEL[k]).join(', ')],
+    ['Loại hoa', cap(listVi(p.flowers || []))],
+    ['Màu', cap(listVi(p.colors || []))],
+    ['Dịp', occ.map((k) => `<a href="/san-pham/?dip=${k}">${esc(OCC[k])}</a>`).join(', '), true],
+    ...(missing(p.size) ? [] : [['Kích thước', p.size]]),
+    ['Giá', 'Liên hệ báo giá'],
+  ].filter(([, v]) => v);
+  const wish = WISH_ON ? ` <button type="button" class="btn btn--line sp-page__wish" data-wish="${p.id}" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg>Lưu vào yêu thích</button>` : '';
+  return `<article class="section sp-page page-first" aria-labelledby="sp-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/san-pham/">Sản phẩm</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
+    <div class="sp-page__grid">
+      <figure class="sp-page__img">${bigImg(p)}</figure>
+      <div class="sp-page__info">
+        <p class="label">${p.id.toUpperCase().replace('SP-', 'MẪU ')}</p>
+        <h1 id="sp-title" class="sp-page__title">${esc(p.name)}</h1>
+        <p class="sp-page__lead">${esc(productLead(p))}</p>
+        <dl class="sp-page__dl">
+${rows.map(([k, v, raw]) => `          <div><dt>${k}</dt><dd>${raw ? v : esc(v)}</dd></div>`).join('\n')}
+        </dl>
+        ${p.look ? `<p class="sp-page__look">Trong ảnh: ${esc(p.look)}.</p>` : ''}
+        <p class="sp-page__cta"><a class="btn btn--pink" href="{{ZALO_URL}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Nhắn Zalo hỏi mẫu này</a>${wish}</p>
+        <p class="sp-page__note">Khi nhắn, bạn gửi mã <strong>${p.id.toUpperCase()}</strong> để tiệm biết đúng mẫu. Cách đặt hoa: xem <a href="/tro-giup/">Trợ giúp</a>.</p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="section mtiles sp-rel" aria-labelledby="rel-title">
+  <div class="wrap">
+    <div class="mtiles__head"><h2 id="rel-title" class="mtiles__t">Mẫu cùng tông</h2><a class="mlink" href="/san-pham/">Xem tất cả ${REAL.length} mẫu</a></div>
+    <ul class="mtiles__grid sp-rel__grid">${related(p).map((q) => `<li class="reveal"><a class="mtile" href="/san-pham/${q.id}/"><span class="mtile__img">${pimg(q).replace(cardSizes, 'sizes="(min-width:1024px) 270px, 46vw"')}</span><span class="mtile__t">${esc(q.name)}</span><span class="mtile__p">Liên hệ báo giá</span></a></li>`).join('')}</ul>
+  </div>
+</section>
+`;
+}
+const PRODUCT_PAGES = HAS_REAL_PRODUCTS ? REAL.map((p) => ({
+  key: 'sp-' + p.id, path: `san-pham/${p.id}/`, lang: 'vi', name: p.name, navKey: 'san-pham', parent: ['Sản phẩm', 'san-pham/'],
+  title: productTitle(p), desc: productDesc(p), content: productHTML(p), product: p,
+})) : [];
 
 /* ---- Các trang (tiêu đề, mô tả lấy từ tools/i18n/<lang>.json) ---- */
 const PAGE_DEFS = [
@@ -371,7 +452,7 @@ const BLOG_PAGES = BLOG_ON ? [
   { key: 'blog', path: 'blog/', lang: 'vi', name: 'Câu chuyện từ tiệm', title: 'Câu chuyện từ tiệm hoa sáp – Quỳnh Như Florist', desc: 'Câu chuyện từ tiệm hoa sáp Quỳnh Như Florist tại Thủ Dầu Một: cận cảnh từng mẫu hoa sáp thật, cách phối màu, cách gói và cách đặt mẫu tương tự.', content: BLOG_LIST },
   ...POSTS.map((p) => ({ key: 'blog-' + p.slug, path: `blog/${p.slug}/`, lang: 'vi', name: p.title, title: p.title, desc: p.desc, content: postHTML(p), post: p })),
 ] : [];
-const PAGES_BY_LANG = { vi: [...mkPages('vi', PAGE_DEFS), ...BLOG_PAGES], en: mkPages('en', PAGE_DEFS_EN) };
+const PAGES_BY_LANG = { vi: [...mkPages('vi', PAGE_DEFS), ...PRODUCT_PAGES, ...BLOG_PAGES], en: mkPages('en', PAGE_DEFS_EN) };
 const PAGES = PAGES_BY_LANG.vi;
 const ALL_PAGES = LANGS.flatMap((L) => PAGES_BY_LANG[L]);
 const VI_PATH = { feedback: 'feedback/', ...Object.fromEntries(PAGE_DEFS.map((d) => [d.key, d.path])) };
@@ -420,7 +501,8 @@ const website = { '@type': 'WebSite', '@id': CANONICAL + '#website', url: CANONI
 function jsonld(pg) {
   const url = CANONICAL + pg.path;
   const crumbs = [{ '@type': 'ListItem', position: 1, name: I18N[pg.lang].nav_home, item: CANONICAL + (pg.lang === 'vi' ? '' : pg.lang + '/') }];
-  if (pg.key !== 'home') crumbs.push({ '@type': 'ListItem', position: 2, name: pg.name, item: url });
+  if (pg.parent) crumbs.push({ '@type': 'ListItem', position: 2, name: pg.parent[0], item: CANONICAL + pg.parent[1] });
+  if (pg.key !== 'home') crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: pg.name, item: url });
   const pageType = { 'gioi-thieu': 'AboutPage', 'lien-he': 'ContactPage' }[pg.key] || 'WebPage';
   const graph = [
     florist, website,
@@ -433,6 +515,15 @@ function jsonld(pg) {
     author: { '@id': CANONICAL + '#florist' }, publisher: { '@id': CANONICAL + '#florist' },
     ...(pg.post.date ? { datePublished: pg.post.date } : {}),
   });
+  // Sản phẩm: chưa có giá nên không có offers (không đủ điều kiện kết quả nhiều định dạng, nhưng giúp Google hiểu trang)
+  if (pg.product) { const p = pg.product; graph.push({
+    '@type': 'Product', '@id': url + '#product', name: p.name, url, sku: p.id.toUpperCase(),
+    description: productLead(p),
+    image: [800, 1200].filter((w) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.images[0]}-${w}.webp`))).map((w) => `${SITE}/assets/img/products/${p.images[0]}-${w}.webp`),
+    category: cap(kindOf(p)), color: (p.colors || []).join(', '), material: 'Hoa sáp',
+    brand: { '@type': 'Brand', name: C.SHOP_NAME }, manufacturer: { '@id': CANONICAL + '#florist' },
+    mainEntityOfPage: { '@id': url + '#webpage' },
+  }); }
   // FAQPage chỉ gồm các câu đang hiện trên trang
   if (pg.key === 'tro-giup' && FAQ.length) graph.push({
     '@type': 'FAQPage', '@id': url + '#faq',
@@ -442,7 +533,7 @@ function jsonld(pg) {
   if (pg.key === 'san-pham' && REAL.length) graph.push({
     '@type': 'ItemList', '@id': url + '#danh-sach', name: 'Sản phẩm – Quỳnh Như Florist',
     numberOfItems: REAL.length,
-    itemListElement: REAL.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: url + '#' + p.id })),
+    itemListElement: REAL.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${CANONICAL}san-pham/${p.id}/` })),
   });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
@@ -520,7 +611,7 @@ for (const pg of ALL_PAGES) {
     ROBOTS: noindex(pg) ? 'noindex, follow' : 'index, follow, max-image-preview:large',
     TITLE: esc(pg.title), DESC: esc(pg.desc), CANONICAL: CANONICAL + pg.path,
     JSONLD: jsonld(pg),
-    NAV_ITEMS: ch.navItems(pg.key),
+    NAV_ITEMS: ch.navItems(pg.navKey || pg.key),
     // Trang chủ: CSS phần dưới tải sau (hero nằm trong CSS quan trọng); trang con: tải ngay để không nháy giao diện
     STYLE_LINK: pg.key === 'home' ? STYLE_ASYNC : STYLE_BLOCK,
     HERO_PRELOAD: pg.key === 'home' ? `<link rel="preload" as="image" imagesrcset="${HERO_SRCSET}" imagesizes="${HERO_SIZES}" fetchpriority="high">

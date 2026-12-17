@@ -790,6 +790,8 @@
     // Kích thước chưa có (chữ giữ chỗ) thì không hiện
     $('#pm-size').textContent = p.images && p.images.length && !missing(p.size) ? p.size : '';
     $('#pm-desc').textContent = p.desc || '';
+    var pp = $('#pm-page');
+    if (pp) { var hasPage = !!(p.images && p.images.length); pp.hidden = !hasPage; if (hasPage) pp.href = '/san-pham/' + p.id + '/'; }
     var pw = $('#pm-wish');
     if (pw) {
       var canWish = !!$('#wish') && p.images && p.images.length;

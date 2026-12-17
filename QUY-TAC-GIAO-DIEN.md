@@ -44,3 +44,9 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
   - ghi vào `MISSING-INFO.md` mục "Phản hồi khách": ngày, kênh, nội dung
   - sửa đúng chỗ khách nói
 - **Không có phản hồi:** giữ nguyên giao diện, câu chữ và hình ảnh đang dùng.
+
+## Trang riêng từng mẫu (17/12)
+- Mỗi mẫu thật có trang `/san-pham/sp-XX/` (URL theo mã, đổi tên mẫu không hỏng link). Build tự tạo từ `assets/js/products.js`.
+- Nội dung chỉ ghép từ dữ liệu thật: tên, loại hoa, màu, dịp, mô tả ảnh (`look`). Kích thước còn `[CHƯA CÓ` thì tự ẩn; có rồi tự hiện.
+- Ở /san-pham bấm thẻ vẫn mở popup như cũ; popup có link "Xem trang riêng của mẫu". Thẻ "Mẫu đang có" ở trang chủ trỏ thẳng trang riêng.
+- Đoạn mở đầu ngắn ngay dưới tên mẫu là đoạn để Google/AI trích — giữ dạng "Tên mẫu là … gồm … tông …".
