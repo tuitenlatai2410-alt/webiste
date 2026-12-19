@@ -230,9 +230,12 @@ const otherLangs = LANGS.filter((x) => x !== L);
 return { T, U, UBAR, NAV_UTIL, navItems, MEGA_PANELS, WISH_BTN, WISH_PANEL, FOOT_MENU, FOOT_HOURS, CONTACT_HOURS };
 }
 
+/* ---- Mã phiên bản ảnh sản phẩm: /assets/* cache 1 năm, nên gắn ?v=<mã> để khách thấy ảnh mới khi đổi ảnh ---- */
+const IMG_DIR = path.join(ROOT, 'assets/img/products');
+const IMGV = (() => { const h = crypto.createHash('md5'); for (const f of fs.readdirSync(IMG_DIR).sort()) h.update(f).update(fs.readFileSync(path.join(IMG_DIR, f))); return h.digest('hex').slice(0, 8); })();
 /* ---- Ô sản phẩm (HTML thật để Google index) ---- */
 const img = (name, alt, eager) =>
-  `<img src="/assets/img/products/${name}-800.webp" srcset="${[400, 800, 1200].filter((w) => fs.existsSync(path.join(ROOT, `assets/img/products/${name}-${w}.webp`))).map((w) => `/assets/img/products/${name}-${w}.webp ${w}w`).join(', ')}" sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="800" height="1000" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img src="/assets/img/products/${name}-800.webp?v=${IMGV}" srcset="${[400, 800, 1200].filter((w) => fs.existsSync(path.join(ROOT, `assets/img/products/${name}-${w}.webp`))).map((w) => `/assets/img/products/${name}-${w}.webp?v=${IMGV} ${w}w`).join(', ')}" sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="800" height="1000" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 for (const p of REAL) if (missing(p.size)) HIDDEN.push(`Sản phẩm ${p.id.toUpperCase()}: kích thước (tên "${p.name}" là tên tạm)`);
 const PRODUCT_CARDS = PRODUCTS.map((p, i) => {
   // Mẫu tham khảo (chưa có ảnh thật): không hiện kích thước, không có nút tim
@@ -519,7 +522,7 @@ function jsonld(pg) {
   if (pg.product) { const p = pg.product; graph.push({
     '@type': 'Product', '@id': url + '#product', name: p.name, url, sku: p.id.toUpperCase(),
     description: productLead(p),
-    image: [800, 1200].filter((w) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.images[0]}-${w}.webp`))).map((w) => `${SITE}/assets/img/products/${p.images[0]}-${w}.webp`),
+    image: [800, 1200].filter((w) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.images[0]}-${w}.webp`))).map((w) => `${SITE}/assets/img/products/${p.images[0]}-${w}.webp?v=${IMGV}`),
     category: cap(kindOf(p)), color: (p.colors || []).join(', '), material: 'Hoa sáp',
     brand: { '@type': 'Brand', name: C.SHOP_NAME }, manufacturer: { '@id': CANONICAL + '#florist' },
     mainEntityOfPage: { '@id': url + '#webpage' },
@@ -606,6 +609,7 @@ for (const pg of ALL_PAGES) {
     LANG_SWITCH: `      <details class="lang"><summary class="lang__btn" aria-label="${esc(ch.T.lang_label)}: ${LANG_NAMES[pg.lang]}">${esc(ch.T.lang_cur)}<svg aria-hidden="true"><use href="#i-arrow"/></svg></summary><ul class="lang__list">${langLinks(pg)}</ul></details>`,
     HREFLANG: hreflang(pg),
     ANALYTICS: ANALYTICS_TAGS,
+    IMGV,
     LANG_NOTE: ch.T.lang_note && !hasPlaceholder(ch.T.lang_note) ? `<p class="lang-note">${esc(ch.T.lang_note)}</p>` : '',
     PAGE: pg.key,
     ROBOTS: noindex(pg) ? 'noindex, follow' : 'index, follow, max-image-preview:large',

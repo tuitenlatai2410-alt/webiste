@@ -13,7 +13,7 @@ Chốt ngày 19/11/2026. Giữ lâu dài. Chỉ đổi khi có lý do từ khác
 | Phông chữ | 2 họ: Cormorant Garamond (tiêu đề), Be Vietnam Pro (chữ thường). Không thêm họ thứ ba |
 | Bố cục | Phần đầu trang chủ giữ như cũ (chủ web chốt 19/11/2026): bó hoa xanh tách nền giữa, chữ QUYNH NHU FLORIST mờ phía sau, "Tiệm hoa sáp nhỏ" góc trái, ghi chú góc phải, mũi tên và chấm chuyển mẫu. Bên dưới theo phong cách tối giản: 3 hàng ảnh thật 01·02·03, 5 ô mẫu, blog, băng ảnh cuối trang. Trang Sản phẩm: lưới thẻ ảnh nền trắng 4:5, bấm vào mở ảnh lớn thấy trọn bó |
 | Hiệu ứng | Các khối hiện mượt khi kéo trang; phần đầu trang chuyển mẫu chậm 6 giây như cũ. Không lắc, không nổi lên xuống, không cánh hoa rơi. Máy bật giảm chuyển động: tắt hiệu ứng |
-| Ảnh | Chỉ ảnh thật trong Drive "Hình hoa" do tiệm làm. Ảnh sản phẩm dùng ảnh chụp gốc (không tách nền, chủ web chốt 17/12), cắt khung 4:5; ảnh blog giữ khung cảnh thật. Che thiệp, lời nhắn, mặt người, biển số |
+| Ảnh | Chỉ ảnh thật trong Drive "Hình hoa" do tiệm làm. Ảnh sản phẩm dùng ảnh chụp gốc (không tách nền, chủ web chốt 17/12), cắt khung 4:5, để nguyên thiệp/lời chúc trên ảnh (chủ web chốt 19/12: không cần làm mờ); ảnh blog giữ khung cảnh thật. |
 | Giọng viết | Ngắn, thật, nói đúng điều khách cần: mẫu gì, đặt trước bao lâu, nhận ở đâu, nhắn ai. Không hoa mỹ, không tự khen, không hứa điều tiệm chưa xác nhận |
 
 ## 2. Phần ĐƯỢC THAY ĐỔI

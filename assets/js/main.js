@@ -287,7 +287,9 @@
       desc: '', images: [], video: '',
     };
   }
-  function imgPath(name, w) { return '/assets/img/products/' + name + '-' + w + '.webp'; }
+  // Mã phiên bản bộ ảnh sản phẩm (build ghi vào <meta name="qnf-imgv">): đổi ảnh thì đổi mã, trình duyệt tải ảnh mới
+  var IMGV = (function () { var m = doc.querySelector('meta[name="qnf-imgv"]'); return m ? '?v=' + m.content : ''; })();
+  function imgPath(name, w) { return '/assets/img/products/' + name + '-' + w + '.webp' + IMGV; }
   function imgTag(p, name, alt, sizes, lazy) {
     return '<img src="' + imgPath(name, 800) + '" srcset="' + imgPath(name, 400) + ' 400w, ' + imgPath(name, 800) + ' 800w, ' + imgPath(name, 1200) + ' 1200w" sizes="' + sizes + '" width="800" height="1000" alt="' + alt + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
   }
