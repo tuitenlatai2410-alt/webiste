@@ -86,7 +86,7 @@ Mẫu sẵn: `tools/posts/_MAU-cau-chuyen-cua-tiem.json.txt`.
 (Ghi ngày · kênh · nội dung. Đánh giá lại mỗi tuần, lần đầu 26/11/2026 — xem QUY-TAC-GIAO-DIEN.md mục 4.)
 
 ## Search Console + Cloudflare Web Analytics (chủ tiệm chọn 15/12)
-- [CHƯA CÓ – mã xác minh Google Search Console] → dán vào `GSC_VERIFICATION` trong assets/js/config.js (dán nguyên thẻ `<meta …>` cũng được).
+- ✓ Mã xác minh Google Search Console: đã gắn 22/12.
 - [CHƯA CÓ – token Cloudflare Web Analytics] → dán vào `CF_ANALYTICS_TOKEN` trong assets/js/config.js (dán nguyên đoạn `<script …>` cũng được).
 - Có token thì mục "Bảo mật dữ liệu" ở trang Chính sách tự đổi sang câu nói rõ web dùng Cloudflare Web Analytics (không cookie).
 - Sau khi đẩy lên: bấm "Xác minh" trong Search Console, rồi gửi `sitemap.xml`.
