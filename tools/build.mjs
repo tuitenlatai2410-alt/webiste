@@ -406,7 +406,8 @@ function orderHTML(p) {
           <label><input type="radio" name="how" value="pickup" checked> Nhận tại tiệm (Phú Lợi)</label>
           <label><input type="radio" name="how" value="ship"> Nhờ tiệm giao</label>
         </fieldset>
-        <div class="field field--full" data-ship hidden><label for="o-area">Giao đến khu vực nào?</label><input id="o-area" name="area" type="text" maxlength="120" placeholder="Ví dụ: phường Phú Hòa, Thủ Dầu Một"><p class="field__hint">Tiệm giao trong khu vực Bình Dương cũ. Chỉ cần phường hoặc khu vực, tiệm báo phí giao qua Zalo.</p></div>
+        <div class="field field--full" data-ship hidden><label for="o-area">Giao đến khu vực nào?</label><input id="o-area" name="area" type="text" maxlength="120" placeholder="Ví dụ: phường Phú Hòa, Thủ Dầu Một"><p class="field__hint">Tiệm giao trong khu vực Bình Dương cũ. 5 km đầu miễn phí, mỗi km tiếp theo 4.000đ.</p></div>
+        <div class="field field--full" data-ship hidden><label for="o-km">Khoảng cách từ tiệm (km, nếu biết)</label><input id="o-km" name="km" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Ví dụ: 8"><p class="field__hint" data-fee></p><p class="sp-order__maps"><a href="{{MAPS_URL}}" target="_blank" rel="noopener">Xem khoảng cách trên Google Maps</a></p></div>
         <fieldset class="field field--full sp-order__how" data-ship hidden><legend>Khung giờ giao</legend>
           <label><input type="radio" name="slot" value="Trưa 12:30 – 13:15" checked> Trưa 12:30 – 13:15</label>
           <label><input type="radio" name="slot" value="Tối 18:30 – 23:00"> Tối 18:30 – 23:00</label>

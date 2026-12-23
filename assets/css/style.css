@@ -733,3 +733,4 @@ a.footer__row:hover span{text-decoration:underline;text-underline-offset:3px}
 .grp-how__addr a,.sp-page__grp a{color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
 .sp-page__grp{margin-top:14px;font-size:.92rem}
 .grp__h2+.mtiles__grid{margin-top:16px}
+.sp-order__maps{margin-top:6px;font-size:.86rem}.sp-order__maps a{color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}

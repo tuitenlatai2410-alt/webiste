@@ -56,3 +56,4 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 - Trang từng mẫu có khung "Đặt mẫu này qua Zalo": web chỉ soạn tin nhắn trên máy khách, chép vào bộ nhớ rồi mở Zalo; không lưu, không gửi dữ liệu. Chưa có giá nên tin nhắn nhờ tiệm báo giá.
 - Trang nhóm /hoa-sap/ (hub "Hoa sáp Thủ Dầu Một") và /hoa-sap/<nhóm>/ theo màu, loại hoa, kiểu — tự sinh từ products.js, nhóm dưới 3 mẫu không tạo trang.
 - Địa chỉ đầy đủ luôn kèm "(khu vực Thủ Dầu Một – Bình Dương cũ)" (khóa addr_note trong i18n). Cách gọi ngắn: "Thủ Dầu Một – Bình Dương" (gạch ngang).
+- Phí giao (chủ tiệm báo 23/12): 5 km đầu miễn phí, mỗi km tiếp theo 4.000đ. Khung Đặt qua Zalo tạm tính theo km khách nhập, km lẻ làm tròn lên; luôn ghi "tạm tính, tiệm xác nhận khi chốt đơn".

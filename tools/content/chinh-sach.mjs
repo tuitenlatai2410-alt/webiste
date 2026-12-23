@@ -11,7 +11,7 @@ export default function policy({ C, FORM_ON, WISH_ON, ANALYTICS_ON }) {
     { id: 'giao-nhan', title: 'Giao nhận và đóng gói', paras: [
       'Bạn nhận hoa tại tiệm, hoặc nhờ tiệm giao trong khu vực Bình Dương cũ (nay thuộc TP. Hồ Chí Minh).',
       'Tiệm giao theo hai khung giờ: trưa 12:30 – 13:15 và tối 18:30 – 23:00. Tiệm không có giao hỏa tốc; đơn trong ngày được giao theo hai khung giờ này.',
-      'Phí giao tiệm báo theo khu vực khi bạn nhắn Zalo.',
+      'Phí giao tính theo khoảng cách từ tiệm: 5 km đầu miễn phí, mỗi km tiếp theo 4.000đ. Ví dụ 8 km: 12.000đ. Tiệm xác nhận phí khi chốt đơn qua Zalo.',
       'Tiệm giữ kín tên người tặng nếu bạn muốn tặng bất ngờ.',
       'Mỗi bó hoa được tiệm kiểm tra kỹ trước khi giao. Nếu nhận tại tiệm, bạn xem và xác nhận hoa trước khi mang về.',
     ] },

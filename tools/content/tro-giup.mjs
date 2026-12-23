@@ -68,7 +68,7 @@ export default function faq({ C, FORM_ON }) {
       ['Tôi nhận hoa bằng cách nào?',
         'Bạn nhận hoa tại tiệm, hoặc nhờ tiệm giao. Tiệm giao theo hai khung giờ: trưa 12:30 – 13:15 và tối 18:30 – 23:00.'],
       ['Tiệm giao hoa ở khu vực nào, phí bao nhiêu?',
-        'Tiệm giao trong khu vực Bình Dương cũ (nay thuộc TP. Hồ Chí Minh). Phí giao tiệm báo theo khu vực khi bạn nhắn Zalo.'],
+        'Tiệm giao trong khu vực Bình Dương cũ (nay thuộc TP. Hồ Chí Minh). Phí giao tính theo khoảng cách từ tiệm: 5 km đầu miễn phí, mỗi km tiếp theo 4.000đ. Ví dụ 8 km: 12.000đ. Tiệm xác nhận phí khi chốt đơn qua Zalo.'],
       ['Có giao hỏa tốc không?',
         'Tiệm không có giao hỏa tốc. Đơn trong ngày được giao theo hai khung giờ trưa 12:30 – 13:15 và tối 18:30 – 23:00.'],
       ['Tiệm có giao hoa bất ngờ, giữ kín người tặng không?',

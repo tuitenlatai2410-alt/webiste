@@ -870,6 +870,13 @@
       var area = e.area.value.trim();
       out.push('• Cách nhận: ' + (how === 'ship' ? 'nhờ tiệm giao' + (area ? ' đến ' + area : '') : 'nhận tại tiệm'));
       if (how === 'ship') out.push('• Khung giờ giao: ' + ((f.querySelector('[name=slot]:checked') || {}).value || ''));
+      var km = parseFloat(String(e.km.value).replace(',', '.')), feeEl = $('[data-fee]', f), feeTxt = '';
+      if (km > 0) {
+        var over = Math.max(0, Math.ceil(km - 5)), fee = over * 4000;
+        feeTxt = fee ? fee.toLocaleString('vi-VN').replace(/,/g, '.') + 'đ' : 'miễn phí';
+        feeEl.textContent = 'Phí giao tạm tính: ' + feeTxt + (fee ? ' (' + over + ' km sau 5 km đầu × 4.000đ)' : ' (trong 5 km đầu)') + '. Tiệm xác nhận khi chốt đơn.';
+        if (how === 'ship') out.push('• Khoảng cách khoảng ' + km + ' km, phí giao tạm tính ' + feeTxt);
+      } else feeEl.textContent = '';
       if (e.wish.value.trim()) out.push('• Lời chúc trên thiệp: "' + e.wish.value.trim() + '"');
       if (e.note.value.trim()) out.push('• Ghi chú: ' + e.note.value.trim());
       out.push('Tiệm báo giá' + (how === 'ship' ? ', phí giao' : '') + ' và xác nhận giúp mình nhé.');
