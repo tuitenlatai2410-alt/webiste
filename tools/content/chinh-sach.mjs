@@ -5,17 +5,18 @@
 export default function policy({ C, FORM_ON, WISH_ON, ANALYTICS_ON }) {
   return [
     { id: 'thanh-toan', title: 'Thanh toán', paras: [
-      '[CHƯA CÓ – cách thanh toán (chuyển khoản, tiền mặt…)]',
-      '[CHƯA CÓ – cách gửi thông tin chuyển khoản]',
-      '[CHƯA CÓ – có đặt cọc không, bao nhiêu phần trăm]',
+      'Khi chốt mẫu, bạn đặt cọc trước 50% giá trị đơn. Phần còn lại thanh toán sau khi nhận hoa.',
+      'Tiệm báo số tiền cọc và cách gửi cọc qua Zalo khi chốt mẫu.',
     ] },
     { id: 'giao-nhan', title: 'Giao nhận và đóng gói', paras: [
-      'Bạn nhận hoa tại tiệm, hoặc trao đổi thêm với tiệm về giao hoa.',
-      '[CHƯA CÓ – khu vực giao và phí giao]',
-      '[CHƯA CÓ – quy cách đóng gói khi giao]',
+      'Bạn nhận hoa tại tiệm, hoặc nhờ tiệm giao trong khu vực Bình Dương cũ (nay thuộc TP. Hồ Chí Minh).',
+      'Tiệm giao theo hai khung giờ: trưa 12:30 – 13:15 và tối 18:30 – 23:00. Tiệm không có giao hỏa tốc; đơn trong ngày được giao theo hai khung giờ này.',
+      'Phí giao tiệm báo theo khu vực khi bạn nhắn Zalo.',
+      'Tiệm giữ kín tên người tặng nếu bạn muốn tặng bất ngờ.',
+      'Mỗi bó hoa được tiệm kiểm tra kỹ trước khi giao. Nếu nhận tại tiệm, bạn xem và xác nhận hoa trước khi mang về.',
     ] },
     { id: 'doi-sua', title: 'Đổi, sửa mẫu', paras: [
-      '[CHƯA CÓ – chính sách đổi, sửa mẫu sau khi chốt]',
+      'Nếu cần chỉnh 1 – 5 bông, tiệm hỗ trợ chỉnh khi còn đủ nguyên vật liệu.',
     ] },
     { id: 'bao-mat', title: 'Bảo mật dữ liệu', paras: [
       FORM_ON

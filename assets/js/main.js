@@ -851,14 +851,14 @@
      ========================================================= */
   function initOrder() {
     var f = $('[data-order]'); if (!f) return;
-    var msg = $('.sp-order__msg', f), ship = $('[data-ship]', f), date = f.elements.date;
+    var msg = $('.sp-order__msg', f), ships = $$('[data-ship]', f), date = f.elements.date;
     var DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
     var now = new Date();
     function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     date.min = iso(now);
     function compose() {
       var e = f.elements, how = (f.querySelector('[name=how]:checked') || {}).value, out = [];
-      ship.hidden = how !== 'ship';
+      ships.forEach(function (el) { el.hidden = how !== 'ship'; });
       out.push('Chào Quỳnh Như Florist, mình muốn đặt mẫu:');
       out.push('• Mẫu: ' + f.getAttribute('data-name') + ' (' + f.getAttribute('data-code') + ')');
       var q = Math.max(1, Math.min(50, parseInt(e.qty.value, 10) || 1));
@@ -869,6 +869,7 @@
       } else out.push('• Ngày nhận: mình sẽ báo sau');
       var area = e.area.value.trim();
       out.push('• Cách nhận: ' + (how === 'ship' ? 'nhờ tiệm giao' + (area ? ' đến ' + area : '') : 'nhận tại tiệm'));
+      if (how === 'ship') out.push('• Khung giờ giao: ' + ((f.querySelector('[name=slot]:checked') || {}).value || ''));
       if (e.wish.value.trim()) out.push('• Lời chúc trên thiệp: "' + e.wish.value.trim() + '"');
       if (e.note.value.trim()) out.push('• Ghi chú: ' + e.note.value.trim());
       out.push('Tiệm báo giá' + (how === 'ship' ? ', phí giao' : '') + ' và xác nhận giúp mình nhé.');

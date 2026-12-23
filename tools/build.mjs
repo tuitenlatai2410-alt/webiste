@@ -396,17 +396,21 @@ function orderHTML(p) {
   <div class="wrap sp-order__wrap">
     <div class="sp-order__head">
       <h2 id="order-title" class="mtiles__t">Đặt mẫu này qua Zalo</h2>
-      <p>Điền vài dòng, web soạn sẵn tin nhắn cho bạn. Bấm nút để chép tin nhắn và mở Zalo của tiệm, rồi dán vào khung chat và gửi. Tiệm báo giá, phí giao (nếu có) và xác nhận lại với bạn.</p>
+      <p>Điền vài dòng, web soạn sẵn tin nhắn cho bạn. Bấm nút để chép tin nhắn và mở Zalo của tiệm, rồi dán vào khung chat và gửi. Tiệm báo giá, phí giao (nếu có) và xác nhận lại với bạn. Khi chốt mẫu, bạn cọc trước 50%, phần còn lại trả sau khi nhận hoa.</p>
     </div>
     <form class="sp-order__form" data-order data-code="${code}" data-name="${esc(p.name)}" novalidate>
       <div class="form__grid">
         <div class="field"><label for="o-qty">Số lượng</label><input id="o-qty" name="qty" type="number" inputmode="numeric" min="1" max="50" value="1"></div>
-        <div class="field"><label for="o-date">Ngày muốn nhận</label><input id="o-date" name="date" type="date"><p class="field__hint">Mẫu làm theo yêu cầu cần đặt trước 4–5 ngày.</p></div>
+        <div class="field"><label for="o-date">Ngày muốn nhận</label><input id="o-date" name="date" type="date"><p class="field__hint">Mẫu làm theo yêu cầu cần đặt trước 4–5 ngày. Không có giao hỏa tốc.</p></div>
         <fieldset class="field field--full sp-order__how"><legend>Cách nhận</legend>
           <label><input type="radio" name="how" value="pickup" checked> Nhận tại tiệm (Phú Lợi)</label>
           <label><input type="radio" name="how" value="ship"> Nhờ tiệm giao</label>
         </fieldset>
-        <div class="field field--full" data-ship hidden><label for="o-area">Giao đến khu vực nào?</label><input id="o-area" name="area" type="text" maxlength="120" placeholder="Ví dụ: phường Phú Hòa, Thủ Dầu Một"><p class="field__hint">Chỉ cần phường hoặc khu vực, tiệm báo phí giao qua Zalo.</p></div>
+        <div class="field field--full" data-ship hidden><label for="o-area">Giao đến khu vực nào?</label><input id="o-area" name="area" type="text" maxlength="120" placeholder="Ví dụ: phường Phú Hòa, Thủ Dầu Một"><p class="field__hint">Tiệm giao trong khu vực Bình Dương cũ. Chỉ cần phường hoặc khu vực, tiệm báo phí giao qua Zalo.</p></div>
+        <fieldset class="field field--full sp-order__how" data-ship hidden><legend>Khung giờ giao</legend>
+          <label><input type="radio" name="slot" value="Trưa 12:30 – 13:15" checked> Trưa 12:30 – 13:15</label>
+          <label><input type="radio" name="slot" value="Tối 18:30 – 23:00"> Tối 18:30 – 23:00</label>
+        </fieldset>
         <div class="field field--full"><label for="o-wish">Lời chúc trên thiệp (nếu có)</label><textarea id="o-wish" name="wish" maxlength="200" rows="3" placeholder="Ví dụ: Chúc mẹ luôn vui khỏe"></textarea></div>
         <div class="field field--full"><label for="o-note">Ghi chú thêm (nếu có)</label><input id="o-note" name="note" type="text" maxlength="160" placeholder="Ví dụ: đổi giấy gói màu trắng"></div>
       </div>

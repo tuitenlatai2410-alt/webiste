@@ -13,7 +13,7 @@ Các mục dưới đây đang để placeholder `[CHƯA CÓ – …]` hoặc gi
 | 7 | **Web3Forms access key** | `[CHƯA CÓ – Web3Forms access key]`. Form đặt hoa hiện **đang tạm ẩn** (`ORDER_FORM_ENABLED: false`) | `config.js` → `WEB3FORMS_ACCESS_KEY` |
 | 7b | **Cloudflare Turnstile site key** | `[CHƯA CÓ – Turnstile site key]` → ô xác minh chống bot chưa hiện (honeypot, chặn < 3 giây, giới hạn 60 giây, chặn ≥ 2 link vẫn hoạt động) | `config.js` → `TURNSTILE_SITE_KEY` |
 | 8 | **Ảnh chia sẻ mạng xã hội** (og-cover 1200×630) | Ảnh tạm do web tự tạo (nền đen, chữ hồng "Quỳnh Như Florist") | `assets/img/og-cover.jpg` |
-| 9 | **Có giao hoa tận nơi không, phạm vi giao** | Web chỉ ghi "Nhận tại tiệm hoặc trao đổi thêm về giao hoa" | Quy trình bước 4 trong `tools/index.template.html` |
+| 9 | ✓ 23/12: giao trong khu vực Bình Dương cũ, khung 12:30–13:15 và 18:30–23:00, không hỏa tốc, giữ kín người tặng, cọc 50%, chỉnh 1–5 bông. **Còn thiếu: bảng phí giao, quy cách đóng gói khi giao** | Web ghi "phí giao tiệm báo theo khu vực" | Quy trình bước 4 trong `tools/index.template.html` |
 
 ## Cần chủ web xác nhận thêm
 
