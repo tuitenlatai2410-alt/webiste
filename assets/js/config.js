@@ -40,5 +40,7 @@ window.QNF_CONFIG = {
   GSC_VERIFICATION: 'nA4VMA34YMWl-bByluD2GgbCVibs86TKgvrGZWOFFL8', // chủ tiệm gửi 22/12/2026
   // Cloudflare Web Analytics — token trong đoạn mã data-cf-beacon (dán cả đoạn <script …> hoặc chỉ token).
   // Không cookie, không thu thông tin cá nhân. Chưa có thì web không đo lượt truy cập.
+  // IndexNow (Bing, Yandex…) — khoá công khai theo chuẩn IndexNow, không phải mật khẩu. Build tự tạo tệp /<khoá>.txt
+  INDEXNOW_KEY: 'ed9dd90ee94c8c14de482816301d0982',
   CF_ANALYTICS_TOKEN: '[CHƯA CÓ – token Cloudflare Web Analytics]',
 };

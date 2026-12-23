@@ -123,3 +123,7 @@ File `_headers` đã cấu hình: cache 1 năm cho `/assets/*` (an toàn vì m�
 - **Đang noindex** (Google không ghi nhận) cho tới khi có tên miền thật và người biết tiếng Anh đọc soát. Bỏ noindex: xóa `'en'` khỏi `NOINDEX_LANGS` trong `tools/build.mjs`; khi đó build tự thêm hreflang và đưa vào sitemap.
 - Trang chưa dịch (Sản phẩm, Trợ giúp, Chính sách) thì link từ bản tiếng Anh mở bản tiếng Việt.
 - Sửa nội dung: sửa bản Việt trước, rồi sửa câu tương ứng trong `tools/pages/en/`.
+
+## Báo công cụ tìm kiếm khi có trang mới
+- **Google:** đã xác minh Search Console (22/12/2026). Google tự đọc `sitemap.xml`; trang quan trọng thì vào Search Console → Kiểm tra URL → Yêu cầu lập chỉ mục.
+- **Bing, Yandex… (IndexNow):** sau khi đẩy web lên và Cloudflare cập nhật xong, chạy `node tools/indexnow.mjs` để gửi toàn bộ URL trong sitemap. Khoá nằm ở `INDEXNOW_KEY` trong `assets/js/config.js` (khoá công khai, không phải mật khẩu).

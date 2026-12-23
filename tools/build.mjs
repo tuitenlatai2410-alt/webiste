@@ -676,6 +676,9 @@ ${ALL_PAGES.filter((pg) => !noindex(pg)).map((pg) => `  <url>
   </url>`).join('\n')}
 </urlset>
 `);
+// IndexNow: tệp khoá ở gốc web (tools/indexnow.mjs gửi danh sách URL trong sitemap)
+for (const f of fs.readdirSync(ROOT)) if (/^[a-f0-9]{32}\.txt$/.test(f) && f !== `${C.INDEXNOW_KEY}.txt`) fs.unlinkSync(path.join(ROOT, f));
+if (/^[a-f0-9]{32}$/.test(C.INDEXNOW_KEY || '')) write(`${C.INDEXNOW_KEY}.txt`, C.INDEXNOW_KEY);
 write('robots.txt', `User-agent: *
 Allow: /
 
