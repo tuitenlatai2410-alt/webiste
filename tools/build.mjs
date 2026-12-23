@@ -388,6 +388,36 @@ const related = (p) => REAL.filter((q) => q.id !== p.id)
   .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 4).map(([q]) => q);
 const bigImg = (p) => img(p.images[0], `${p.name}: ${p.look || ''} – Quỳnh Như Florist`, true)
   .replace('sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"', 'sizes="(min-width:1024px) 560px, 100vw"');
+const GROUP_ON_EARLY = (p) => { const gs = GROUP_DEFS.filter((g) => g.items.includes(p)); return gs.length ? `<p class="sp-page__grp">Xem thêm: ${gs.map((g) => `<a href="/hoa-sap/${g.sl}/">${esc(g.h)}</a>`).join(' · ')}</p>` : ''; };
+/* Khung "Đặt qua Zalo": khách điền, web soạn sẵn tin nhắn, chép vào bộ nhớ máy rồi mở Zalo. Không gửi dữ liệu đi đâu. */
+function orderHTML(p) {
+  const code = p.id.toUpperCase();
+  return `<section class="section sp-order" id="dat-mau" aria-labelledby="order-title">
+  <div class="wrap sp-order__wrap">
+    <div class="sp-order__head">
+      <h2 id="order-title" class="mtiles__t">Đặt mẫu này qua Zalo</h2>
+      <p>Điền vài dòng, web soạn sẵn tin nhắn cho bạn. Bấm nút để chép tin nhắn và mở Zalo của tiệm, rồi dán vào khung chat và gửi. Tiệm báo giá, phí giao (nếu có) và xác nhận lại với bạn.</p>
+    </div>
+    <form class="sp-order__form" data-order data-code="${code}" data-name="${esc(p.name)}" novalidate>
+      <div class="form__grid">
+        <div class="field"><label for="o-qty">Số lượng</label><input id="o-qty" name="qty" type="number" inputmode="numeric" min="1" max="50" value="1"></div>
+        <div class="field"><label for="o-date">Ngày muốn nhận</label><input id="o-date" name="date" type="date"><p class="field__hint">Mẫu làm theo yêu cầu cần đặt trước 4–5 ngày.</p></div>
+        <fieldset class="field field--full sp-order__how"><legend>Cách nhận</legend>
+          <label><input type="radio" name="how" value="pickup" checked> Nhận tại tiệm (Phú Lợi)</label>
+          <label><input type="radio" name="how" value="ship"> Nhờ tiệm giao</label>
+        </fieldset>
+        <div class="field field--full" data-ship hidden><label for="o-area">Giao đến khu vực nào?</label><input id="o-area" name="area" type="text" maxlength="120" placeholder="Ví dụ: phường Phú Hòa, Thủ Dầu Một"><p class="field__hint">Chỉ cần phường hoặc khu vực, tiệm báo phí giao qua Zalo.</p></div>
+        <div class="field field--full"><label for="o-wish">Lời chúc trên thiệp (nếu có)</label><textarea id="o-wish" name="wish" maxlength="200" rows="3" placeholder="Ví dụ: Chúc mẹ luôn vui khỏe"></textarea></div>
+        <div class="field field--full"><label for="o-note">Ghi chú thêm (nếu có)</label><input id="o-note" name="note" type="text" maxlength="160" placeholder="Ví dụ: đổi giấy gói màu trắng"></div>
+      </div>
+      <p class="sp-order__lbl">Tin nhắn sẽ gửi</p>
+      <pre class="sp-order__msg" aria-live="polite"></pre>
+      <p class="sp-order__cta"><a class="btn btn--pink" data-order-go href="{{ZALO_URL}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Chép tin nhắn và mở Zalo</a></p>
+      <p class="sp-order__note">Thông tin bạn điền chỉ nằm trên máy bạn, web không lưu và không gửi đi. Nếu Zalo không tự dán, bạn nhấn giữ khung chat và chọn Dán. Hoặc gọi ${C.PHONE_DISPLAY}.</p>
+    </form>
+  </div>
+</section>`;
+}
 function productHTML(p) {
   const occ = (p.occasions || []).filter((k) => OCC[k]);
   const rows = [
@@ -412,12 +442,14 @@ function productHTML(p) {
 ${rows.map(([k, v, raw]) => `          <div><dt>${k}</dt><dd>${raw ? v : esc(v)}</dd></div>`).join('\n')}
         </dl>
         ${p.look ? `<p class="sp-page__look">Trong ảnh: ${esc(p.look)}.</p>` : ''}
-        <p class="sp-page__cta"><a class="btn btn--pink" href="{{ZALO_URL}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Nhắn Zalo hỏi mẫu này</a>${wish}</p>
+        <p class="sp-page__cta"><a class="btn btn--pink" href="#dat-mau"><svg aria-hidden="true"><use href="#i-chat"/></svg>Đặt mẫu này qua Zalo</a>${wish}</p>
+        ${GROUP_ON_EARLY(p)}
         <p class="sp-page__note">Khi nhắn, bạn gửi mã <strong>${p.id.toUpperCase()}</strong> để tiệm biết đúng mẫu. Cách đặt hoa: xem <a href="/tro-giup/">Trợ giúp</a>.</p>
       </div>
     </div>
   </div>
 </article>
+${orderHTML(p)}
 <section class="section mtiles sp-rel" aria-labelledby="rel-title">
   <div class="wrap">
     <div class="mtiles__head"><h2 id="rel-title" class="mtiles__t">Mẫu cùng tông</h2><a class="mlink" href="/san-pham/">Xem tất cả ${REAL.length} mẫu</a></div>
@@ -426,11 +458,78 @@ ${rows.map(([k, v, raw]) => `          <div><dt>${k}</dt><dd>${raw ? v : esc(v)}
 </section>
 `;
 }
+
+/* ---- Trang theo nhóm /hoa-sap/... (màu, loại hoa, kiểu) — chỉ ghép từ dữ liệu thật, nhóm có ít nhất 3 mẫu ---- */
+const GROUP_DEFS = [
+  ...[['hồng', 'mau-hong'], ['trắng', 'mau-trang'], ['xanh dương', 'mau-xanh-duong'], ['vàng', 'mau-vang']]
+    .map(([c, sl]) => ({ sl, h: `Hoa sáp màu ${c}`, short: `Màu ${c}`, of: `tông ${c}`, test: (p) => (p.colors || []).includes(c) })),
+  ...[['hoa hồng', 'hoa-hong'], ['hoa ly', 'hoa-ly'], ['cẩm tú cầu', 'cam-tu-cau'], ['cẩm chướng', 'cam-chuong']]
+    .map(([f, sl]) => ({ sl, h: `Hoa sáp có ${f}`, short: cap(f), of: `có ${f}`, test: (p) => (p.flowers || []).includes(f) })),
+  { sl: 'bo-hoa', h: 'Bó hoa sáp', short: 'Bó hoa', of: 'dạng bó', test: (p) => kieuOf(p).includes('bo-hoa') },
+  { sl: 'tui-hoa', h: 'Túi hoa sáp', short: 'Túi hoa', of: 'dạng túi', test: (p) => kieuOf(p).includes('tui-hoa') },
+].map((g) => ({ ...g, items: REAL.filter(g.test) })).filter((g) => g.items.length >= 3);
+const countBy = (xs) => Object.entries(xs.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
+const kindsText = (items) => listVi(countBy(items.map(kindOf)).map(([k, n]) => `${n} ${k.replace(' sáp', '')}`));
+const tileList = (items) => `<ul class="mtiles__grid sp-rel__grid">${items.map((q) => `<li class="reveal"><a class="mtile" href="/san-pham/${q.id}/"><span class="mtile__img">${pimg(q).replace(cardSizes, 'sizes="(min-width:1024px) 270px, 46vw"')}</span><span class="mtile__t">${esc(q.name)}</span><span class="mtile__p">${q.id.toUpperCase()} · Liên hệ báo giá</span></a></li>`).join('')}</ul>`;
+const groupChips = (cur) => `<nav class="grp-chips" aria-label="Xem theo nhóm"><ul>${GROUP_DEFS.map((g) => `<li><a href="/hoa-sap/${g.sl}/"${g.sl === cur ? ' aria-current="page"' : ''}>${esc(g.short)} <span>${g.items.length}</span></a></li>`).join('')}</ul></nav>`;
+const HOW_ORDER = `<section class="section grp-how" aria-labelledby="how-title"><div class="wrap"><h2 id="how-title" class="mtiles__t">Đặt mẫu thế nào</h2><ol class="grp-how__list">
+  <li><strong>Chọn mẫu</strong> trong danh sách, bấm vào để xem ảnh và thông tin.</li>
+  <li><strong>Điền khung "Đặt mẫu này qua Zalo"</strong> ở trang mẫu: số lượng, ngày nhận, lời chúc. Web soạn sẵn tin nhắn.</li>
+  <li><strong>Gửi tin nhắn qua Zalo</strong> ${C.PHONE_DISPLAY}. Tiệm báo giá và xác nhận. Mẫu theo yêu cầu đặt trước 4–5 ngày.</li>
+</ol><p class="grp-how__addr">Tiệm ở ${esc(C.ADDRESS_FULL)} (khu vực Thủ Dầu Một – Bình Dương cũ), mở cửa ${esc(C.HOURS)}. <a href="/lien-he/">Chỉ đường và liên hệ</a>.</p></div></section>`;
+function groupLead(g) {
+  const fl = countBy(g.items.flatMap((p) => p.flowers || [])).map(([f]) => f).filter((f) => !g.h.includes(f)).slice(0, 3);
+  return `Quỳnh Như Florist có ${g.items.length} mẫu hoa sáp ${g.of}` + (/^dạng/.test(g.of) ? '' : `: ${kindsText(g.items)}`)
+    + (fl.length ? `, thường phối cùng ${listVi(fl)}` : '') + `. Tất cả là ảnh hoa thật của tiệm ở Thủ Dầu Một; bấm vào mẫu để xem chi tiết và đặt qua Zalo.`;
+}
+function groupDesc(g) {
+  let d = `${g.items.length} mẫu ${g.h.toLowerCase().replace('hoa sáp', 'hoa sáp')} của Quỳnh Như Florist tại Thủ Dầu Một – Bình Dương. Ảnh hoa thật, xem từng mẫu và đặt qua Zalo ${C.PHONE_DISPLAY}.`;
+  if ([...d].length > 155) d = `${g.items.length} mẫu ${g.h.toLowerCase()} của Quỳnh Như Florist tại Thủ Dầu Một. Ảnh hoa thật, xem từng mẫu và đặt qua Zalo ${C.PHONE_DISPLAY}.`;
+  return d;
+}
+function groupHTML(g) {
+  return `<section class="section page-first grp" aria-labelledby="grp-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/hoa-sap/">Hoa sáp Thủ Dầu Một</a><span aria-hidden="true">/</span><span aria-current="page">${esc(g.h)}</span></nav>
+    <h1 id="grp-title" class="grp__title">${esc(g.h)} tại Thủ Dầu Một</h1>
+    <p class="grp__lead">${esc(groupLead(g))}</p>
+    ${groupChips(g.sl)}
+    ${tileList(g.items)}
+  </div>
+</section>
+${HOW_ORDER}
+`;
+}
+const HUB_LEAD = `Quỳnh Như Florist là tiệm hoa sáp nhỏ ở Phú Lợi, Thủ Dầu Một (nay thuộc TP. Hồ Chí Minh). Tiệm hiện có ${REAL.length} mẫu chụp từ hoa thật: ${kindsText(REAL)}, tông màu nhiều nhất là ${listVi(countBy(REAL.flatMap((p) => p.colors || [])).slice(0, 3).map(([c]) => c))}. Mẫu có sẵn nhận trong ngày tại tiệm; mẫu theo yêu cầu đặt trước 4–5 ngày qua Zalo ${C.PHONE_DISPLAY}.`;
+const HUB_HTML = `<section class="section page-first grp" aria-labelledby="grp-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Hoa sáp Thủ Dầu Một</span></nav>
+    <h1 id="grp-title" class="grp__title">Hoa sáp Thủ Dầu Một – Quỳnh Như Florist</h1>
+    <p class="grp__lead">${esc(HUB_LEAD)}</p>
+    <h2 class="grp__h2">Xem theo màu, loại hoa, kiểu</h2>
+    ${groupChips('')}
+    <h2 class="grp__h2">Tất cả ${REAL.length} mẫu</h2>
+    ${tileList(REAL)}
+  </div>
+</section>
+${HOW_ORDER}
+`;
+const GROUP_ON = HAS_REAL_PRODUCTS && GROUP_DEFS.length > 0;
+if (fs.existsSync(path.join(ROOT, 'hoa-sap'))) fs.rmSync(path.join(ROOT, 'hoa-sap'), { recursive: true });
+const GROUP_PAGES = GROUP_ON ? [
+  { key: 'hoa-sap', path: 'hoa-sap/', lang: 'vi', name: 'Hoa sáp Thủ Dầu Một', navKey: 'san-pham', fresh: true,
+    title: 'Hoa sáp Thủ Dầu Một – Quỳnh Như Florist', items: REAL,
+    desc: `Tiệm hoa sáp Quỳnh Như Florist ở Phú Lợi, Thủ Dầu Một: ${REAL.length} mẫu bó hoa, túi hoa chụp từ hoa thật. Xem theo màu, loại hoa và đặt qua Zalo.`,
+    content: HUB_HTML },
+  ...GROUP_DEFS.map((g) => ({ key: 'hoa-sap-' + g.sl, path: `hoa-sap/${g.sl}/`, lang: 'vi', name: g.h, navKey: 'san-pham', fresh: true,
+    parent: ['Hoa sáp Thủ Dầu Một', 'hoa-sap/'], title: `${g.h} Thủ Dầu Một – Quỳnh Như Florist`.replace(/ – Quỳnh Như Florist$/, (m) => ([...`${g.h} Thủ Dầu Một${m}`].length > 60 ? ' | Quỳnh Như' : m)),
+    desc: groupDesc(g), content: groupHTML(g), items: g.items })),
+] : [];
+
 const PRODUCT_PAGES = HAS_REAL_PRODUCTS ? REAL.map((p) => ({
   key: 'sp-' + p.id, path: `san-pham/${p.id}/`, lang: 'vi', name: p.name, navKey: 'san-pham', parent: ['Sản phẩm', 'san-pham/'],
   title: productTitle(p), desc: productDesc(p), content: productHTML(p), product: p,
 })) : [];
-
 /* ---- Các trang (tiêu đề, mô tả lấy từ tools/i18n/<lang>.json) ---- */
 const PAGE_DEFS = [
   { key: 'home', path: '' },
@@ -455,7 +554,7 @@ const BLOG_PAGES = BLOG_ON ? [
   { key: 'blog', path: 'blog/', lang: 'vi', name: 'Câu chuyện từ tiệm', title: 'Câu chuyện từ tiệm hoa sáp – Quỳnh Như Florist', desc: 'Câu chuyện từ tiệm hoa sáp Quỳnh Như Florist tại Thủ Dầu Một: cận cảnh từng mẫu hoa sáp thật, cách phối màu, cách gói và cách đặt mẫu tương tự.', content: BLOG_LIST },
   ...POSTS.map((p) => ({ key: 'blog-' + p.slug, path: `blog/${p.slug}/`, lang: 'vi', name: p.title, title: p.title, desc: p.desc, content: postHTML(p), post: p })),
 ] : [];
-const PAGES_BY_LANG = { vi: [...mkPages('vi', PAGE_DEFS), ...PRODUCT_PAGES, ...BLOG_PAGES], en: mkPages('en', PAGE_DEFS_EN) };
+const PAGES_BY_LANG = { vi: [...mkPages('vi', PAGE_DEFS), ...PRODUCT_PAGES, ...GROUP_PAGES, ...BLOG_PAGES], en: mkPages('en', PAGE_DEFS_EN) };
 const PAGES = PAGES_BY_LANG.vi;
 const ALL_PAGES = LANGS.flatMap((L) => PAGES_BY_LANG[L]);
 const VI_PATH = { feedback: 'feedback/', ...Object.fromEntries(PAGE_DEFS.map((d) => [d.key, d.path])) };
@@ -506,7 +605,7 @@ function jsonld(pg) {
   const crumbs = [{ '@type': 'ListItem', position: 1, name: I18N[pg.lang].nav_home, item: CANONICAL + (pg.lang === 'vi' ? '' : pg.lang + '/') }];
   if (pg.parent) crumbs.push({ '@type': 'ListItem', position: 2, name: pg.parent[0], item: CANONICAL + pg.parent[1] });
   if (pg.key !== 'home') crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: pg.name, item: url });
-  const pageType = { 'gioi-thieu': 'AboutPage', 'lien-he': 'ContactPage' }[pg.key] || 'WebPage';
+  const pageType = { 'gioi-thieu': 'AboutPage', 'lien-he': 'ContactPage' }[pg.key] || (pg.items ? 'CollectionPage' : 'WebPage');
   const graph = [
     florist, website,
     { '@type': pageType, '@id': url + '#webpage', url, name: pg.title, description: pg.desc, inLanguage: pg.lang, isPartOf: { '@id': CANONICAL + '#website' }, about: { '@id': CANONICAL + '#florist' } },
@@ -531,6 +630,11 @@ function jsonld(pg) {
   if (pg.key === 'tro-giup' && FAQ.length) graph.push({
     '@type': 'FAQPage', '@id': url + '#faq',
     mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  });
+  // Trang nhóm: CollectionPage + danh sách mẫu trong nhóm
+  if (pg.items) graph.push({
+    '@type': 'ItemList', '@id': url + '#danh-sach', name: pg.name, numberOfItems: pg.items.length,
+    itemListElement: pg.items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${CANONICAL}san-pham/${p.id}/` })),
   });
   // Danh sách sản phẩm chỉ gồm mẫu thật (có ảnh)
   if (pg.key === 'san-pham' && REAL.length) graph.push({
@@ -558,6 +662,7 @@ const common = {
   CRITICAL_CSS: critical,
   PRODUCT_CARDS, FAQ_ITEMS, EMAIL_ROW, FILTERS,
   POLICY_TOC, POLICY_SECTIONS,
+  GROUP_LINK: GROUP_ON ? `<p class="sec-sub"><a class="mlink" href="/hoa-sap/">Xem theo màu, loại hoa, kiểu →</a></p>` : '',
   TODAY_QUOTE: esc(TODAY_QUOTE),
   PHONE: C.PHONE, PHONE_DISPLAY: C.PHONE_DISPLAY, ZALO_URL: C.ZALO_URL,
   ADDRESS_FULL: esc(C.ADDRESS_FULL), HOURS: esc(C.HOURS),

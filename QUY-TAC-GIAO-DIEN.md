@@ -50,3 +50,9 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 - Nội dung chỉ ghép từ dữ liệu thật: tên, loại hoa, màu, dịp, mô tả ảnh (`look`). Kích thước còn `[CHƯA CÓ` thì tự ẩn; có rồi tự hiện.
 - Ở /san-pham bấm thẻ vẫn mở popup như cũ; popup có link "Xem trang riêng của mẫu". Thẻ "Mẫu đang có" ở trang chủ trỏ thẳng trang riêng.
 - Đoạn mở đầu ngắn ngay dưới tên mẫu là đoạn để Google/AI trích — giữ dạng "Tên mẫu là … gồm … tông …".
+
+## Đợt 23/12/2026
+- Nền phần đầu trang chủ (slide 1): ảnh thật hai bó hồng pastel (hoa-bo-hong) phủ lớp trắng mờ; chữ QUYNH NHU FLORIST màu trắng mờ. Không dùng lại nền bạch kim.
+- Trang từng mẫu có khung "Đặt mẫu này qua Zalo": web chỉ soạn tin nhắn trên máy khách, chép vào bộ nhớ rồi mở Zalo; không lưu, không gửi dữ liệu. Chưa có giá nên tin nhắn nhờ tiệm báo giá.
+- Trang nhóm /hoa-sap/ (hub "Hoa sáp Thủ Dầu Một") và /hoa-sap/<nhóm>/ theo màu, loại hoa, kiểu — tự sinh từ products.js, nhóm dưới 3 mẫu không tạo trang.
+- Địa chỉ đầy đủ luôn kèm "(khu vực Thủ Dầu Một – Bình Dương cũ)" (khóa addr_note trong i18n). Cách gọi ngắn: "Thủ Dầu Một – Bình Dương" (gạch ngang).

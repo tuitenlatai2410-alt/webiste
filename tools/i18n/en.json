@@ -79,5 +79,6 @@
   "zcard_qr_alt": "Zalo QR code of Quỳnh Như Florist",
   "zcard_qr_cap": "Open Zalo and scan the QR code to message the shop from your phone",
   "hours_dt": "OPENING HOURS",
-  "lang_note": "[CHƯA CÓ – tiệm trả lời tin nhắn được bằng những thứ tiếng nào]"
+  "lang_note": "[CHƯA CÓ – tiệm trả lời tin nhắn được bằng những thứ tiếng nào]",
+  "addr_note": "(formerly Thu Dau Mot, Binh Duong)"
 }

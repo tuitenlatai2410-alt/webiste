@@ -846,6 +846,44 @@
     });
   }
 
+  /* =========================================================
+     ĐẶT QUA ZALO (trang riêng từng mẫu): soạn tin nhắn → chép → mở Zalo
+     ========================================================= */
+  function initOrder() {
+    var f = $('[data-order]'); if (!f) return;
+    var msg = $('.sp-order__msg', f), ship = $('[data-ship]', f), date = f.elements.date;
+    var DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    var now = new Date();
+    function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    date.min = iso(now);
+    function compose() {
+      var e = f.elements, how = (f.querySelector('[name=how]:checked') || {}).value, out = [];
+      ship.hidden = how !== 'ship';
+      out.push('Chào Quỳnh Như Florist, mình muốn đặt mẫu:');
+      out.push('• Mẫu: ' + f.getAttribute('data-name') + ' (' + f.getAttribute('data-code') + ')');
+      var q = Math.max(1, Math.min(50, parseInt(e.qty.value, 10) || 1));
+      out.push('• Số lượng: ' + q);
+      if (e.date.value) {
+        var d = new Date(e.date.value + 'T00:00:00');
+        out.push('• Ngày nhận: ' + DOW[d.getDay()] + ', ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear());
+      } else out.push('• Ngày nhận: mình sẽ báo sau');
+      var area = e.area.value.trim();
+      out.push('• Cách nhận: ' + (how === 'ship' ? 'nhờ tiệm giao' + (area ? ' đến ' + area : '') : 'nhận tại tiệm'));
+      if (e.wish.value.trim()) out.push('• Lời chúc trên thiệp: "' + e.wish.value.trim() + '"');
+      if (e.note.value.trim()) out.push('• Ghi chú: ' + e.note.value.trim());
+      out.push('Tiệm báo giá' + (how === 'ship' ? ', phí giao' : '') + ' và xác nhận giúp mình nhé.');
+      out.push(location.origin + location.pathname);
+      msg.textContent = out.join('\n');
+    }
+    f.addEventListener('input', compose); f.addEventListener('change', compose);
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); });
+    $('[data-order-go]', f).addEventListener('click', function () {
+      compose();
+      copyText(msg.textContent).then(function () { toast('Đã chép tin nhắn, dán vào Zalo để gửi'); }, function () { toast('Chưa chép được, bạn chép tay khung tin nhắn giúp nhé'); });
+    });
+    compose();
+  }
+
   function initModal() {
     pm = $('#pm'); if (!pm) return;
     pmPanel = $('.pm__panel', pm); pmFrame = $('#pm-frame'); pmThumbs = $('#pm-thumbs');
@@ -1069,6 +1107,7 @@
   initStorySlider();
   initHeroSlider();
   initModal();
+  initOrder();
   initMotion();
   initForm();
   initFab();

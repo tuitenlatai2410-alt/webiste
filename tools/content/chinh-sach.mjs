@@ -22,6 +22,7 @@ export default function policy({ C, FORM_ON, WISH_ON, ANALYTICS_ON }) {
         ? '[CHƯA CÓ – chính sách dữ liệu cho form đặt hoa (Web3Forms)]'
         : 'Website không có form thu thông tin: web không yêu cầu bạn nhập họ tên, số điện thoại hay địa chỉ.',
       'Khi bạn nhắn tin cho tiệm qua Zalo, Facebook, Instagram hoặc TikTok, cuộc trò chuyện diễn ra trên các nền tảng đó và theo chính sách riêng của từng nền tảng.',
+      'Khung "Đặt mẫu này qua Zalo" trên trang từng mẫu chỉ soạn tin nhắn ngay trên máy bạn. Web không lưu và không gửi những gì bạn điền; tin nhắn chỉ đến tiệm khi bạn tự dán và gửi trong Zalo.',
       ...(WISH_ON ? ['Danh sách mẫu yêu thích (nút trái tim) chỉ lưu trên trình duyệt của bạn, không gửi về tiệm. Muốn xóa, bạn bỏ tim từng mẫu hoặc xóa dữ liệu trang web trong trình duyệt.'] : []),
       'Trình duyệt lưu một ghi chú nhỏ trong phiên truy cập để màn chào chỉ hiện một lần; ghi chú này không chứa thông tin cá nhân.',
       ANALYTICS_ON

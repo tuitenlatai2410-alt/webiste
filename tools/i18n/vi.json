@@ -63,7 +63,7 @@
   "page_lien-he_title": "Liên hệ đặt hoa – Quỳnh Như Florist, Thủ Dầu Một",
   "page_lien-he_desc": "Liên hệ Quỳnh Như Florist: 324/34, Tổ 3, Khu 4, Phường Phú Lợi, TP. Hồ Chí Minh. Gọi hoặc nhắn Zalo 0857 380 325.",
   "skip": "Bỏ qua tới nội dung chính",
-  "og_alt": "Quỳnh Như Florist – Tiệm hoa sáp Thủ Dầu Một, Bình Dương",
+  "og_alt": "Quỳnh Như Florist – Tiệm hoa sáp Thủ Dầu Một – Bình Dương",
   "lang_label": "Ngôn ngữ",
   "lang_cur": "TIẾNG VIỆT",
   "crumbs": "Đường dẫn",
@@ -88,5 +88,6 @@
   "zcard_qr_alt": "Mã QR Zalo của Quỳnh Như Florist",
   "zcard_qr_cap": "Mở Zalo, bấm quét QR để nhắn tin với tiệm trên điện thoại",
   "hours_dt": "GIỜ LÀM VIỆC",
-  "lang_note": ""
+  "lang_note": "",
+  "addr_note": "(khu vực Thủ Dầu Một – Bình Dương cũ)"
 }
