@@ -238,7 +238,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hx__bg picture.on{opacity:1}
 .hx__bg img{width:100%;height:100%;object-fit:cover;max-width:none}
 .hx__wrap{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,72px) clamp(16px,4vw,48px);display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-.hx{--hx-ink:#fff}
+.hx{--hx-ink:var(--pink-soft,#F6D9E3)}
 .hx__sign{width:100%;max-width:400px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(43,30,39,.35)) drop-shadow(0 4px 18px rgba(43,30,39,.28))}
 .hx__sign text{font-family:'Cormorant Garamond',serif;transition:opacity .35s ease}
 .hx__t1{font-style:italic;font-weight:600;font-size:112px;fill:var(--hx-ink)}
