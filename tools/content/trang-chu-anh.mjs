@@ -17,11 +17,12 @@ export const TIEU_BIEU = [
 ];
 export const CHUYEN_HEAD = { title: 'Chuyện của tiệm', sub: 'Những người và những bó hoa đứng sau Quỳnh Như.' };
 // link: để trống, hoặc đường dẫn bài blog, ví dụ '/blog/bo-hong-sap-phan-no-lua/'
+// 24/12/2026: CT-01…04 dùng ảnh thật đang có (tạm) và chữ lấy từ điều đã ghi ở trang Giới thiệu / Chính sách. CT-05, CT-06 chờ chủ tiệm kể.
 export const CHUYEN = [
-  { code: 'ct-01', title: '[CHƯA CÓ – tiêu đề thẻ Ngày đầu mở tiệm]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-01]', link: '' },
-  { code: 'ct-02', title: '[CHƯA CÓ – tiêu đề thẻ Bàn làm hoa]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-02]', link: '' },
-  { code: 'ct-03', title: '[CHƯA CÓ – tiêu đề thẻ Từ cánh sáp đến bó hoa]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-03]', link: '' },
-  { code: 'ct-04', title: '[CHƯA CÓ – tiêu đề thẻ Bó hoa đầu tiên]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-04]', link: '' },
+  { code: 'ct-01', title: 'Gần 500 bó hoa trong năm đầu', line: 'Chưa tới một năm, tiệm đã gửi gần 500 bó hoa đến khách.', alt: 'Hộp hồng đỏ nơ lụa đóng sẵn cạnh túi giấy, chờ giao', link: '/gioi-thieu/' },
+  { code: 'ct-02', title: 'Làm đúng như hình', line: 'Tiệm làm sát với mẫu đã thống nhất cùng bạn.', alt: 'Cận cảnh bó hoa xanh dương giấy đen cạnh túi giấy', link: '/gioi-thieu/' },
+  { code: 'ct-03', title: 'Kiểm tra kỹ trước khi giao', line: 'Cần chỉnh 1–5 bông, tiệm hỗ trợ nếu đủ nguyên liệu.', alt: 'Bó hồng nhiều lớp giấy, hoa ly viền ren (SP-08)', link: '/chinh-sach/#giao-nhan-h' },
+  { code: 'ct-04', title: 'Dám nói “chưa phù hợp”', line: 'Mẫu chưa hợp dịp, tiệm góp ý và cùng bạn chọn lại.', alt: 'Bó hoa nhiều màu lót ren (SP-13)', link: '/gioi-thieu/' },
   { code: 'ct-05', title: '[CHƯA CÓ – tiêu đề thẻ Gần 500 bó hoa]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-05]', link: '' },
   { code: 'ct-06', title: '[CHƯA CÓ – tiêu đề thẻ Một đơn đáng nhớ]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-06]', link: '' },
 ];

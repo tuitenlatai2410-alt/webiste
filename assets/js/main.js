@@ -560,14 +560,14 @@
      BĂNG ẢNH NGANG (mục Về Quỳnh Như Florist) — vuốt / nút ‹ › / chấm tròn
      ========================================================= */
   /* =========================================================
-     HERO 3 MẪU — tự chuyển 6 giây, nút ‹ ›, chấm, phím ← →, vuốt ngang
+     HERO 3 MẪU — tự chuyển 6 giây, lặp mãi; nút ‹ ›, chấm, phím ← →, vuốt ngang
      ========================================================= */
   function initHeroSlider() {
     var hero = $('.hero'), stage = hero && $('.hero__stage', hero);
     if (!stage) return;
     var slides = $$('.hero__slide', stage), dots = $$('.hero__dot', stage);
     if (slides.length < 2) return;
-    var cur = 0, timer = 0, hover = false, focus = false, DELAY = 6000;
+    var cur = 0, timer = 0, focus = false, DELAY = 6000;
     function show(i) {
       cur = (i + slides.length) % slides.length;
       slides.forEach(function (sl, k) {
@@ -581,7 +581,7 @@
     function stop() { clearTimeout(timer); timer = 0; }
     function play() {
       stop();
-      if (reduced || hover || focus || document.hidden) return;
+      if (focus || document.hidden) return; // chủ tiệm 24/12: chuyển mãi, kể cả khi rê chuột hay máy bật giảm chuyển động
       timer = setTimeout(function () { show(cur + 1); play(); }, DELAY);
     }
     function go(i) { show(i); play(); }
@@ -603,9 +603,8 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
-    hero.addEventListener('mouseenter', function () { hover = true; stop(); });
-    hero.addEventListener('mouseleave', function () { hover = false; play(); });
-    hero.addEventListener('focusin', function () { focus = true; stop(); });
+    // Chỉ dừng khi người dùng bàn phím đang đứng trong hero (bấm chuột vào chấm/nút không làm dừng)
+    hero.addEventListener('focusin', function (e) { var t = e.target; if (t.matches && t.matches(':focus-visible')) { focus = true; stop(); } });
     hero.addEventListener('focusout', function () { focus = false; play(); });
     document.addEventListener('visibilitychange', play);
     var x0 = null, y0 = 0;
