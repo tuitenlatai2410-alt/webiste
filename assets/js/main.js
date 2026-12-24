@@ -617,7 +617,7 @@
         list.forEach(function (it) {
           var el = doc.createElementNS(NS, 'path');
           el.setAttribute('d', it[0]); el.setAttribute('class', 'l' + (li + 1));
-          el.setAttribute('stroke-width', Math.max(li ? 1.4 : 2.2, it[1] * 1.15));
+          el.setAttribute('stroke-width', Math.max(li ? 1.2 : 1.8, it[1] * 1.05));
           g.appendChild(el); el._L = el.getTotalLength(); el._li = li;
           if (el._L > 0.5) lines.push(el);
         });
