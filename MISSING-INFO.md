@@ -93,7 +93,7 @@ Mẫu sẵn: `tools/posts/_MAU-cau-chuyen-cua-tiem.json.txt`.
 
 ## Ảnh trang chủ (kế hoạch duyệt 23/12/2026)
 - [ ] 8 ảnh vuông TB-01…08 (Màu hồng, Màu trắng, Xanh dương, Màu vàng, Hoa ly, Cẩm tú cầu, Túi hoa, Cẩm chướng) — cùng một nền trơn, cùng góc chụp.
-- [~] Chuyện của tiệm đã bật 24/12 với CT-01…04 (ảnh tạm từ ảnh thật đang có, chữ lấy từ trang Giới thiệu/Chính sách). Còn chờ: lời kể cho CT-05, CT-06 và ảnh chụp mới.
+- [~] Chuyện của tiệm đã bật 24/12 với CT-01…04 (ảnh tạm từ ảnh thật đang có, chữ lấy từ trang Giới thiệu/Chính sách). CT-05, CT-06 thêm cùng ngày, chữ từ điều đã xác nhận. Còn chờ: ảnh chụp mới; chuyện thật của tiệm nếu chủ tiệm muốn kể để thay.
 - [ ] 6 ảnh ngang CT-01…06 + tiêu đề và một dòng mô tả cho mỗi thẻ (Ngày đầu mở tiệm, Bàn làm hoa, Từ cánh sáp đến bó hoa, Bó hoa đầu tiên, Gần 500 bó hoa, Một đơn đáng nhớ).
 - Cách thêm: README mục "Thêm ảnh trang chủ".
 
