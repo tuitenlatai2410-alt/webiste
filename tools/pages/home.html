@@ -1,47 +1,22 @@
 <!-- [D] HERO: bó hoa tách nền ở giữa; QUỲNH NHƯ FLORIST rất to, xám nhạt phía sau; hộp chữ nhỏ góc trái trên; nút góc trái dưới; ghi chú góc phải dưới -->
-<section class="hero" data-theme="xam" aria-labelledby="hero-title">
-  <div class="hero__stage" aria-roledescription="carousel" aria-label="Mẫu hoa sáp nổi bật">
-    <h1 id="hero-title" class="hero__box">Tiệm hoa sáp nhỏ <span>tại Thủ Dầu Một – Bình Dương</span></h1>
-    <div class="hero__slide hero__slide--xam is-active" data-theme="xam" role="group" aria-roledescription="slide" aria-label="1 / 3">
-      <p class="hero__big" aria-hidden="true"><span class="deco" data-text="Quynh Nhu"></span><span class="deco" data-text="Florist"></span></p>
-      <figure class="hero__cut">
-        <img src="/assets/img/hero/bo-hoa-xanh-tach-nen-620.webp"
-             srcset="{{HERO_SRCSET}}"
-             sizes="{{HERO_SIZES}}" width="1030" height="1095"
-             alt="Bó hoa sáp tông xanh dương gói giấy đen, buộc ruy băng xanh – Quỳnh Như Florist" fetchpriority="high" decoding="async">
-      </figure>
-    </div>
-    <div class="hero__slide hero__slide--photo hero__slide--hong" data-theme="hong" role="group" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
-      <figure class="hero__photo">
-        <img data-src="/assets/img/hero/bo-hoa-hong-that-1500.webp"
-             data-srcset="/assets/img/hero/bo-hoa-hong-that-800.webp 800w, /assets/img/hero/bo-hoa-hong-that-1500.webp 1500w"
-             sizes="100vw" width="1500" height="1840" style="object-position:50% 52%"
-             alt="Bó hoa sáp tông hồng phấn gói giấy trắng, thắt nơ lụa trắng, đặt cạnh túi giấy kraft – Quỳnh Như Florist" decoding="async">
-      </figure>
-      <div class="hero__cap" aria-hidden="true"><span class="hero__lbl">No.02 — Hồng phấn</span><span class="hero__name"><span class="deco" data-text="QUYNH NHU"></span><span class="deco" data-text="FLORIST"></span></span></div>
-    </div>
-    <div class="hero__slide hero__slide--photo hero__slide--do" data-theme="do" role="group" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
-      <figure class="hero__photo">
-        <picture>
-          <source media="(min-width:768px)" data-srcset="/assets/img/hero/hoa-bo-hong-960.webp 960w, /assets/img/hero/hoa-bo-hong-1500.webp 1500w" sizes="100vw" width="1500" height="1000">
-          <img data-src="/assets/img/hero/hoa-bo-hong-doc-840.webp"
-               data-srcset="/assets/img/hero/hoa-bo-hong-doc-480.webp 480w, /assets/img/hero/hoa-bo-hong-doc-840.webp 840w"
-               sizes="100vw" width="840" height="1050" style="object-position:50% 50%"
-               alt="Hai bó hoa sáp tông hồng pastel điểm hoa cúc trắng và hoa nhỏ màu xanh, một bó đặt trong túi giấy kraft – Quỳnh Như Florist" decoding="async">
-        </picture>
-      </figure>
-      <div class="hero__cap" aria-hidden="true"><span class="hero__lbl">No.03 — Hồng pastel</span><span class="hero__name"><span class="deco" data-text="QUYNH NHU"></span><span class="deco" data-text="FLORIST"></span></span></div>
-    </div>
-    <button type="button" class="hero__nav hero__nav--prev" aria-label="Mẫu trước"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <button type="button" class="hero__nav hero__nav--next" aria-label="Mẫu sau"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <div class="hero__dots"><button type="button" class="hero__dot" aria-label="Xem mẫu 1" aria-current="true"></button><button type="button" class="hero__dot" aria-label="Xem mẫu 2"></button><button type="button" class="hero__dot" aria-label="Xem mẫu 3"></button></div>
+<section class="hx" aria-labelledby="hero-title">
+  <div class="hx__bg" data-cycle aria-hidden="true">
+    <picture class="on"><source media="(min-width:768px)" srcset="/assets/img/hero/hoa-bo-hong-960.webp 960w, /assets/img/hero/hoa-bo-hong-1500.webp 1500w" sizes="100vw" width="1500" height="1000"><img src="/assets/img/hero/hoa-bo-hong-doc-600.webp" srcset="/assets/img/hero/hoa-bo-hong-doc-480.webp 480w, /assets/img/hero/hoa-bo-hong-doc-600.webp 600w, /assets/img/hero/hoa-bo-hong-doc-840.webp 840w" sizes="100vw" width="840" height="1050" alt="" fetchpriority="high" decoding="async"></picture>
+    <picture><img data-src="/assets/img/hero/gallery-1-1100.webp" data-srcset="/assets/img/hero/gallery-1-640.webp 640w, /assets/img/hero/gallery-1-1100.webp 1100w" sizes="100vw" width="1100" height="733" alt="" decoding="async"></picture>
+    <picture><img data-src="/assets/img/hero/gallery-2-1100.webp" data-srcset="/assets/img/hero/gallery-2-640.webp 640w, /assets/img/hero/gallery-2-1100.webp 1100w" sizes="100vw" width="1100" height="733" alt="" decoding="async"></picture>
   </div>
-  <div class="hero__foot">
-    <div class="hero__aside">
-      <p class="hero__note">Hoa sáp <span>theo yêu cầu</span> <span>đặt trước 4–5 ngày</span></p>
+  <div class="hx__wrap">
+    <div class="hx__copy">
+      <h1 id="hero-title" class="sr-only">Quỳnh Như Florist – tiệm hoa sáp nhỏ tại Thủ Dầu Một – Bình Dương</h1>
+      <svg class="hx__sign" viewBox="0 0 560 190" aria-hidden="true" focusable="false"><g class="hx__ink"><text class="hx__t1" x="4" y="112">Quỳnh Như</text><text class="hx__t2" x="8" y="172">FLORIST</text><g class="hx__strokes"></g><circle class="hx__pen" r="3.4" cx="-20" cy="80"/></g></svg>
+    </div>
+    <div class="hx__tiles">
+      <a class="hx__tile hx__tile--a" href="/hoa-sap/bo-hoa/"><span class="hx__ph" data-cycle><img class="on" src="/assets/img/hero/bo-hoa-hong-that-800.webp" srcset="/assets/img/hero/bo-hoa-hong-that-800.webp 800w" sizes="(min-width:900px) 300px, 32vw" width="800" height="981" alt="Bó hoa sáp hồng phấn thắt nơ lụa trắng" decoding="async"><img data-src="/assets/img/hero/hoa-bo-hong-doc-840.webp" data-srcset="/assets/img/hero/hoa-bo-hong-doc-480.webp 480w, /assets/img/hero/hoa-bo-hong-doc-840.webp 840w" sizes="(min-width:900px) 300px, 32vw" width="840" height="1050" alt="Hai bó hoa sáp hồng pastel điểm cúc trắng" decoding="async"></span><span class="hx__cap">Bó hoa</span></a>
+      <a class="hx__tile hx__tile--b" href="/hoa-sap/hoa-ly/"><span class="hx__ph" data-cycle><img class="on" src="/assets/img/hero/hoa-ly-dinh-da-736.webp" srcset="/assets/img/hero/hoa-ly-dinh-da-480.webp 480w, /assets/img/hero/hoa-ly-dinh-da-736.webp 736w" sizes="(min-width:900px) 300px, 32vw" width="736" height="981" alt="Cận cảnh cánh hoa ly sáp đính đá" decoding="async"><img data-src="/assets/img/hero/gallery-3-640.webp" data-srcset="/assets/img/hero/gallery-3-640.webp 640w, /assets/img/hero/gallery-3-1100.webp 1100w" sizes="(min-width:900px) 300px, 32vw" width="1100" height="733" alt="Bó hoa sáp xanh dương giấy đen cạnh túi giấy" decoding="async"></span><span class="hx__cap">Hoa ly</span></a>
+      <a class="hx__tile hx__tile--c" href="/hoa-sap/tui-hoa/"><span class="hx__ph" data-cycle><img class="on" src="/assets/img/products/sp-16-a-800.webp" srcset="/assets/img/products/sp-16-a-400.webp 400w, /assets/img/products/sp-16-a-800.webp 800w" sizes="(min-width:900px) 300px, 32vw" width="800" height="1000" alt="Túi cẩm tú cầu hồng nơ lụa" decoding="async"><img data-src="/assets/img/products/sp-01-a-800.webp" data-srcset="/assets/img/products/sp-01-a-400.webp 400w, /assets/img/products/sp-01-a-800.webp 800w" sizes="(min-width:900px) 300px, 32vw" width="800" height="1000" alt="Bó hồng đỏ – trắng nơ voan" decoding="async"></span><span class="hx__cap">Túi hoa</span></a>
     </div>
   </div>
-    <ul class="hero__social" aria-label="Mạng xã hội của Quỳnh Như Florist">
+  <ul class="hx__social" aria-label="Mạng xã hội của Quỳnh Như Florist">
       <li><a class="follow__fb" href="{{FACEBOOK_URL}}" target="_blank" rel="noopener" aria-label="Facebook của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
       <li><a class="follow__tt" href="{{TIKTOK_URL}}" target="_blank" rel="noopener" aria-label="TikTok của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
       <li><a class="follow__ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>

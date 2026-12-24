@@ -560,6 +560,75 @@
      BĂNG ẢNH NGANG (mục Về Quỳnh Như Florist) — vuốt / nút ‹ › / chấm tròn
      ========================================================= */
   /* =========================================================
+     ĐẦU TRANG CHỦ MỚI — ảnh lớn + 3 ô tự đổi mỗi 6 giây (lặp mãi);
+     tên tiệm vẽ từng nét bút, hiện rõ 2 giây rồi viết lại
+     ========================================================= */
+  function initHx() {
+    var hero = $('.hx');
+    if (!hero) return;
+    // Ảnh phụ chỉ tải sau khi trang tải xong
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        $$('img[data-src]', hero).forEach(function (im) {
+          if (im.getAttribute('data-srcset')) im.srcset = im.getAttribute('data-srcset');
+          im.src = im.getAttribute('data-src');
+          im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+        });
+      }, 300);
+    });
+    $$('[data-cycle]', hero).forEach(function (box, k) {
+      var items = Array.prototype.slice.call(box.children).filter(function (c) { return c.tagName === 'PICTURE' || c.tagName === 'IMG'; });
+      if (items.length < 2) return;
+      var i = 0;
+      setTimeout(function loop() {
+        if (!document.hidden) { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }
+        setTimeout(loop, 6000);
+      }, 6000 + k * 1200);
+    });
+    if (reduced || !window.fetch || !('IntersectionObserver' in window)) return;
+    var svg = $('.hx__sign', hero), g = $('.hx__strokes', hero), pen = $('.hx__pen', hero), ink = $('.hx__ink', hero);
+    if (!svg || !g) return;
+    var NS = 'http://www.w3.org/2000/svg', SPEED = [0.8, 0.6], HOLD = 2000;
+    var lines = [], idx = 0, start = 0;
+    function reset() {
+      lines.forEach(function (el) { el.style.strokeDasharray = el._L + ' ' + el._L; el.style.strokeDashoffset = el._L; el.style.visibility = 'hidden'; });
+    }
+    function frame(now) {
+      if (!start) start = now;
+      var el = lines[idx], dur = el._L / SPEED[el._li];
+      var t = dur > 0 ? Math.min(1, (now - start) / dur) : 1;
+      el.style.visibility = 'visible'; el.style.strokeDashoffset = el._L * (1 - t);
+      var pt = el.getPointAtLength(el._L * t);
+      pen.setAttribute('cx', pt.x); pen.setAttribute('cy', pt.y); pen.style.opacity = 1;
+      if (t >= 1) { idx++; start = 0; }
+      if (idx < lines.length) requestAnimationFrame(frame);
+      else { pen.style.opacity = 0; hero.classList.remove('is-writing'); hero.classList.add('is-done'); setTimeout(rewrite, HOLD); }
+    }
+    function play() {
+      ink.classList.remove('out'); hero.classList.remove('is-done'); hero.classList.add('is-writing');
+      reset(); idx = 0; start = 0; requestAnimationFrame(frame);
+    }
+    function rewrite() {
+      if (document.hidden) { setTimeout(rewrite, 1000); return; }
+      ink.classList.add('out'); setTimeout(play, 700);
+    }
+    fetch('/assets/data/net-but-v1.json').then(function (r) { return r.json(); }).then(function (net) {
+      net.forEach(function (list, li) {
+        list.forEach(function (it) {
+          var el = doc.createElementNS(NS, 'path');
+          el.setAttribute('d', it[0]); el.setAttribute('class', 'l' + (li + 1));
+          el.setAttribute('stroke-width', Math.max(li ? 1.4 : 2.2, it[1] * 1.15));
+          g.appendChild(el); el._L = el.getTotalLength(); el._li = li;
+          if (el._L > 0.5) lines.push(el);
+        });
+      });
+      if (!lines.length) return;
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } });
+      io.observe(hero);
+    }).catch(function () {});
+  }
+
+  /* =========================================================
      HERO 3 MẪU — tự chuyển 6 giây, lặp mãi; nút ‹ ›, chấm, phím ← →, vuốt ngang
      ========================================================= */
   function initHeroSlider() {
@@ -1130,6 +1199,7 @@
   initProducts();
   initStorySlider();
   initHeroSlider();
+  initHx();
   initModal();
   initOrder();
   initStoryRow();
