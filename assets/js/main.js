@@ -612,7 +612,7 @@
       if (document.hidden) { setTimeout(rewrite, 1000); return; }
       ink.classList.add('out'); setTimeout(play, 700);
     }
-    fetch('/assets/data/net-but-v2.json').then(function (r) { return r.json(); }).then(function (net) {
+    fetch('/assets/data/net-but-v3.json').then(function (r) { return r.json(); }).then(function (net) {
       net.forEach(function (list, li) {
         list.forEach(function (it) {
           var el = doc.createElementNS(NS, 'path');
