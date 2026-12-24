@@ -17,12 +17,12 @@ export const TIEU_BIEU = [
 ];
 export const CHUYEN_HEAD = { title: 'Chuyện của tiệm', sub: 'Những người và những bó hoa đứng sau Quỳnh Như.' };
 // link: để trống, hoặc đường dẫn bài blog, ví dụ '/blog/bo-hong-sap-phan-no-lua/'
-// 24/12/2026: CT-01…04 dùng ảnh thật đang có (tạm) và chữ lấy từ điều đã ghi ở trang Giới thiệu / Chính sách. CT-05, CT-06 chờ chủ tiệm kể.
+// 24/12/2026: CT-01…04 dùng ảnh thật đang có (tạm) và chữ lấy từ điều đã ghi ở trang Giới thiệu / Chính sách. CT-05, CT-06: chủ tiệm giao mình tự xử lý, chữ lấy từ điều đã xác nhận (giữ kín người tặng; hoa sáp giữ dáng lâu).
 export const CHUYEN = [
   { code: 'ct-01', title: 'Gần 500 bó hoa trong năm đầu', line: 'Chưa tới một năm, tiệm đã gửi gần 500 bó hoa đến khách.', alt: 'Hộp hồng đỏ nơ lụa đóng sẵn cạnh túi giấy, chờ giao', link: '/gioi-thieu/' },
   { code: 'ct-02', title: 'Làm đúng như hình', line: 'Tiệm làm sát với mẫu đã thống nhất cùng bạn.', alt: 'Cận cảnh bó hoa xanh dương giấy đen cạnh túi giấy', link: '/gioi-thieu/' },
   { code: 'ct-03', title: 'Kiểm tra kỹ trước khi giao', line: 'Cần chỉnh 1–5 bông, tiệm hỗ trợ nếu đủ nguyên liệu.', alt: 'Bó hồng nhiều lớp giấy, hoa ly viền ren (SP-08)', link: '/chinh-sach/#giao-nhan-h' },
   { code: 'ct-04', title: 'Dám nói “chưa phù hợp”', line: 'Mẫu chưa hợp dịp, tiệm góp ý và cùng bạn chọn lại.', alt: 'Bó hoa nhiều màu lót ren (SP-13)', link: '/gioi-thieu/' },
-  { code: 'ct-05', title: '[CHƯA CÓ – tiêu đề thẻ Gần 500 bó hoa]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-05]', link: '' },
-  { code: 'ct-06', title: '[CHƯA CÓ – tiêu đề thẻ Một đơn đáng nhớ]', line: '[CHƯA CÓ – một dòng mô tả]', alt: '[CHƯA CÓ – mô tả ảnh CT-06]', link: '' },
+  { code: 'ct-05', title: 'Giao bất ngờ, giữ kín người tặng', line: 'Bạn dặn khi đặt, tiệm giữ kín tên người tặng.', alt: 'Túi hoa ly hồng – cúc trắng (SP-10)', link: '/chinh-sach/#giao-nhan-h' },
+  { code: 'ct-06', title: 'Hoa sáp giữ dáng lâu', line: 'Món quà ở lại bên người nhận thật lâu sau ngày trao.', alt: 'Bó hồng trắng điểm hồng phấn, lót ren (SP-09)', link: '/gioi-thieu/' },
 ];
