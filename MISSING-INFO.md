@@ -90,3 +90,9 @@ Mẫu sẵn: `tools/posts/_MAU-cau-chuyen-cua-tiem.json.txt`.
 - [CHƯA CÓ – token Cloudflare Web Analytics] → dán vào `CF_ANALYTICS_TOKEN` trong assets/js/config.js (dán nguyên đoạn `<script …>` cũng được).
 - Có token thì mục "Bảo mật dữ liệu" ở trang Chính sách tự đổi sang câu nói rõ web dùng Cloudflare Web Analytics (không cookie).
 - Sau khi đẩy lên: bấm "Xác minh" trong Search Console, rồi gửi `sitemap.xml`.
+
+## Ảnh trang chủ (kế hoạch duyệt 23/12/2026)
+- [ ] 8 ảnh vuông TB-01…08 (Màu hồng, Màu trắng, Xanh dương, Màu vàng, Hoa ly, Cẩm tú cầu, Túi hoa, Cẩm chướng) — cùng một nền trơn, cùng góc chụp.
+- [ ] 6 ảnh ngang CT-01…06 + tiêu đề và một dòng mô tả cho mỗi thẻ (Ngày đầu mở tiệm, Bàn làm hoa, Từ cánh sáp đến bó hoa, Bó hoa đầu tiên, Gần 500 bó hoa, Một đơn đáng nhớ).
+- Cách thêm: README mục "Thêm ảnh trang chủ".
+

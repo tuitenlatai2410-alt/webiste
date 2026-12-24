@@ -127,3 +127,9 @@ File `_headers` đã cấu hình: cache 1 năm cho `/assets/*` (an toàn vì m�
 ## Báo công cụ tìm kiếm khi có trang mới
 - **Google:** đã xác minh Search Console (22/12/2026). Google tự đọc `sitemap.xml`; trang quan trọng thì vào Search Console → Kiểm tra URL → Yêu cầu lập chỉ mục.
 - **Bing, Yandex… (IndexNow):** sau khi đẩy web lên và Cloudflare cập nhật xong, chạy `node tools/indexnow.mjs` để gửi toàn bộ URL trong sitemap. Khoá nằm ở `INDEXNOW_KEY` trong `assets/js/config.js` (khoá công khai, không phải mật khẩu).
+
+## Thêm ảnh trang chủ (Mẫu tiêu biểu, Chuyện của tiệm)
+1. Bỏ ảnh gốc vào `assets/img/home/raw/`, đặt tên `tb-01.jpg` … `tb-08.jpg` và `ct-01.jpg` … `ct-06.jpg` (theo kế hoạch hình ảnh đã duyệt).
+2. Chạy `npm i --no-save sharp && node tools/images.mjs` — ảnh TB được cắt vuông 400/800 px, ảnh CT cắt 3:2 640/1200 px.
+3. Mở `tools/content/trang-chu-anh.mjs`, thay các dòng `[CHƯA CÓ – …]` bằng chữ thật (mô tả ảnh, tiêu đề và dòng mô tả từng thẻ).
+4. `node tools/build.mjs`. Khối "Mẫu tiêu biểu" tự hiện khi đủ 8 ô; "Chuyện của tiệm" tự hiện khi có ít nhất 3 thẻ (thay khối blog trên trang chủ).

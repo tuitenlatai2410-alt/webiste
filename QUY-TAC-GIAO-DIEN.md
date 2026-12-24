@@ -57,3 +57,9 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 - Trang nhóm /hoa-sap/ (hub "Hoa sáp Thủ Dầu Một") và /hoa-sap/<nhóm>/ theo màu, loại hoa, kiểu — tự sinh từ products.js, nhóm dưới 3 mẫu không tạo trang.
 - Địa chỉ đầy đủ luôn kèm "(khu vực Thủ Dầu Một – Bình Dương cũ)" (khóa addr_note trong i18n). Cách gọi ngắn: "Thủ Dầu Một – Bình Dương" (gạch ngang).
 - Phí giao (chủ tiệm báo 23/12): 5 km đầu miễn phí, mỗi km tiếp theo 4.000đ. Khung Đặt qua Zalo tạm tính theo km khách nhập, km lẻ làm tròn lên; luôn ghi "tạm tính, tiệm xác nhận khi chốt đơn".
+
+## Trang chủ: Mẫu tiêu biểu + Chuyện của tiệm (dựng sẵn 24/12, ẩn đến khi có ảnh)
+- Kế hoạch đã duyệt: https://claude.ai/artifact/1aCEYJYDGZFx6RhrqyyFC1 (14 ảnh TB-01…08, CT-01…06).
+- Mẫu tiêu biểu: ngay sau phần đầu trang; 8 ô ảnh tròn, mỗi ô dẫn tới /hoa-sap/<nhóm>/; chỉ hiện khi đủ cả 8 ô có ảnh và chữ.
+- Chuyện của tiệm: thay khối blog; thẻ ngang 3:2 cuộn được, nút ‹ ›; hiện khi có ít nhất 3 thẻ; bài blog nối cuối hàng.
+- Chữ trên thẻ chỉ ghi điều chủ tiệm xác nhận. Lớp CSS dùng tiền tố spot__ và tale__ (story__ đã dùng ở trang Giới thiệu).

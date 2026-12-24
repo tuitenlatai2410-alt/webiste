@@ -232,7 +232,7 @@ return { T, U, UBAR, NAV_UTIL, navItems, MEGA_PANELS, WISH_BTN, WISH_PANEL, FOOT
 
 /* ---- Mã phiên bản ảnh sản phẩm: /assets/* cache 1 năm, nên gắn ?v=<mã> để khách thấy ảnh mới khi đổi ảnh ---- */
 const IMG_DIR = path.join(ROOT, 'assets/img/products');
-const IMGV = (() => { const h = crypto.createHash('md5'); for (const f of fs.readdirSync(IMG_DIR).sort()) h.update(f).update(fs.readFileSync(path.join(IMG_DIR, f))); return h.digest('hex').slice(0, 8); })();
+const IMGV = (() => { const h = crypto.createHash('md5'); for (const d of [IMG_DIR, path.join(ROOT, 'assets/img/home')]) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) { const fp = path.join(d, f); if (fs.statSync(fp).isFile()) h.update(f).update(fs.readFileSync(fp)); } return h.digest('hex').slice(0, 8); })();
 /* ---- Ô sản phẩm (HTML thật để Google index) ---- */
 const img = (name, alt, eager) =>
   `<img src="/assets/img/products/${name}-800.webp?v=${IMGV}" srcset="${[400, 800, 1200].filter((w) => fs.existsSync(path.join(ROOT, `assets/img/products/${name}-${w}.webp`))).map((w) => `/assets/img/products/${name}-${w}.webp?v=${IMGV} ${w}w`).join(', ')}" sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="800" height="1000" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -535,6 +535,36 @@ const PRODUCT_PAGES = HAS_REAL_PRODUCTS ? REAL.map((p) => ({
   key: 'sp-' + p.id, path: `san-pham/${p.id}/`, lang: 'vi', name: p.name, navKey: 'san-pham', parent: ['Sản phẩm', 'san-pham/'],
   title: productTitle(p), desc: productDesc(p), content: productHTML(p), product: p,
 })) : [];
+/* ---- Trang chủ: Mẫu tiêu biểu + Chuyện của tiệm (tools/content/trang-chu-anh.mjs) — ẩn đến khi đủ ảnh và chữ ---- */
+const HA = await import('./content/trang-chu-anh.mjs');
+const homeImg = (code, w) => path.join(ROOT, `assets/img/home/${code}-${w}.webp`);
+const tbOk = HA.TIEU_BIEU.filter((t) => fs.existsSync(homeImg(t.code, 800)) && !hasPlaceholder(t.alt, t.label) && GROUP_DEFS.some((g) => g.sl === t.group));
+const ctOk = HA.CHUYEN.filter((c) => fs.existsSync(homeImg(c.code, 1200)) && !hasPlaceholder(c.title, c.line, c.alt));
+const SPOT_ON = tbOk.length === HA.TIEU_BIEU.length;
+const STORY_ON = ctOk.length >= 3;
+if (!SPOT_ON) HIDDEN.push(`Trang chủ – khối "Mẫu tiêu biểu" (có ${tbOk.length}/${HA.TIEU_BIEU.length} ô đủ ảnh và chữ; ảnh TB-01…08)`);
+if (!STORY_ON) HIDDEN.push(`Trang chủ – khối "Chuyện của tiệm" (có ${ctOk.length}/3 thẻ tối thiểu; ảnh và chữ CT-01…06)`);
+else if (ctOk.length < HA.CHUYEN.length) HIDDEN.push(`Trang chủ – ${HA.CHUYEN.length - ctOk.length} thẻ "Chuyện của tiệm" còn thiếu ảnh hoặc chữ`);
+const HOME_SPOTLIGHT = SPOT_ON ? `<section class="section spot" aria-labelledby="spot-title">
+  <div class="wrap">
+    <div class="spot__head reveal"><h2 id="spot-title" class="spot__t">${esc(HA.TIEU_BIEU_HEAD.title)}</h2><p class="spot__s">${esc(HA.TIEU_BIEU_HEAD.sub)}</p></div>
+    <ul class="spot__grid">${tbOk.map((t) => `<li class="reveal"><a class="spot__it" href="/hoa-sap/${t.group}/"><span class="spot__img"><img src="/assets/img/home/${t.code}-400.webp?v=${IMGV}" srcset="/assets/img/home/${t.code}-400.webp?v=${IMGV} 400w, /assets/img/home/${t.code}-800.webp?v=${IMGV} 800w" sizes="(min-width:900px) 120px, 22vw" width="400" height="400" alt="${esc(t.alt)}" loading="lazy" decoding="async"></span><span class="spot__l">${esc(t.label)}</span></a></li>`).join('')}</ul>
+    <p class="spot__more reveal"><a class="mbtn" href="/san-pham/">Xem tất cả ${REAL.length} mẫu</a></p>
+  </div>
+</section>
+` : '';
+const storyCard = (c) => { const inner = `<span class="tale__img"><img src="/assets/img/home/${c.code}-640.webp?v=${IMGV}" srcset="/assets/img/home/${c.code}-640.webp?v=${IMGV} 640w, /assets/img/home/${c.code}-1200.webp?v=${IMGV} 1200w" sizes="(min-width:760px) 360px, 82vw" width="1200" height="800" alt="${esc(c.alt)}" loading="lazy" decoding="async"></span><span class="tale__ct">${esc(c.title)}</span><span class="tale__cl">${esc(c.line)}</span>`;
+  return `<li class="tale__c">${c.link ? `<a class="tale__a" href="${esc(c.link)}">${inner}</a>` : `<div class="tale__a">${inner}</div>`}</li>`; };
+const storyPost = (p) => `<li class="tale__c"><a class="tale__a" href="/blog/${p.slug}/"><span class="tale__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:760px) 360px, 82vw', true)}</span><span class="tale__ct">${esc(p.h1)}</span><span class="tale__cl">Đọc bài trên blog của tiệm</span></a></li>`;
+const HOME_STORY = STORY_ON ? `<section class="section tale" aria-labelledby="tale-title">
+  <div class="wrap">
+    <div class="tale__head reveal"><div><h2 id="tale-title" class="tale__t">${esc(HA.CHUYEN_HEAD.title)}</h2><p class="tale__s">${esc(HA.CHUYEN_HEAD.sub)}</p></div>
+      <div class="tale__nav"><button type="button" class="tale__btn" data-tale="-1" aria-label="Thẻ trước"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="tale__btn" data-tale="1" aria-label="Thẻ sau"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+    <ul class="tale__row" tabindex="0" aria-label="${esc(HA.CHUYEN_HEAD.title)}">${ctOk.map(storyCard).join('')}${BLOG_ON ? POSTS.slice(0, 3).map(storyPost).join('') : ''}</ul>
+  </div>
+</section>
+` : HOME_STORIES;
+
 /* ---- Các trang (tiêu đề, mô tả lấy từ tools/i18n/<lang>.json) ---- */
 const PAGE_DEFS = [
   { key: 'home', path: '' },
@@ -730,8 +760,9 @@ for (const pg of ALL_PAGES) {
     STYLE_LINK: pg.key === 'home' ? STYLE_ASYNC : STYLE_BLOCK,
     HERO_PRELOAD: pg.key === 'home' ? `<link rel="preload" as="image" imagesrcset="${HERO_SRCSET}" imagesizes="${HERO_SIZES}" fetchpriority="high">
 ` : '',
-    HOME_STORIES: pg.key === 'home' ? HOME_STORIES : '',
+    HOME_STORIES: pg.key === 'home' ? HOME_STORY : '',
     HOME_FEATURED: pg.key === 'home' && pg.lang === 'vi' ? HOME_FEATURED : '',
+    HOME_SPOTLIGHT: pg.key === 'home' && pg.lang === 'vi' ? HOME_SPOTLIGHT : '',
     PAGE_EXTRA: pg.key === 'san-pham' ? '\n' + read('tools/partials/product-modal.html') : '',
   };
   const raw = read('tools/partials/head.html') + read('tools/partials/top.html') + (pg.content || read(`tools/pages/${pg.tpl}.html`)) + read('tools/partials/bottom.html');

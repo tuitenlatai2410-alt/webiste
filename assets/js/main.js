@@ -892,6 +892,23 @@
     compose();
   }
 
+  /* Trang chủ: hàng thẻ "Chuyện của tiệm" — nút ‹ › cuộn mỗi lần một thẻ */
+  function initStoryRow() {
+    var row = $('.tale__row'); if (!row) return;
+    var btns = $$('[data-tale]');
+    function step() { var c = row.querySelector('.tale__c'); return c ? c.getBoundingClientRect().width + 16 : row.clientWidth; }
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth - 2;
+      btns.forEach(function (b) { b.disabled = b.getAttribute('data-tale') === '-1' ? row.scrollLeft <= 2 : row.scrollLeft >= max; });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () {
+      row.scrollBy({ left: step() * parseInt(b.getAttribute('data-tale'), 10), behavior: reduced ? 'auto' : 'smooth' });
+    }); });
+    row.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync);
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(row);
+    sync();
+  }
+
   function initModal() {
     pm = $('#pm'); if (!pm) return;
     pmPanel = $('.pm__panel', pm); pmFrame = $('#pm-frame'); pmThumbs = $('#pm-thumbs');
@@ -1116,6 +1133,7 @@
   initHeroSlider();
   initModal();
   initOrder();
+  initStoryRow();
   initMotion();
   initForm();
   initFab();

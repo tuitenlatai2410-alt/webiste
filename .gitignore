@@ -3,3 +3,4 @@ assets/img/products/raw/
 .DS_Store
 *.log
 .wrangler/
+assets/img/home/raw/
