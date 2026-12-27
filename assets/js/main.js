@@ -697,8 +697,8 @@
         });
       });
       if (!lines.length) return;
-      // Nét luôn dày khoảng 2px trên màn hình, dù chữ được phóng to hay thu nhỏ
-      function thick() { var u = 1150 / (svg.clientWidth || 1150); g.setAttribute('stroke-width', (2.6 * u).toFixed(2)); }
+      // Nét luôn dày khoảng 6px trên màn hình, dù chữ được phóng to hay thu nhỏ
+      function thick() { var u = 1150 / (svg.clientWidth || 1150); g.setAttribute('stroke-width', (6 * u).toFixed(2)); }
       thick(); window.addEventListener('resize', thick);
       if (reduced) { lines.forEach(function (el) { el.style.visibility = 'visible'; }); return; }
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } });
