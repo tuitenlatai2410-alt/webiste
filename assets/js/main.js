@@ -560,46 +560,36 @@
      BĂNG ẢNH NGANG (mục Về Quỳnh Như Florist) — vuốt / nút ‹ › / chấm tròn
      ========================================================= */
   /* =========================================================
-     ĐẦU TRANG CHỦ MỚI — ảnh lớn + 3 ô tự đổi mỗi 6 giây (lặp mãi);
+     ĐẦU TRANG CHỦ — ảnh lớn tự đổi mỗi 6 giây (lặp mãi);
      tên tiệm vẽ từng nét bút, hiện rõ 2 giây rồi viết lại
      ========================================================= */
-  /* Vòng ảnh 3D: tự xoay chậm mãi (~60 giây một vòng); cuộn trang xoay thêm theo
-     chiều cuộn; tấm phía sau mờ đi; ghi tên mẫu đang ở phía trước */
-  function initRing(hero) {
-    var ring = $('.hx__ring', hero), now = $('.hx__now b', hero);
-    if (!ring) return;
-    var all = $$('.hx__pn', ring);
-    if (all.length < 3) return;
-    var rot = 0, last = 0, lastY = window.scrollY, kick = 0, slow = false, onScreen = true, front = -1;
-    function visible() { return all.filter(function (p) { return p.offsetParent !== null; }); }
-    var pns = visible();
-    function paint() {
-      var n = pns.length, step = 360 / n;
-      ring.style.setProperty('--rot', rot + 'deg');
-      for (var i = 0; i < n; i++) {
-        var a = (i * step + rot) * Math.PI / 180;
-        pns[i].style.opacity = (0.35 + 0.65 * (Math.cos(a) + 1) / 2).toFixed(3);
-      }
-      var f = ((Math.round(-rot / step) % n) + n) % n;
-      if (f !== front && now) { front = f; now.textContent = pns[f].getAttribute('data-name') || ''; }
+  /* Đoạn cuộn "năm đầu tiên": p = 0→1 khi cuộn qua đoạn; ảnh trượt lên, số lăn 001→500,
+     mũi tên đảo chiều khi cuộn ngược, cuối đoạn hiện câu ngắn */
+  function initLift() {
+    var sec = $('.lift');
+    if (!sec) return;
+    var cols = $$('.lift__d > span', sec), TOTAL = 500, lastY = window.scrollY, ticking = false, shown = -1;
+    function setNum(n) {
+      if (n === shown) return; shown = n;
+      var str = ('00' + n).slice(-3);
+      for (var i = 0; i < cols.length; i++) cols[i].style.transform = 'translateY(-' + str.charAt(i) + 'em)';
     }
-    window.addEventListener('resize', function () { var v = visible(); if (v.length !== pns.length) { all.forEach(function (p) { p.style.opacity = ''; }); pns = v; front = -1; paint(); } });
-    paint();
-    if (reduced) return;
-    ring.addEventListener('pointerover', function () { slow = true; });
-    ring.addEventListener('pointerout', function () { slow = false; });
-    window.addEventListener('scroll', function () { var y = window.scrollY; kick += (y - lastY) * 0.2; lastY = y; }, { passive: true });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(hero);
-    function tick(t) {
-      var dt = last ? Math.min(64, t - last) : 16; last = t;
-      if (!document.hidden && onScreen) {
-        var take = kick * 0.18; kick -= take;
-        rot -= dt * (slow ? 0.0015 : 0.006) + take;
-        paint();
-      } else kick = 0;
-      requestAnimationFrame(tick);
+    function update() {
+      ticking = false;
+      var r = sec.getBoundingClientRect(), span = sec.offsetHeight - window.innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      sec.style.setProperty('--p', p.toFixed(4));
+      setNum(Math.max(1, Math.round(p * TOTAL)));
+      sec.classList.toggle('is-end', p > 0.92);
+      var y = window.scrollY;
+      if (y !== lastY) sec.classList.toggle('is-down', y < lastY);
+      lastY = y;
     }
-    requestAnimationFrame(tick);
+    if (reduced) { sec.style.setProperty('--p', 1); setNum(TOTAL); sec.classList.add('is-end'); return; }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   }
 
   function initHx() {
@@ -624,11 +614,10 @@
         setTimeout(loop, 6000);
       }, 6000 + k * 1200);
     });
-    initRing(hero);
-    if (reduced || !window.fetch || !('IntersectionObserver' in window)) return;
+    if (!window.fetch || !('IntersectionObserver' in window)) return;
     var svg = $('.hx__sign', hero), g = $('.hx__strokes', hero), pen = $('.hx__pen', hero), ink = $('.hx__ink', hero);
     if (!svg || !g) return;
-    var NS = 'http://www.w3.org/2000/svg', SPEED = [0.8, 0.6], HOLD = 2000;
+    var NS = 'http://www.w3.org/2000/svg', SPEED = [0.8, 0.6, 2.4], HOLD = 2000, line = $('.hx__line', hero);
     var lines = [], idx = 0, start = 0;
     function reset() {
       lines.forEach(function (el) { el.style.strokeDasharray = el._L + ' ' + el._L; el.style.strokeDashoffset = el._L; el.style.visibility = 'hidden'; });
@@ -652,17 +641,22 @@
       if (document.hidden) { setTimeout(rewrite, 1000); return; }
       ink.classList.add('out'); setTimeout(play, 700);
     }
-    fetch('/assets/data/net-but-v3.json').then(function (r) { return r.json(); }).then(function (net) {
+    fetch('/assets/data/net-but-v4.json').then(function (r) { return r.json(); }).then(function (net) {
       net.forEach(function (list, li) {
         list.forEach(function (it) {
           var el = doc.createElementNS(NS, 'path');
           el.setAttribute('d', it[0]); el.setAttribute('class', 'l' + (li + 1));
-          el.setAttribute('stroke-width', Math.max(li ? 1.2 : 1.8, it[1] * 1.05));
+          
           g.appendChild(el); el._L = el.getTotalLength(); el._li = li;
           if (el._L > 0.5) lines.push(el);
         });
       });
       if (!lines.length) return;
+      if (line) { line._L = line.getTotalLength(); line._li = 2; lines.push(line); }
+      // Nét luôn dày khoảng 2,5px trên màn hình, dù chữ được phóng to hay thu nhỏ
+      function thick() { var u = 900 / (svg.clientWidth || 900); g.setAttribute('stroke-width', (2.5 * u).toFixed(2)); if (line) line.setAttribute('stroke-width', (1.5 * u).toFixed(2)); pen.setAttribute('r', (3 * u).toFixed(2)); }
+      thick(); window.addEventListener('resize', thick);
+      if (reduced) { lines.forEach(function (el) { el.style.visibility = 'visible'; }); return; }
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } });
       io.observe(hero);
     }).catch(function () {});
@@ -1240,6 +1234,7 @@
   initStorySlider();
   initHeroSlider();
   initHx();
+  initLift();
   initModal();
   initOrder();
   initStoryRow();

@@ -545,10 +545,6 @@ const STORY_ON = ctOk.length >= 3;
 if (!SPOT_ON) HIDDEN.push(`Trang chủ – khối "Mẫu tiêu biểu" (có ${tbOk.length}/${HA.TIEU_BIEU.length} ô đủ ảnh và chữ; ảnh TB-01…08)`);
 if (!STORY_ON) HIDDEN.push(`Trang chủ – khối "Chuyện của tiệm" (có ${ctOk.length}/3 thẻ tối thiểu; ảnh và chữ CT-01…06)`);
 else if (ctOk.length < HA.CHUYEN.length) HIDDEN.push(`Trang chủ – ${HA.CHUYEN.length - ctOk.length} thẻ "Chuyện của tiệm" còn thiếu ảnh hoặc chữ`);
-/* ---- Vòng ảnh 3D ở đầu trang chủ (24/12/2026): 12 mẫu thật, bấm vào mở trang mẫu ---- */
-const RING_IDS = ['sp-05', 'sp-17', 'sp-20', 'sp-11', 'sp-04', 'sp-16', 'sp-03', 'sp-06', 'sp-08', 'sp-09', 'sp-10', 'sp-13'];
-const ringItems = RING_IDS.map((id) => REAL.find((p) => p.id === id)).filter((p) => p && p.images[0] && fs.existsSync(path.join(ROOT, `assets/img/products/${p.images[0]}-400.webp`)));
-const HOME_RING = ringItems.map((p, i) => `<a class="hx__pn" href="/san-pham/${p.id}/" style="--i:${i}" data-name="${esc(p.name)}"><img src="/assets/img/products/${p.images[0]}-400.webp?v=${IMGV}" width="400" height="500" alt="${esc(p.name)}" ${i < 3 ? '' : 'loading="lazy" '}decoding="async"></a>`).join('');
 const HOME_SPOTLIGHT = SPOT_ON ? `<section class="section spot" aria-labelledby="spot-title">
   <div class="wrap">
     <div class="spot__head reveal"><h2 id="spot-title" class="spot__t">${esc(HA.TIEU_BIEU_HEAD.title)}</h2><p class="spot__s">${esc(HA.TIEU_BIEU_HEAD.sub)}</p></div>
@@ -767,8 +763,6 @@ for (const pg of ALL_PAGES) {
     HOME_STORIES: pg.key === 'home' ? HOME_STORY : '',
     HOME_FEATURED: pg.key === 'home' && pg.lang === 'vi' ? HOME_FEATURED : '',
     HOME_SPOTLIGHT: pg.key === 'home' && pg.lang === 'vi' ? HOME_SPOTLIGHT : '',
-    HOME_RING: pg.key === 'home' && pg.lang === 'vi' ? HOME_RING : '',
-    HOME_RING_N: String(ringItems.length),
     PAGE_EXTRA: pg.key === 'san-pham' ? '\n' + read('tools/partials/product-modal.html') : '',
   };
   const raw = read('tools/partials/head.html') + read('tools/partials/top.html') + (pg.content || read(`tools/pages/${pg.tpl}.html`)) + read('tools/partials/bottom.html');
