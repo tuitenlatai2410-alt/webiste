@@ -270,10 +270,16 @@ button{cursor:pointer;background:none;border:0;padding:0}
 
 /* Đoạn "năm đầu tiên": nằm dưới đầu trang (kéo lên 100vh) để lộ ra khi ảnh tách lát.
    Hai dải ảnh mẫu thật chạy ngược chiều theo tay cuộn; số lăn 001→500; cuối đoạn hiện câu ngắn */
-.band{position:relative;z-index:1;--navh:65px;height:300vh;margin-top:calc(-150vh + var(--navh) / 2);background:#fff}
+.band{position:relative;z-index:1;--navh:65px;height:220vh;margin-top:calc(-150vh + var(--navh) / 2);background:#fff}
 .band__f{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2vh,24px);padding:clamp(8px,2vh,24px) 0}
 .band__tilt{transform:rotate(-3deg);flex:none;margin:2.8vw 0}
 .band__row{will-change:transform;display:flex;gap:clamp(8px,1vw,14px);width:max-content;margin-left:-8vw}
+/* Hai dải tự chạy đều, ngược chiều nhau, nối vòng liền mạch (JS nhân đôi nội dung, đặt --dur theo độ dài) */
+.band__row.is-run{animation:bandL var(--dur,60s) linear infinite}
+.band__row--b.is-run{animation-name:bandR}
+.band.is-off .band__row{animation-play-state:paused}
+@keyframes bandL{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes bandR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 .band__row img{display:block;flex:none;height:clamp(110px,20vh,220px);width:auto;aspect-ratio:4/5;object-fit:cover;background:#F3EDF0}
 .band__mid{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:0 clamp(16px,6vw,96px)}
 .band__k{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7A6B73}

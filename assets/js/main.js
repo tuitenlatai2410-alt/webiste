@@ -615,46 +615,49 @@
   function initBand() {
     var sec = $('.band');
     if (!sec) return;
-    var hero = $('.hx'), frame = $('.band__f', sec), cols = $$('.band__d > span', sec), rows = [$('.band__row--a', sec), $('.band__row--b', sec)];
-    var TOTAL = 500, lastY = window.scrollY, shown = -1, down = false, end = false;
-    var m = { T: 0, span: 1, t: [0, 0] };
+    var hero = $('.hx'), cols = $$('.band__d > span', sec), rows = [$('.band__row--a', sec), $('.band__row--b', sec)];
+    var TOTAL = 500, DUR = 2600, lastY = window.scrollY, shown = -1, down = false, state = 'idle', raf = 0, off = null;
     function setNum(n) {
       if (n === shown) return; shown = n;
       var str = ('00' + n).slice(-3);
       for (var i = 0; i < cols.length; i++) cols[i].style.transform = 'translateY(-' + str.charAt(i) + 'em)';
     }
-    // Dải ảnh phải dài ít nhất 2,4 lần bề ngang màn hình: thiếu thì nhân bản thêm (bản sao để alt rỗng).
-    function fill(row) {
+    // Dải ảnh: một bộ ảnh dài ít nhất 1,3 lần màn hình, rồi nhân đôi cả bộ; chạy từ 0 tới -50% là nối vòng liền mạch.
+    function build(row) {
       if (!row) return;
-      var orig = row._orig || (row._orig = Array.prototype.slice.call(row.children)), guard = 0;
-      while (row.scrollWidth < window.innerWidth * 2.4 && guard++ < 6) {
-        orig.forEach(function (im) { var c = im.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); row.appendChild(c); });
-      }
+      var orig = row._orig || (row._orig = Array.prototype.slice.call(row.children));
+      row.classList.remove('is-run');
+      while (row.children.length > orig.length) row.removeChild(row.lastElementChild);
+      function add(list) { list.forEach(function (im) { var c = im.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); row.appendChild(c); }); }
+      var guard = 0;
+      while (row.scrollWidth < window.innerWidth * 1.3 && guard++ < 8) add(orig);
+      var set = Array.prototype.slice.call(row.children), setW = row.scrollWidth;
+      add(set);
+      row.style.setProperty('--dur', Math.max(20, setW / 45).toFixed(1) + 's');
+      row.classList.add('is-run');
     }
-    // Đo khi tải và khi đổi cỡ màn hình, không đo lại mỗi khung hình (lướt lên xuống liên tục vẫn nhẹ máy).
-    function measure() {
-      rows.forEach(fill);
-      var w = window.innerWidth;
-      m.T = parseFloat(getComputedStyle(frame).top) || 0;
-      m.span = sec.offsetHeight - frame.offsetHeight;
-      m.t = rows.map(function (r) { return r ? Math.max(0, r.scrollWidth - w * 1.1) : 0; });
+    rows.forEach(build);
+    var lw = window.innerWidth, rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (Math.abs(window.innerWidth - lw) > 40) { lw = window.innerWidth; rows.forEach(build); } }, 200); });
+    // Số tự đếm 1 → 500 khi đoạn này hiện ra; cuộn đi hẳn rồi quay lại thì đếm lại từ đầu.
+    function count() {
+      var t0 = 0; state = 'run';
+      raf = requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+        setNum(Math.max(1, Math.round(e * TOTAL)));
+        if (k < 1) raf = requestAnimationFrame(step); else { state = 'done'; sec.classList.add('is-end'); }
+      });
     }
-    measure();
-    var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); window._qnScrollKick(); }, 120); });
-    window.addEventListener('load', function () { measure(); window._qnScrollKick(); });
+    function reset() { cancelAnimationFrame(raf); state = 'idle'; setNum(1); sec.classList.remove('is-end'); }
+    setNum(1);
     scrollJobs.push(function (vh, y) {
-      var r = sec.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh * 1.2) { lastY = y; return; }
-      var P = m.span > 0 ? clamp01((m.T - r.top) / m.span) : 1;
-      // Số chạy theo vị trí cuộn: lướt xuống thì tăng, lướt lên thì giảm; bắt đầu khi đầu trang đã cuộn qua hết.
-      var hb = hero ? hero.getBoundingClientRect().bottom : vh, D = r.bottom - hb;
-      var q = D > 0 ? clamp01((vh - hb) / D / 0.85) : 1;
-      // Hai dải chạy ngược chiều nhau.
-      if (rows[0]) rows[0].style.transform = 'translate3d(' + (-m.t[0] * (1 - P)).toFixed(1) + 'px,0,0)';
-      if (rows[1]) rows[1].style.transform = 'translate3d(' + (-m.t[1] * P).toFixed(1) + 'px,0,0)';
-      setNum(Math.max(1, Math.round(q * TOTAL)));
-      var e = q >= 1; if (e !== end) { end = e; sec.classList.toggle('is-end', e); }
+      var r = sec.getBoundingClientRect(), hb = hero ? hero.getBoundingClientRect().bottom : 0;
+      // Ảnh đầu trang tách xong đúng lúc đáy đoạn đầu trang chạm đáy màn hình (hb = vh); các lát đã gần ra hết khi hb ≈ 1,15 vh.
+      var gone = r.bottom < 0 || r.top > vh || hb > vh * 1.3;
+      if (gone !== off) { off = gone; sec.classList.toggle('is-off', gone); }
+      if (gone) { if (state !== 'idle') reset(); }
+      else if (state === 'idle' && hb <= vh * 1.15 && r.bottom > vh * 0.5) count();
       if (y !== lastY) { var d = y < lastY; if (d !== down) { down = d; sec.classList.toggle('is-down', d); } }
       lastY = y;
     });
