@@ -563,6 +563,45 @@
      ĐẦU TRANG CHỦ MỚI — ảnh lớn + 3 ô tự đổi mỗi 6 giây (lặp mãi);
      tên tiệm vẽ từng nét bút, hiện rõ 2 giây rồi viết lại
      ========================================================= */
+  /* Vòng ảnh 3D: tự xoay chậm mãi (~60 giây một vòng); cuộn trang xoay thêm theo
+     chiều cuộn; tấm phía sau mờ đi; ghi tên mẫu đang ở phía trước */
+  function initRing(hero) {
+    var ring = $('.hx__ring', hero), now = $('.hx__now b', hero);
+    if (!ring) return;
+    var all = $$('.hx__pn', ring);
+    if (all.length < 3) return;
+    var rot = 0, last = 0, lastY = window.scrollY, kick = 0, slow = false, onScreen = true, front = -1;
+    function visible() { return all.filter(function (p) { return p.offsetParent !== null; }); }
+    var pns = visible();
+    function paint() {
+      var n = pns.length, step = 360 / n;
+      ring.style.setProperty('--rot', rot + 'deg');
+      for (var i = 0; i < n; i++) {
+        var a = (i * step + rot) * Math.PI / 180;
+        pns[i].style.opacity = (0.35 + 0.65 * (Math.cos(a) + 1) / 2).toFixed(3);
+      }
+      var f = ((Math.round(-rot / step) % n) + n) % n;
+      if (f !== front && now) { front = f; now.textContent = pns[f].getAttribute('data-name') || ''; }
+    }
+    window.addEventListener('resize', function () { var v = visible(); if (v.length !== pns.length) { all.forEach(function (p) { p.style.opacity = ''; }); pns = v; front = -1; paint(); } });
+    paint();
+    if (reduced) return;
+    ring.addEventListener('pointerover', function () { slow = true; });
+    ring.addEventListener('pointerout', function () { slow = false; });
+    window.addEventListener('scroll', function () { var y = window.scrollY; kick += (y - lastY) * 0.2; lastY = y; }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(hero);
+    function tick(t) {
+      var dt = last ? Math.min(64, t - last) : 16; last = t;
+      if (!document.hidden && onScreen) {
+        var take = kick * 0.18; kick -= take;
+        rot -= dt * (slow ? 0.0015 : 0.006) + take;
+        paint();
+      } else kick = 0;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function initHx() {
     var hero = $('.hx');
     if (!hero) return;
@@ -585,6 +624,7 @@
         setTimeout(loop, 6000);
       }, 6000 + k * 1200);
     });
+    initRing(hero);
     if (reduced || !window.fetch || !('IntersectionObserver' in window)) return;
     var svg = $('.hx__sign', hero), g = $('.hx__strokes', hero), pen = $('.hx__pen', hero), ink = $('.hx__ink', hero);
     if (!svg || !g) return;
