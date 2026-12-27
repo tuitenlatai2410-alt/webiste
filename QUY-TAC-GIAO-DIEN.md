@@ -63,3 +63,19 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 - Mẫu tiêu biểu: ngay sau phần đầu trang; 8 ô ảnh tròn, mỗi ô dẫn tới /hoa-sap/<nhóm>/; chỉ hiện khi đủ cả 8 ô có ảnh và chữ.
 - Chuyện của tiệm: thay khối blog; thẻ ngang 3:2 cuộn được, nút ‹ ›; hiện khi có ít nhất 3 thẻ; bài blog nối cuối hàng.
 - Chữ trên thẻ chỉ ghi điều chủ tiệm xác nhận. Lớp CSS dùng tiền tố spot__ và tale__ (story__ đã dùng ở trang Giới thiệu).
+
+## Trang chủ: đầu trang + đoạn cuộn "năm đầu tiên" (27/12/2026, theo mẫu chủ tiệm gửi)
+- Chỉ trang chủ tiếng Việt. Trang tiếng Anh giữ đầu trang cũ.
+- **Đầu trang:**
+  - Ảnh lớn tràn nền, tự đổi mỗi 6 giây.
+  - "Quỳnh Như Florist" viết tay màu hồng #C2437A, vẽ từng nét chéo qua ảnh, kèm một đường kẻ dài. Viết xong giữ 2 giây rồi viết lại, lặp mãi.
+  - Dòng nhỏ "Tiệm hoa nhỏ tại Thủ Dầu Một – Bình Dương" chạy dọc đường kẻ.
+  - Chữ dọc "hoa sáp" và "Thủ Dầu Một" ở hai bên.
+  - Thẻ h1 ẩn, chỉ cho Google đọc.
+- **Nét bút lấy từ** `assets/data/net-but-v4.json`. Đổi chữ thì phải làm lại tệp này, đặt tên tệp mới (v5…) để trình duyệt không giữ tệp cũ.
+- **Đoạn cuộn `.lift`:**
+  - Ảnh dọc trượt theo tay cuộn.
+  - Số lăn 001→500 bó hoa, lấy theo con số "gần 500 bó hoa trong năm đầu" ở trang Giới thiệu. Con số đó đổi thì sửa `TOTAL` trong `initLift()` (assets/js/main.js) và sửa câu trong tools/pages/home.html.
+  - Mũi tên hồng đảo chiều khi cuộn ngược.
+  - Cuối đoạn hiện câu "Gần 500 bó hoa. Năm đầu tiên.".
+- **Người bật "giảm chuyển động":** chữ hiện sẵn, đoạn cuộn không trượt.
