@@ -67,6 +67,22 @@
   .mega-dim{position:fixed;inset:0;z-index:40;background:rgba(20,18,20,.22);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
   html.mega-on .mega-dim{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 }
+/* Trang chủ thử nghiệm: trên máy tính, menu là màn che toàn trang nên nhóm mẫu hiện dạng mở/gập như điện thoại */
+@media (min-width:1024px){
+  .tn .mega{position:static;background:none;border:0;box-shadow:none;opacity:1;visibility:visible;transform:none}
+  .tn .mega__in{max-width:none;padding:0}
+  .tn .mega__panel{display:block;border-bottom:1px solid var(--gray-100)}
+  .tn .mega__panel summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-700);cursor:pointer;list-style:none}
+  .tn .mega__panel summary::-webkit-details-marker{display:none}
+  .tn .mega__panel summary::after{content:"+";font-size:1.3rem;font-weight:400;color:var(--pink-ink);transition:transform .3s}
+  .tn .mega__panel[open] summary::after{transform:rotate(45deg)}
+  .tn .mega__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 32px;padding-bottom:16px}
+  .tn .mega__panel:not([data-panel="san-pham"]) .mega__col{text-align:left}
+  .tn .mega__panel:not([data-panel="san-pham"]) .mega__h{display:none}
+  .tn .mega__panel:not([data-panel="san-pham"]) .mega__col ul{display:grid;justify-content:start}
+  .tn .mega__h{margin:6px 0 4px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-ink)}
+  .tn .mega-dim{display:none}
+}
 
 html.menu-open{overflow:hidden}
 

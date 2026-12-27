@@ -12,12 +12,21 @@
   <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.6 7 6.6S10 8.5 12 8.5zM12 8.5c1.5-3.5 5-3.9 5-1.9S14 8.5 12 8.5z"/></g></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.8-4.6-7.8-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.8 2.7c0 5.8-7.8 10.4-7.8 10.4z" style="fill:var(--heart-fill,none)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-petal" viewBox="0 0 24 24"><path d="M12 2C18 7 18 15 12 22 6 15 6 7 12 2z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M30 5h40l25 25v40L70 95H30L5 70V30z"/><path pathLength="1" d="M50 50C42 40 42 27 50 19c8 8 8 21 0 31zM50 50c10-8 23-8 31 0-8 8-21 8-31 0zM50 50c8 10 8 23 0 31-8-8-8-21 0-31zM50 50c-10 8-23 8-31 0 8-8 21-8 31 0z"/></g></symbol>
+  <symbol id="i-s1" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle pathLength="1" cx="60" cy="42" r="20"/><circle pathLength="1" cx="78" cy="60" r="20"/><circle pathLength="1" cx="60" cy="78" r="20"/><circle pathLength="1" cx="42" cy="60" r="20"/><circle pathLength="1" cx="60" cy="60" r="9"/></g></symbol>
+  <symbol id="i-s2" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path pathLength="1" d="M28 22H18v76h10M92 22h10v76H92"/><rect pathLength="1" x="38" y="34" width="44" height="52"/><path pathLength="1" d="M60 72V54M60 54c-5-6-5-12 0-16 5 4 5 10 0 16zM60 62c5-4 11-4 14 0-3 4-9 4-14 0zM60 62c-5-4-11-4-14 0 3 4 9 4 14 0z"/></g></symbol>
+  <symbol id="i-s3" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path pathLength="1" d="M30 46h60l-6 54H36z"/><path pathLength="1" d="M46 46v-6a14 14 0 0 1 28 0v6"/><path pathLength="1" d="M18 30h12M90 30h12M60 14v8M40 66h40M44 80h32"/></g></symbol>
+  <symbol id="i-s4" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path pathLength="1" d="M46 62h28v40H46zM40 102h40"/><path pathLength="1" d="M60 62V46"/><circle pathLength="1" cx="60" cy="34" r="12"/><circle pathLength="1" cx="44" cy="44" r="9"/><circle pathLength="1" cx="76" cy="44" r="9"/><path pathLength="1" d="M52 76h16M52 88h16"/></g></symbol>
 </svg>
 
-<!-- [A] MÀN CHÀO MỪNG: tối đa 1 giây, 1 lần mỗi phiên, không hiện khi máy bật giảm chuyển động -->
+<!-- [A] MÀN CHÀO MỪNG: 1 lần mỗi lượt xem. Nền tối 6 cột, dấu hoa tự vẽ nét, chữ chào; rồi 6 cột trượt lên so le để lộ trang. Bấm để bỏ qua. -->
 <div class="intro" id="intro" aria-hidden="true">
-  <p class="intro__hello" lang="en">Welcome to</p>
-  <p class="intro__name">Quỳnh Như <em>Florist</em></p>
+  <div class="intro__cols"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro__c">
+    <svg class="intro__mark" viewBox="0 0 100 100"><use href="#i-mark"/></svg>
+    <p class="intro__hello" lang="en">Welcome</p>
+    <p class="intro__name">Quỳnh Như <em>Florist</em></p>
+  </div>
 </div>
 
 <a class="skip-link" href="#main">{{T_skip}}</a>
@@ -53,7 +62,7 @@
 {{LANG_SWITCH}}
 {{WISH_BTN}}
       <button type="button" class="nav__search-btn" aria-label="{{T_search_btn}}"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
-      <button type="button" class="nav__burger" aria-expanded="false" aria-controls="nav-menu" aria-label="{{T_nav_open}}"><span></span><span></span></button>
+{{TN_PILLS}}      <button type="button" class="nav__burger" aria-expanded="false" aria-controls="nav-menu" aria-label="{{T_nav_open}}"><span></span><span></span></button>
     </div>
   </div>
 </header>

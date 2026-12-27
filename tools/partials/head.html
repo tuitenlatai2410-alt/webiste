@@ -38,10 +38,9 @@
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 {{HERO_PRELOAD}}
 <script>
-/* Bật chế độ JS + màn chào mừng 1 lần mỗi phiên, tối đa 1 giây; tắt hẳn khi máy bật giảm chuyển động */
+/* Bật chế độ JS + màn chào mừng 1 lần mỗi lượt xem (sessionStorage) */
 (function(d){var c=d.documentElement,show=true;c.className=c.className.replace('no-js','js');
 try{show=!sessionStorage.getItem('qnf-intro')}catch(e){}
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)show=false;
 if(show)c.classList.add('intro-on')})(document);
 </script>
 

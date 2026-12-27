@@ -766,15 +766,21 @@ for (const pg of ALL_PAGES) {
     NAV_ITEMS: ch.navItems(pg.navKey || pg.key),
     // Trang chủ: CSS phần dưới tải sau (hero nằm trong CSS quan trọng); trang con: tải ngay để không nháy giao diện
     STYLE_LINK: pg.key === 'home' ? STYLE_ASYNC : STYLE_BLOCK,
-    HERO_PRELOAD: pg.key === 'home' ? `<link rel="preload" as="image" imagesrcset="${HERO_SRCSET}" imagesizes="${HERO_SIZES}" fetchpriority="high">
+    HERO_PRELOAD: pg.key === 'home' && pg.lang !== 'vi' ? `<link rel="preload" as="image" imagesrcset="${HERO_SRCSET}" imagesizes="${HERO_SIZES}" fetchpriority="high">
 ` : '',
     HOME_STORIES: pg.key === 'home' ? HOME_STORY : '',
     HOME_FEATURED: pg.key === 'home' && pg.lang === 'vi' ? HOME_FEATURED : '',
     HOME_SPOTLIGHT: pg.key === 'home' && pg.lang === 'vi' ? HOME_SPOTLIGHT : '',
     HOME_BAND_A, HOME_BAND_B,
+    // Bản thử nghiệm trang chủ (mẫu chủ tiệm gửi 27/12): viên thuốc chỉ đoạn đang xem + nút Zalo trên thanh menu
+    TN_PILLS: pg.key === 'home' && pg.lang === 'vi' ? `      <p class="tn-sec" aria-hidden="true"><i></i><b>00</b><span>Trang chủ</span></p>
+      <a class="tn-zalo" href="${C.ZALO_URL}" target="_blank" rel="noopener">Nhắn Zalo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+` : '',
+    TN_COUNT: String(REAL.length),
     PAGE_EXTRA: pg.key === 'san-pham' ? '\n' + read('tools/partials/product-modal.html') : '',
   };
-  const raw = read('tools/partials/head.html') + read('tools/partials/top.html') + (pg.content || read(`tools/pages/${pg.tpl}.html`)) + read('tools/partials/bottom.html');
+  const headHtml = pg.key === 'home' && pg.lang === 'vi' ? read('tools/partials/head.html').replace('class="no-js"', 'class="no-js tn"') : read('tools/partials/head.html');
+  const raw = headHtml + read('tools/partials/top.html') + (pg.content || read(`tools/pages/${pg.tpl}.html`)) + read('tools/partials/bottom.html');
   // Thay nhiều lượt: phần chèn vào (popup sản phẩm, form) cũng chứa token như {{ZALO_URL}}
   let out = raw;
   for (let pass = 0; pass < 3 && /\{\{[A-Za-z0-9_-]+\}\}/.test(out); pass++) {

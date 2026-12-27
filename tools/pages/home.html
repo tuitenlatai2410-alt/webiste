@@ -1,74 +1,101 @@
-<!-- Đầu trang chủ: ảnh lớn tràn nền; "Quỳnh Như" vẽ từng nét mảnh chéo qua ảnh. Cuộn xuống: ảnh phóng lên, nghiêng nhẹ, rồi tách 6 lát để lộ đoạn "năm đầu tiên" -->
-<section class="hx" aria-labelledby="hero-title">
-  <div class="hx__f">
-    <div class="hx__cam">
-  <div class="hx__bg" data-cycle aria-hidden="true">
-        <picture class="on"><source media="(min-width:768px)" srcset="/assets/img/hero/hoa-ly-to-960.webp 960w, /assets/img/hero/hoa-ly-to-1500.webp 1500w" sizes="100vw" width="1500" height="938"><img src="/assets/img/hero/hoa-ly-doc-600.webp" srcset="/assets/img/hero/hoa-ly-doc-480.webp 480w, /assets/img/hero/hoa-ly-doc-600.webp 600w, /assets/img/hero/hoa-ly-doc-840.webp 840w" sizes="100vw" width="840" height="1050" alt="" fetchpriority="high" decoding="async"></picture>
-        <picture><img data-src="/assets/img/home/ct-06-1200.webp" data-srcset="/assets/img/home/ct-06-640.webp 640w, /assets/img/home/ct-06-1200.webp 1200w" sizes="100vw" width="1200" height="800" alt="" decoding="async"></picture>
-        <picture><img data-src="/assets/img/hero/gallery-2-1100.webp" data-srcset="/assets/img/hero/gallery-2-640.webp 640w, /assets/img/hero/gallery-2-1100.webp 1100w" sizes="100vw" width="1100" height="733" alt="" decoding="async"></picture>
-      </div>
-      <div class="hx__cuts" aria-hidden="true"><div class="hx__cut"><img alt="" decoding="async"></div><div class="hx__cut"><img alt="" decoding="async"></div><div class="hx__cut"><img alt="" decoding="async"></div><div class="hx__cut"><img alt="" decoding="async"></div><div class="hx__cut"><img alt="" decoding="async"></div><div class="hx__cut"><img alt="" decoding="async"></div></div>
+<!-- TRANG CHỦ BẢN THỬ NGHIỆM (học bố cục từ mẫu chủ tiệm gửi 27/12): nền tối, các khối sáng / hồng có góc vát.
+     Thứ tự: 00 Đầu trang · 01 Con số · 02 Dịch vụ · 03 Cách tiệm làm · 04 Đặt hoa · 05 Mẫu hoa.
+     Mọi chuyển động dùng chung một kiểu: khối mở theo đường chéo (clip-path), 0,9s, cùng đường cong. -->
+<div class="tn-page">
+
+<section class="th" id="tn-00" data-sec="00|Trang chủ" aria-labelledby="hero-title">
+  <div class="th__ph tk tk--ph" aria-hidden="true">
+    <div class="th__bg" data-cycle>
+      <picture class="on"><source media="(min-width:768px)" srcset="/assets/img/hero/hoa-ly-to-960.webp 960w, /assets/img/hero/hoa-ly-to-1500.webp 1500w" sizes="100vw" width="1500" height="938"><img src="/assets/img/hero/hoa-ly-doc-600.webp" srcset="/assets/img/hero/hoa-ly-doc-480.webp 480w, /assets/img/hero/hoa-ly-doc-600.webp 600w, /assets/img/hero/hoa-ly-doc-840.webp 840w" sizes="100vw" width="840" height="1050" alt="" fetchpriority="high" decoding="async"></picture>
+      <picture><img data-src="/assets/img/home/ct-06-1200.webp" data-srcset="/assets/img/home/ct-06-640.webp 640w, /assets/img/home/ct-06-1200.webp 1200w" sizes="100vw" width="1200" height="800" alt="" decoding="async"></picture>
+      <picture><img data-src="/assets/img/hero/gallery-2-1100.webp" data-srcset="/assets/img/hero/gallery-2-640.webp 640w, /assets/img/hero/gallery-2-1100.webp 1100w" sizes="100vw" width="1100" height="733" alt="" decoding="async"></picture>
     </div>
-    <div class="hx__wrap">
-      <h1 id="hero-title" class="sr-only">Quỳnh Như Florist – tiệm hoa sáp nhỏ tại Thủ Dầu Một – Bình Dương</h1>
-      <p class="hx__tag" aria-hidden="true"><span class="hx__tri"></span>Tiệm hoa nhỏ tại Thủ Dầu Một – Bình Dương</p>
+    <svg class="th__mark tn-mark" viewBox="0 0 100 100"><use href="#i-mark"/></svg>
+    <span class="th__line th__line--h"></span><span class="th__line th__line--v"></span>
+  </div>
+  <div class="th__pk tk tk--pk">
+    <p class="th__lbl"><span>Thủ Dầu Một · Bình Dương</span><span>Năm đầu tiên</span></p>
+    <p class="th__pk-t">Hoa sáp theo dịp và trụ hoa để bàn decor. Hoa sáp giữ được dáng và màu lâu, nên mỗi món quà có thể ở lại bên người nhận thật lâu sau ngày trao.</p>
+  </div>
+  <p class="th__chip">Quỳnh Như Florist · hoa sáp</p>
+  <div class="th__lt tk tk--lt">
+    <h1 id="hero-title" class="th__h tn-h">Tiệm hoa sáp nhỏ<br>tại Thủ Dầu Một – Bình Dương.</h1>
+    <div class="th__foot">
+      <ul class="th__social" aria-label="Mạng xã hội của Quỳnh Như Florist">
+        <li><a href="{{FACEBOOK_URL}}" target="_blank" rel="noopener" aria-label="Facebook của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="{{TIKTOK_URL}}" target="_blank" rel="noopener" aria-label="TikTok của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+        <li><a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+      </ul>
     </div>
-  <ul class="hx__social" aria-label="Mạng xã hội của Quỳnh Như Florist">
-      <li><a class="follow__fb" href="{{FACEBOOK_URL}}" target="_blank" rel="noopener" aria-label="Facebook của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
-      <li><a class="follow__tt" href="{{TIKTOK_URL}}" target="_blank" rel="noopener" aria-label="TikTok của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
-      <li><a class="follow__ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-      <li><a class="follow__zl" href="{{ZALO_URL}}" target="_blank" rel="noopener" aria-label="Zalo của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-chat"/></svg></a></li>
-    </ul>
   </div>
 </section>
 
-<section class="band" aria-labelledby="band-title">
-  <div class="band__f">
-    <div class="band__tilt"><div class="band__row band__row--a">{{HOME_BAND_A}}</div></div>
-    <div class="band__mid">
-      <div class="band__l">
-        <p class="band__k">Quỳnh Như Florist · Năm đầu tiên</p>
-        <div class="band__end">
-          <h2 id="band-title" class="band__h">Gần 500 bó hoa.<br>Năm đầu tiên.</h2>
-          <a class="band__a" href="/gioi-thieu/">Xem câu chuyện của tiệm →</a>
-        </div>
-      </div>
-      <div class="band__r" aria-hidden="true">
-        <span class="band__ar"></span>
-        <div><div class="band__n"><span class="band__d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="band__d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="band__d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></div><p class="band__u">bó hoa</p></div>
-      </div>
-    </div>
-    <div class="band__tilt"><div class="band__row band__row--b">{{HOME_BAND_B}}</div></div>
+<section class="tf" id="tn-01" data-sec="01|Con số" aria-labelledby="tf-title">
+  <ul class="tf__grid">
+    <li class="tf__c tk tk--pk"><span class="tf__n" data-to="500">500</span><span class="tf__l">Gần 500 bó hoa đã gửi đến khách</span></li>
+    <li class="tf__c tk tk--pk"><span class="tf__n">&lt;1</span><span class="tf__l">Dưới 1 năm đồng hành cùng khách hàng</span></li>
+    <li class="tf__c tk tk--pk"><span class="tf__n" data-to="{{TN_COUNT}}">{{TN_COUNT}}</span><span class="tf__l">Mẫu hoa thật trên web, chụp lúc trao cho khách</span></li>
+    <li class="tf__c tk tk--pk"><span class="tf__n">4–5</span><span class="tf__l">Ngày đặt trước cho mẫu theo yêu cầu</span></li>
+  </ul>
+  <div class="tf__p tk tk--lt">
+    <h2 id="tf-title" class="tn-h">Tiệm còn mới,<br>mỗi bó hoa làm thật trọn vẹn.</h2>
+    <p class="tf__t">Trong chưa tới một năm, tiệm đã gửi đi gần 500 bó hoa đến khách hàng trong khu vực. Mỗi bó hoa đều được làm với mong muốn mang đến cho bạn một trải nghiệm thật trọn vẹn — từ lúc tư vấn đến khi hoa được trao tận tay người nhận.</p>
   </div>
 </section>
 
-{{HOME_SPOTLIGHT}}<section class="mrows" aria-label="Đặt hoa ở Quỳnh Như Florist">
-  <div class="wrap">
-    <article class="mrow reveal">
-      <figure class="mrow__img"><img src="/assets/img/hero/gallery-1-1100.webp" srcset="/assets/img/hero/gallery-1-640.webp 640w, /assets/img/hero/gallery-1-1100.webp 1100w" sizes="(min-width:1024px) 560px, 100vw" width="1100" height="733" alt="Hai bó hoa sáp hồng pastel điểm cúc trắng, một bó trong túi giấy kraft" loading="lazy" decoding="async"></figure>
-      <div class="mrow__txt"><p class="mrow__no">01</p><h2 class="mrow__t">Hoa sáp theo dịp</h2><p>Sinh nhật, kỷ niệm, tốt nghiệp, 20/10, 20/11. Bạn cho tiệm biết dịp và người nhận, tiệm gợi ý mẫu và màu.</p></div>
-    </article>
-    <article class="mrow mrow--rev reveal">
-      <figure class="mrow__img"><img src="/assets/img/hero/hoa-ly-ngang-736.webp" srcset="/assets/img/hero/hoa-ly-ngang-480.webp 480w, /assets/img/hero/hoa-ly-ngang-736.webp 736w" sizes="(min-width:1024px) 560px, 100vw" width="460" height="733" alt="Cận cảnh cánh hoa ly sáp trắng đính hạt" fetchpriority="high" decoding="async"></figure>
-      <div class="mrow__txt"><p class="mrow__no">02</p><h2 class="mrow__t">Làm theo mẫu bạn chọn</h2><p>Gửi ảnh mẫu qua Zalo. Mẫu theo yêu cầu đặt trước 4–5 ngày; nếu phải đổi màu hay loại hoa, tiệm báo trước.</p></div>
-    </article>
-    <article class="mrow reveal">
-      <figure class="mrow__img"><img src="/assets/img/hero/gallery-2-1100.webp" srcset="/assets/img/hero/gallery-2-640.webp 640w, /assets/img/hero/gallery-2-1100.webp 1100w" sizes="(min-width:1024px) 560px, 100vw" width="1100" height="733" alt="Bó hoa sáp xanh dương gói giấy đen đặt cạnh túi giấy kraft" loading="lazy" decoding="async"></figure>
-      <div class="mrow__txt"><p class="mrow__no">03</p><h2 class="mrow__t">Nhận hoa</h2><p>Mẫu có sẵn nhận ngay trong ngày tại tiệm ở Phú Lợi, Thủ Dầu Một. Giờ làm việc 07:00 – 22:00.</p></div>
-    </article>
+<section class="ts tk tk--lt" id="tn-02" data-sec="02|Dịch vụ" aria-labelledby="ts-title">
+  <div class="ts__head">
+    <h2 id="ts-title" class="tn-h">Hoa sáp theo dịp<br>và trụ hoa để bàn decor.</h2>
+    <a class="tn-btn" href="/san-pham/">Xem mẫu hoa <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <ul class="ts__grid">
+    <li class="ts__c ts__c--pk tk tk--pk"><p class="ts__k"><span>01</span>Hoa sáp theo dịp</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s1"/></svg><p class="ts__d">Sinh nhật, kỷ niệm, tốt nghiệp, 20/10, 20/11. Bạn cho tiệm biết dịp và người nhận, tiệm gợi ý mẫu và màu.</p></li>
+    <li class="ts__c tk tk--dk"><p class="ts__k"><span>02</span>Làm theo mẫu bạn chọn</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s2"/></svg><p class="ts__d">Gửi ảnh mẫu qua Zalo. Mẫu theo yêu cầu đặt trước 4–5 ngày; nếu phải đổi màu hay loại hoa, tiệm báo trước.</p></li>
+    <li class="ts__c tk tk--dk"><p class="ts__k"><span>03</span>Nhận hoa</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s3"/></svg><p class="ts__d">Mẫu có sẵn nhận ngay trong ngày tại tiệm ở Phú Lợi, Thủ Dầu Một. Giờ làm việc 07:00 – 22:00.</p></li>
+    <li class="ts__c tk tk--dk"><p class="ts__k"><span>04</span>Trụ hoa để bàn decor</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s4"/></svg><p class="ts__d">Hoa sáp giữ được dáng và màu lâu, nên món quà có thể ở lại bên người nhận thật lâu sau ngày trao.</p></li>
+  </ul>
+</section>
+
+<section class="tp tk tk--lt" id="tn-03" data-sec="03|Cách tiệm làm" aria-labelledby="tp-title">
+  <h2 id="tp-title" class="tp__h tn-h">Triết lý<br>của tiệm.</h2>
+  <div class="tp__list">
+    <details class="tp__it" open><summary><span class="tp__no">01</span>Đúng như hình<i aria-hidden="true"></i></summary><p>Tiệm làm hoa sát với mẫu đã thống nhất cùng bạn, để món quà nhận được đúng như những gì bạn chọn.</p></details>
+    <details class="tp__it"><summary><span class="tp__no">02</span>Dám nói “chưa phù hợp”<i aria-hidden="true"></i></summary><p>Nếu một mẫu hoa không hợp với dịp bạn cần, tiệm sẵn sàng góp ý và từ chối làm mẫu đó, rồi cùng bạn tìm lựa chọn phù hợp hơn.</p></details>
+    <details class="tp__it"><summary><span class="tp__no">03</span>Hỗ trợ tận tâm<i aria-hidden="true"></i></summary><p>Từ lúc bạn nhắn tin đến khi hoa được nhận, tiệm luôn sẵn sàng lắng nghe và hỗ trợ.</p></details>
+    <a class="tp__more" href="/gioi-thieu/">Xem câu chuyện của tiệm <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <figure class="tp__ph"><img src="/assets/img/home/ct-06-640.webp" srcset="/assets/img/home/ct-06-640.webp 640w, /assets/img/home/ct-06-1200.webp 1200w" sizes="(min-width:900px) 240px, 40vw" width="640" height="427" alt="Bó hồng trắng điểm hồng phấn, lót ren" loading="lazy" decoding="async"></figure>
+</section>
+
+<section class="tw" id="tn-04" data-sec="04|Đặt hoa" aria-labelledby="tw-title">
+  <div class="tw__head">
+    <div><h2 id="tw-title" class="tn-h">Từ lúc nhắn tin<br>đến khi nhận hoa.</h2><span class="tw__bar" aria-hidden="true"><i></i></span></div>
+    <p class="tw__t">Gồm 4 bước: nhắn tin, tư vấn và chốt mẫu, làm hoa, nhận hoa. Bạn nhắn Zalo {{PHONE_DISPLAY}} dịp, ngày cần hoa và mẫu bạn thích.</p>
+  </div>
+  <ol class="tw__cols">
+    <li class="tw__c"><figure><img src="/assets/img/hero/gallery-1-640.webp" width="640" height="427" alt="Hai bó hoa sáp hồng pastel điểm cúc trắng, một bó trong túi giấy kraft" loading="lazy" decoding="async"></figure><p class="tw__k"><span>01</span>Nhắn tin</p><p class="tw__d">Gửi dịp, ngày cần hoa và mẫu bạn thích qua Zalo.</p></li>
+    <li class="tw__c"><figure><img src="/assets/img/home/ct-02-640.webp" width="640" height="427" alt="Cận cảnh bó hoa xanh dương giấy đen cạnh túi giấy" loading="lazy" decoding="async"></figure><p class="tw__k"><span>02</span>Tư vấn &amp; chốt mẫu</p><p class="tw__d">Tiệm gợi ý mẫu, màu và báo giá theo nhu cầu.</p></li>
+    <li class="tw__c"><figure><img src="/assets/img/home/ct-03-640.webp" width="640" height="427" alt="Bó hồng nhiều lớp giấy, hoa ly viền ren" loading="lazy" decoding="async"></figure><p class="tw__k"><span>03</span>Làm hoa</p><p class="tw__d">Mẫu theo yêu cầu đặt trước 4–5 ngày; mẫu có sẵn có thể nhận ngay trong ngày.</p></li>
+    <li class="tw__c"><figure><img src="/assets/img/home/ct-01-640.webp" width="640" height="427" alt="Hộp hồng đỏ nơ lụa đóng sẵn cạnh túi giấy, chờ giao" loading="lazy" decoding="async"></figure><p class="tw__k"><span>04</span>Nhận hoa</p><p class="tw__d">Nhận tại tiệm hoặc trao đổi thêm về giao hoa.</p></li>
+  </ol>
+</section>
+
+<section class="tj tk tk--lt" id="tn-05" data-sec="05|Mẫu hoa" aria-labelledby="tj-title">
+  <div class="tj__head">
+    <div><h2 id="tj-title" class="tn-h">Mẫu hoa sáp<br>của tiệm.</h2><p class="tj__s">Hoa thật của tiệm, chụp lúc trao cho khách.</p></div>
+    <a class="tn-btn tn-btn--pk" href="/san-pham/">Xem tất cả {{TN_COUNT}} mẫu <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="tj__rows" aria-label="Một số mẫu hoa sáp của tiệm">
+    <div class="band__row band__row--a">{{HOME_BAND_A}}</div>
+    <div class="band__row band__row--b">{{HOME_BAND_B}}</div>
   </div>
 </section>
 
-{{HOME_FEATURED}}
-{{HOME_STORIES}}
-<section class="mband" aria-labelledby="mband-title">
-  <img src="/assets/img/hero/hoa-bo-hong-1500.webp" srcset="/assets/img/hero/hoa-bo-hong-960.webp 960w, /assets/img/hero/hoa-bo-hong-1500.webp 1500w" sizes="100vw" width="1500" height="1000" alt="Hai bó hoa sáp tông hồng pastel điểm cúc trắng và hoa nhỏ màu xanh" loading="lazy" decoding="async">
-  <div class="mband__txt wrap"><h2 id="mband-title" class="mband__t">Mẫu hoa sáp của tiệm</h2><p>Hoa thật của tiệm, chụp lúc trao cho khách.</p><a class="mbtn mbtn--light" href="/san-pham/">Xem tất cả mẫu</a></div>
-</section>
-<!-- LỜI CHÚC HÔM NAY: mỗi ngày (giờ Việt Nam) một câu từ kho assets/data/loi-chuc.json -->
+{{HOME_SPOTLIGHT}}{{HOME_STORIES}}
 <section class="loichuc" aria-labelledby="loichuc-title" data-src="/assets/data/loi-chuc.json">
   <div class="wrap">
     <h2 class="loichuc__lead" id="loichuc-title">Lời chúc hôm nay</h2>
     <p class="loichuc__q">{{TODAY_QUOTE}}</p>
   </div>
 </section>
+</div>

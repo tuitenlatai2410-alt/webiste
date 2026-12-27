@@ -118,15 +118,17 @@
     if (!intro || !html.classList.contains('intro-on')) return;
     var done = false;
     store('sessionStorage', 'qnf-intro', '1');
+    // Dấu hoa tự vẽ + chữ chào (khoảng 2 giây) → 6 cột trượt lên so le, đầu trang mở ra theo
     function finish() {
       if (done) return; done = true;
       intro.classList.add('is-out');
-      setTimeout(function () { html.classList.remove('intro-on'); intro.remove(); }, 300);
+      setTimeout(function () { html.classList.add('tn-go'); }, 250);
+      setTimeout(function () { html.classList.remove('intro-on'); intro.remove(); }, 1300);
     }
     intro.addEventListener('click', finish);
-    // Tính từ lúc trang bắt đầu hiện: 0,7 giây hiện + 0,3 giây mờ dần = tối đa 1 giây
-    setTimeout(finish, Math.max(150, 700 - (window.performance ? performance.now() : 0)));
+    setTimeout(finish, Math.max(400, 2300 - (window.performance ? performance.now() : 0)));
   }
+
 
   /* =========================================================
      LỜI CHÚC HÔM NAY — mỗi ngày (giờ Việt Nam) một câu từ kho lời chúc (trang chủ)
@@ -162,7 +164,7 @@
     // Menu thả xuống kiểu Nike (máy tính): rê chuột / focus vào MỘT mục → chỉ hạ phần của mục đó
     var mega = $('#mega'), list = $('.nav__list', nav);
     if (!mega || !list) return;
-    var desk = window.matchMedia('(min-width:1024px)'), panels = $$('.mega__panel', mega), t;
+    var desk0 = window.matchMedia('(min-width:1024px)'), desk = { get matches() { return desk0.matches && !html.classList.contains('tn'); } }, panels = $$('.mega__panel', mega), t;
     var dim = doc.createElement('div'); dim.className = 'mega-dim'; dim.setAttribute('aria-hidden', 'true'); doc.body.appendChild(dim);
     function syncPanels() { panels.forEach(function (d) { d.open = desk.matches; d.querySelector('summary').tabIndex = desk.matches ? -1 : 0; }); }
     syncPanels();
@@ -178,7 +180,7 @@
       panels.forEach(function (d) { d.classList.toggle('is-on', d === pnl); });
       nav.classList.add('is-mega'); html.classList.add('mega-on');
     }
-    if (desk.addEventListener) desk.addEventListener('change', function () { syncPanels(); hide(); });
+    if (desk0.addEventListener) desk0.addEventListener('change', function () { syncPanels(); hide(); });
     $$('li', list).forEach(function (li) { li.addEventListener('mouseenter', function () { show(li); }); });
     mega.addEventListener('mouseenter', function () { clearTimeout(t); });
     nav.addEventListener('mouseleave', function () { t = setTimeout(hide, 160); });
@@ -576,55 +578,76 @@
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
 
-  /* Đầu trang khi cuộn: p 0→0,5 ảnh phóng 1→1,18 và nghiêng 0→-3°, chữ trôi lên rồi mờ;
-     p 0,5→1 ảnh tách 6 lát trượt so le lên/xuống để lộ đoạn bên dưới */
-  function initHxScroll() {
-    var hero = $('.hx');
-    if (!hero) return;
-    var frame = $('.hx__f', hero), cam = $('.hx__cam', hero), wrap = $('.hx__wrap', hero), cuts = $$('.hx__cut', hero), state = '';
-    function fillCuts() {
-      var on = $('.hx__bg picture.on img', hero) || $('.hx__bg img', hero), src = on && (on.currentSrc || on.src);
-      if (!src) return;
-      cuts.forEach(function (c) { var im = c.firstElementChild; if (im.getAttribute('src') !== src) im.src = src; });
+  /* =========================================================
+     TRANG CHỦ THỬ NGHIỆM (.tn) — một kiểu chuyển động chung:
+     khối góc vát mọc theo đường chéo khi lướt tới (.tk → .is-in), icon tự vẽ nét,
+     viên thuốc trên menu đổi tên đoạn đang xem, số tự đếm, thanh tiến trình theo cuộn, dải ảnh tự chạy.
+     ========================================================= */
+  function initTn() {
+    if (!html.classList.contains('tn')) return;
+    // Đầu trang mở ra khi màn chào rút đi (hoặc ngay nếu không có màn chào)
+    if (!html.classList.contains('intro-on')) html.classList.add('tn-go');
+
+    var tks = $$('.tn-page .tk').filter(function (el) { return !el.closest('.th'); });
+    function countUp(box) {
+      $$('[data-to]', box).forEach(function (el) {
+        var to = parseInt(el.getAttribute('data-to'), 10), t0 = 0;
+        if (!(to > 0)) return;
+        el.textContent = '0';
+        requestAnimationFrame(function step(t) {
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / 1600);
+          el.textContent = String(Math.round((1 - Math.pow(1 - k, 3)) * to));
+          if (k < 1) requestAnimationFrame(step);
+        });
+      });
     }
-    var hm = {};
-    function hmeasure() { hm.T = parseFloat(getComputedStyle(frame).top) || 0; hm.span = hero.offsetHeight - frame.offsetHeight; }
-    hmeasure(); window.addEventListener('resize', hmeasure); window.addEventListener('load', hmeasure);
+    // Đo vị trí khi cuộn (dùng chung vòng cuộn của trang); khối đã hiện thì bỏ khỏi danh sách
+    var wait = tks.slice();
     scrollJobs.push(function (vh) {
-      var r = hero.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      var T = hm.T, span = hm.span;
-      var p = span > 0 ? clamp01((T - r.top) / span) : 0;
-      var a = ease(clamp01(p / 0.5)), b = clamp01((p - 0.5) / 0.5);
-      cam.style.transform = p > 0 ? 'scale(' + (1 + 0.18 * a).toFixed(4) + ') rotate(' + (-3 * a).toFixed(3) + 'deg)' : '';
-      wrap.style.transform = p > 0 ? 'translateY(' + (-14 * a).toFixed(2) + 'vh)' : '';
-      wrap.style.opacity = p > 0 ? (1 - clamp01(p / 0.42)).toFixed(3) : '';
-      var cut = b > 0;
-      if (cut && state !== 'cut') fillCuts();
-      if ((cut ? 'cut' : '') !== state) { state = cut ? 'cut' : ''; hero.classList.toggle('is-cut', cut); }
-      if (cut) cuts.forEach(function (c, i) {
-        var k = ease(clamp01(b * 1.35 - i * 0.07));
-        c.style.transform = 'translateY(' + ((i % 2 ? 1 : -1) * 112 * k).toFixed(2) + '%)';
+      if (!wait.length) return;
+      wait = wait.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.88 && r.bottom > 0) { el.classList.add('is-in'); countUp(el); setTimeout(function () { el.classList.add('is-done'); }, 1400); return false; }
+        return true;
       });
     });
-    window._qnScrollKick();
-  }
 
-  /* Đoạn "năm đầu tiên": hai dải ảnh chạy ngược chiều theo tay cuộn; số lăn 001→500;
-     mũi tên đảo chiều khi cuộn ngược; cuối đoạn hiện câu ngắn */
-  function initBand() {
-    var sec = $('.band');
-    if (!sec) return;
-    var hero = $('.hx'), cols = $$('.band__d > span', sec), rows = [$('.band__row--a', sec), $('.band__row--b', sec)];
-    var TOTAL = 500, DUR = 2600, lastY = window.scrollY, shown = -1, down = false, state = 'idle', raf = 0, off = null;
-    function setNum(n) {
-      if (n === shown) return; shown = n;
-      var str = ('00' + n).slice(-3);
-      for (var i = 0; i < cols.length; i++) cols[i].style.transform = 'translateY(-' + str.charAt(i) + 'em)';
+    // Viên thuốc: tên đoạn đang nằm giữa màn hình
+    var pill = $('.tn-sec');
+    if (pill && 'IntersectionObserver' in window) {
+      var pb = $('b', pill), ps = $('span', pill), cur = '00';
+      var so = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var v = (e.target.getAttribute('data-sec') || '').split('|');
+          if (v[0] === cur) return; cur = v[0];
+          pb.textContent = v[0]; ps.textContent = v[1];
+          pill.classList.remove('is-swap'); void pill.offsetWidth; pill.classList.add('is-swap');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      $$('[data-sec]').forEach(function (el) { so.observe(el); });
     }
-    // Dải ảnh: một bộ ảnh dài ít nhất 1,3 lần màn hình, rồi nhân đôi cả bộ; chạy từ 0 tới -50% là nối vòng liền mạch.
+
+    // Logo nhỏ hiện khi qua đầu trang; ảnh đầu trang trôi nhẹ; thanh tiến trình + cột đang sáng ở đoạn Đặt hoa
+    var th = $('.th'), ph = th && $('.th__bg', th), tw = $('.tw'), bar = tw && $('.tw__bar i', tw), cols = tw ? $$('.tw__c', tw) : [], downOn = false, onN = -1;
+    scrollJobs.push(function (vh, y) {
+      var dn = y > vh * 0.55; if (dn !== downOn) { downOn = dn; html.classList.toggle('tn-down', dn); }
+      if (ph && y < vh * 1.2) ph.style.setProperty('--py', (y * 0.12).toFixed(1) + 'px');
+      if (tw) {
+        var r = tw.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) {
+          var p = clamp01((vh * 0.8 - r.top) / (r.height * 0.9));
+          bar.style.setProperty('--tw', p.toFixed(3));
+          var n = Math.min(cols.length, Math.floor(p * cols.length + 0.25));
+          if (n !== onN) { onN = n; cols.forEach(function (c, i) { c.classList.toggle('is-on', i < n); }); }
+        }
+      }
+    });
+
+    // Dải ảnh mẫu: tự chạy đều, ngược chiều; nối vòng liền mạch; dừng khi khuất màn hình
+    var tj = $('.tj'), rows = tj ? $$('.band__row', tj) : [];
     function build(row) {
-      if (!row) return;
       var orig = row._orig || (row._orig = Array.prototype.slice.call(row.children));
       row.classList.remove('is-run');
       while (row.children.length > orig.length) row.removeChild(row.lastElementChild);
@@ -639,32 +662,18 @@
     rows.forEach(build);
     var lw = window.innerWidth, rt;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (Math.abs(window.innerWidth - lw) > 40) { lw = window.innerWidth; rows.forEach(build); } }, 200); });
-    // Số tự đếm 1 → 500 khi đoạn này hiện ra; cuộn đi hẳn rồi quay lại thì đếm lại từ đầu.
-    function count() {
-      var t0 = 0; state = 'run';
-      raf = requestAnimationFrame(function step(t) {
-        if (!t0) t0 = t;
-        var k = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
-        setNum(Math.max(1, Math.round(e * TOTAL)));
-        if (k < 1) raf = requestAnimationFrame(step); else { state = 'done'; sec.classList.add('is-end'); }
+    if (tj) {
+      var off = null;
+      scrollJobs.push(function (vh) {
+        var r = tj.getBoundingClientRect(), o = r.bottom < 0 || r.top > vh;
+        if (o !== off) { off = o; tj.classList.toggle('is-off', o); }
       });
     }
-    function reset() { cancelAnimationFrame(raf); state = 'idle'; setNum(1); sec.classList.remove('is-end'); }
-    setNum(1);
-    scrollJobs.push(function (vh, y) {
-      var r = sec.getBoundingClientRect(), hb = hero ? hero.getBoundingClientRect().bottom : 0;
-      // Ảnh đầu trang tách xong đúng lúc đáy đoạn đầu trang chạm đáy màn hình (hb = vh); các lát đã gần ra hết khi hb ≈ 1,15 vh.
-      var gone = r.bottom < 0 || r.top > vh || hb > vh * 1.3;
-      if (gone !== off) { off = gone; sec.classList.toggle('is-off', gone); }
-      if (gone) { if (state !== 'idle') reset(); }
-      else if (state === 'idle' && hb <= vh * 1.15 && r.bottom > vh * 0.5) count();
-      if (y !== lastY) { var d = y < lastY; if (d !== down) { down = d; sec.classList.toggle('is-down', d); } }
-      lastY = y;
-    });
     window._qnScrollKick();
   }
+
   function initHx() {
-    var hero = $('.hx');
+    var hero = $('.th') || $('.hx');
     if (!hero) return;
     // Ảnh phụ chỉ tải sau khi trang tải xong
     window.addEventListener('load', function () {
@@ -1259,8 +1268,7 @@
   initStorySlider();
   initHeroSlider();
   initHx();
-  initHxScroll();
-  initBand();
+  initTn();
   initModal();
   initOrder();
   initStoryRow();
