@@ -561,7 +561,6 @@
      ========================================================= */
   /* =========================================================
      ĐẦU TRANG CHỦ — ảnh lớn tự đổi mỗi 6 giây (lặp mãi);
-     tên tiệm vẽ từng nét bút, hiện rõ 2 giây rồi viết lại
      ========================================================= */
   /* Cuộn mượt: một vòng requestAnimationFrame cho cả đầu trang và đoạn "năm đầu tiên";
      chỉ đổi transform/opacity, đọc vị trí một lần mỗi khung hình */
@@ -662,48 +661,6 @@
         setTimeout(loop, 6000);
       }, 6000 + k * 1200);
     });
-    if (!window.fetch || !('IntersectionObserver' in window)) return;
-    var svg = $('.hx__sign', hero), g = $('.hx__strokes', hero), ink = $('.hx__ink', hero);
-    if (!svg || !g) return;
-    var NS = 'http://www.w3.org/2000/svg', SPEED = 0.9, HOLD = 2000;
-    var lines = [], idx = 0, start = 0;
-    function reset() {
-      lines.forEach(function (el) { el.style.strokeDasharray = el._L + ' ' + el._L; el.style.strokeDashoffset = el._L; el.style.visibility = 'hidden'; });
-    }
-    function frame(now) {
-      if (!start) start = now;
-      var el = lines[idx], dur = el._L / SPEED;
-      var t = dur > 0 ? Math.min(1, (now - start) / dur) : 1;
-      el.style.visibility = 'visible'; el.style.strokeDashoffset = el._L * (1 - t);
-      if (t >= 1) { idx++; start = 0; }
-      if (idx < lines.length) requestAnimationFrame(frame);
-      else { hero.classList.remove('is-writing'); hero.classList.add('is-done'); setTimeout(rewrite, HOLD); }
-    }
-    function play() {
-      ink.classList.remove('out'); hero.classList.remove('is-done'); hero.classList.add('is-writing');
-      reset(); idx = 0; start = 0; requestAnimationFrame(frame);
-    }
-    function rewrite() {
-      if (document.hidden || hero.getBoundingClientRect().bottom < 0) { setTimeout(rewrite, 1000); return; }
-      ink.classList.add('out'); setTimeout(play, 700);
-    }
-    fetch('/assets/data/net-but-v5.json').then(function (r) { return r.json(); }).then(function (net) {
-      net.forEach(function (list, li) {
-        list.forEach(function (it) {
-          var el = doc.createElementNS(NS, 'path');
-          el.setAttribute('d', it[0]);
-          g.appendChild(el); el._L = el.getTotalLength(); el._li = li;
-          if (el._L > 0.5) lines.push(el);
-        });
-      });
-      if (!lines.length) return;
-      // Nét luôn dày khoảng 6px trên màn hình, dù chữ được phóng to hay thu nhỏ
-      function thick() { var u = 1150 / (svg.clientWidth || 1150); g.setAttribute('stroke-width', (6 * u).toFixed(2)); }
-      thick(); window.addEventListener('resize', thick);
-      if (reduced) { lines.forEach(function (el) { el.style.visibility = 'visible'; }); return; }
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } });
-      io.observe(hero);
-    }).catch(function () {});
   }
 
   /* =========================================================

@@ -231,8 +231,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
   html{scroll-behavior:auto}
   .intro{display:none!important}
 }
-/* Đầu trang chủ (28/12/2026, theo mẫu chủ tiệm gửi): ảnh lớn tràn nền tự đổi; "Quỳnh Như" nét mảnh hồng
-   vẽ từng nét, chạy chéo qua ảnh; FLORIST dọc mép phải. Đoạn cao 200vh, khung dính: cuộn xuống thì ảnh
+/* Đầu trang chủ (28/12/2026, theo mẫu chủ tiệm gửi): ảnh lớn tràn nền tự đổi; đoạn cao 200vh, khung dính: cuộn xuống thì ảnh
    phóng lên và nghiêng nhẹ, rồi tách 6 lát trượt so le để lộ đoạn "năm đầu tiên" nằm bên dưới.
    Chỉ đổi transform/opacity khi cuộn cho nhẹ máy. */
 .hx{position:relative;z-index:2;height:200vh;--hx-ink:#C2437A;--navh:65px}
@@ -256,19 +255,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hx.is-cut .hx__cut{will-change:transform}
 .hx.is-cut .hx__bg{visibility:hidden}
 .hx__wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
-.hx__mark{flex:none;width:190vw;transform:translateY(4%) rotate(-58deg)}
-.hx__sign{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 7px rgba(255,255,255,.7))}
-.hx__strokes path{fill:none;stroke:var(--hx-ink);stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
-.hx__ink{transition:opacity .6s ease}
-.hx__ink.out{opacity:0}
-.hx__fl{position:absolute;right:clamp(10px,2vw,30px);top:50%;margin:0;transform:translateY(-30%);writing-mode:vertical-rl;font-size:clamp(13px,1.5vw,21px);font-weight:600;letter-spacing:.5em;text-transform:uppercase;color:#2B1E27;text-shadow:0 0 8px rgba(255,255,255,.8)}
 .hx__tag{position:absolute;left:16px;top:18px;max-width:64vw;margin:0;display:flex;align-items:baseline;gap:10px;font-size:10px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#2B1E27;text-shadow:0 0 6px rgba(255,255,255,.9)}
 .hx__tri{flex:none;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--hx-ink)}
 .hx__social{display:none}
 @media (min-width:1024px){.hx,.band{--navh:85px}}
-@media (min-width:600px){.hx__mark{width:140vw;transform:translateY(2%) rotate(-48deg)}}
 @media (min-width:900px){
-  .hx__mark{width:min(88vw,1400px);transform:rotate(-27deg)}
   .hx__tag{top:auto;bottom:56px;left:clamp(18px,3vw,48px);max-width:none;font-size:11px}
   .hx__social{position:absolute;right:max(6px,calc((100vw - 1240px) / 4 + 3px));bottom:44px;display:flex;gap:4px;margin:0;padding:0;list-style:none;pointer-events:auto}
   .hx__social a{width:48px;height:48px;display:grid;place-items:center;color:#2B1E27;transition:color .25s,transform .3s var(--ease)}

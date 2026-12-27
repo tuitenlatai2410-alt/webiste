@@ -67,11 +67,9 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 ## Trang chủ: đầu trang + đoạn "năm đầu tiên" + Mẫu tiêu biểu (bản 28/12/2026, theo mẫu chủ tiệm gửi)
 - Chỉ trang chủ tiếng Việt. Trang tiếng Anh giữ đầu trang cũ.
 - **Đầu trang (đoạn cao 200vh, khung dính ngay dưới menu):**
-  - Ảnh lớn tràn nền, tự đổi mỗi 6 giây, phủ một lớp trắng rất nhẹ để nét chữ hồng dễ đọc.
-  - "Quỳnh Như" nét mảnh hồng #C2437A, vẽ từng nét chạy chéo qua ảnh. Viết xong giữ 2 giây rồi viết lại, lặp mãi.
-  - "FLORIST" dọc mép phải. Dòng "Tiệm hoa nhỏ tại Thủ Dầu Một – Bình Dương" ở góc trái (dưới trên máy tính, trên trên điện thoại).
-  - Cuộn xuống: ảnh phóng lên và nghiêng nhẹ, chữ trôi lên rồi mờ, sau đó ảnh tách 6 lát trượt so le để lộ đoạn "năm đầu tiên" nằm bên dưới.
-- **Nét chữ lấy từ** `assets/data/net-but-v5.json`, tạo từ font Be Vietnam Pro mảnh (chỉ dùng để tạo nét, không tải font này lên web). Đổi chữ thì làm lại tệp và đặt tên mới (v6…).
+  - Ảnh nền: hoa ly đính đá (phóng to bằng Canva) và hồng trắng, tự đổi mỗi 6 giây.
+  - Không đặt chữ lớn trên ảnh (chủ tiệm bỏ chữ "Quỳnh Như Florist" ngày 27/12). Chỉ có dòng nhỏ "Tiệm hoa nhỏ tại Thủ Dầu Một – Bình Dương" màu đậm ở góc, kèm icon mạng xã hội. Thẻ h1 ẩn, chỉ cho Google đọc.
+  - Cuộn xuống: ảnh phóng lên và nghiêng nhẹ, sau đó tách 6 lát trượt so le để lộ đoạn "năm đầu tiên" nằm bên dưới.
 - **Đoạn "năm đầu tiên" `.band`:**
   - Kéo lên nằm dưới đầu trang.
   - Hai dải ảnh mẫu thật chạy ngược chiều theo tay cuộn. Ảnh lấy tự động từ các mẫu đang bán.
@@ -84,4 +82,4 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 - **Hiệu ứng cuộn:**
   - Cả trang dùng chung một vòng `requestAnimationFrame` (`scrollJobs` trong main.js).
   - Chỉ đổi transform và opacity, để máy yếu vẫn mượt.
-- **Người bật "giảm chuyển động":** chữ hiện sẵn, không phóng, không tách lát, không trượt.
+- **Người bật "giảm chuyển động":** không phóng, không tách lát, không trượt.
