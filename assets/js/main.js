@@ -580,17 +580,20 @@
      p 0,5→1 ảnh tách 6 lát trượt so le lên/xuống để lộ đoạn bên dưới */
   function initHxScroll() {
     var hero = $('.hx');
-    if (!hero || reduced) return;
+    if (!hero) return;
     var frame = $('.hx__f', hero), cam = $('.hx__cam', hero), wrap = $('.hx__wrap', hero), cuts = $$('.hx__cut', hero), state = '';
     function fillCuts() {
       var on = $('.hx__bg picture.on img', hero) || $('.hx__bg img', hero), src = on && (on.currentSrc || on.src);
       if (!src) return;
       cuts.forEach(function (c) { var im = c.firstElementChild; if (im.getAttribute('src') !== src) im.src = src; });
     }
+    var hm = {};
+    function hmeasure() { hm.T = parseFloat(getComputedStyle(frame).top) || 0; hm.span = hero.offsetHeight - frame.offsetHeight; }
+    hmeasure(); window.addEventListener('resize', hmeasure); window.addEventListener('load', hmeasure);
     scrollJobs.push(function (vh) {
       var r = hero.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
-      var T = parseFloat(getComputedStyle(frame).top) || 0, span = hero.offsetHeight - frame.offsetHeight;
+      var T = hm.T, span = hm.span;
       var p = span > 0 ? clamp01((T - r.top) / span) : 0;
       var a = ease(clamp01(p / 0.5)), b = clamp01((p - 0.5) / 0.5);
       cam.style.transform = p > 0 ? 'scale(' + (1 + 0.18 * a).toFixed(4) + ') rotate(' + (-3 * a).toFixed(3) + 'deg)' : '';
@@ -612,25 +615,44 @@
   function initBand() {
     var sec = $('.band');
     if (!sec) return;
-    var hero = $('.hx'), frame = $('.band__f', sec), cols = $$('.band__d > span', sec), rowA = $('.band__row--a', sec), rowB = $('.band__row--b', sec);
+    var hero = $('.hx'), frame = $('.band__f', sec), cols = $$('.band__d > span', sec), rows = [$('.band__row--a', sec), $('.band__row--b', sec)];
     var TOTAL = 500, lastY = window.scrollY, shown = -1, down = false, end = false;
+    var m = { T: 0, span: 1, t: [0, 0] };
     function setNum(n) {
       if (n === shown) return; shown = n;
       var str = ('00' + n).slice(-3);
       for (var i = 0; i < cols.length; i++) cols[i].style.transform = 'translateY(-' + str.charAt(i) + 'em)';
     }
-    if (reduced) { setNum(TOTAL); sec.classList.add('is-end'); return; }
+    // Dải ảnh phải dài ít nhất 2,4 lần bề ngang màn hình: thiếu thì nhân bản thêm (bản sao để alt rỗng).
+    function fill(row) {
+      if (!row) return;
+      var orig = row._orig || (row._orig = Array.prototype.slice.call(row.children)), guard = 0;
+      while (row.scrollWidth < window.innerWidth * 2.4 && guard++ < 6) {
+        orig.forEach(function (im) { var c = im.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); row.appendChild(c); });
+      }
+    }
+    // Đo khi tải và khi đổi cỡ màn hình, không đo lại mỗi khung hình (lướt lên xuống liên tục vẫn nhẹ máy).
+    function measure() {
+      rows.forEach(fill);
+      var w = window.innerWidth;
+      m.T = parseFloat(getComputedStyle(frame).top) || 0;
+      m.span = sec.offsetHeight - frame.offsetHeight;
+      m.t = rows.map(function (r) { return r ? Math.max(0, r.scrollWidth - w * 1.1) : 0; });
+    }
+    measure();
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); window._qnScrollKick(); }, 120); });
+    window.addEventListener('load', function () { measure(); window._qnScrollKick(); });
     scrollJobs.push(function (vh, y) {
       var r = sec.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh * 1.2) return;
-      var T = parseFloat(getComputedStyle(frame).top) || 0, span = sec.offsetHeight - frame.offsetHeight;
-      var P = span > 0 ? clamp01((T - r.top) / span) : 1;
-      // số chỉ bắt đầu chạy khi đầu trang đã cuộn qua hết (đoạn này lộ ra hoàn toàn)
+      if (r.bottom < 0 || r.top > vh * 1.2) { lastY = y; return; }
+      var P = m.span > 0 ? clamp01((m.T - r.top) / m.span) : 1;
+      // Số chạy theo vị trí cuộn: lướt xuống thì tăng, lướt lên thì giảm; bắt đầu khi đầu trang đã cuộn qua hết.
       var hb = hero ? hero.getBoundingClientRect().bottom : vh, D = r.bottom - hb;
       var q = D > 0 ? clamp01((vh - hb) / D / 0.85) : 1;
-      var w = window.innerWidth;
-      if (rowA) { var tA = Math.max(0, rowA.scrollWidth - w * 1.1); rowA.style.transform = 'translate3d(' + (-tA * (1 - P)).toFixed(1) + 'px,0,0)'; }
-      if (rowB) { var tB = Math.max(0, rowB.scrollWidth - w * 1.1); rowB.style.transform = 'translate3d(' + (-tB * P).toFixed(1) + 'px,0,0)'; }
+      // Hai dải chạy ngược chiều nhau.
+      if (rows[0]) rows[0].style.transform = 'translate3d(' + (-m.t[0] * (1 - P)).toFixed(1) + 'px,0,0)';
+      if (rows[1]) rows[1].style.transform = 'translate3d(' + (-m.t[1] * P).toFixed(1) + 'px,0,0)';
       setNum(Math.max(1, Math.round(q * TOTAL)));
       var e = q >= 1; if (e !== end) { end = e; sec.classList.toggle('is-end', e); }
       if (y !== lastY) { var d = y < lastY; if (d !== down) { down = d; sec.classList.toggle('is-down', d); } }
@@ -638,7 +660,6 @@
     });
     window._qnScrollKick();
   }
-
   function initHx() {
     var hero = $('.hx');
     if (!hero) return;

@@ -557,8 +557,10 @@ const HOME_SPOTLIGHT = SPOT_ON ? `<section class="section spot" aria-labelledby=
 /* Đoạn "năm đầu tiên": hai dải ảnh mẫu thật chạy ngược chiều theo tay cuộn */
 const bandImg = (p) => `<img src="/assets/img/products/${p.id}-a-400.webp?v=${IMGV}" width="400" height="500" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
 const bandHalf = Math.ceil(REAL.length / 2);
-const HOME_BAND_A = REAL.slice(0, bandHalf).filter((p) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.id}-a-400.webp`))).map(bandImg).join('');
-const HOME_BAND_B = REAL.slice(bandHalf).filter((p) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.id}-a-400.webp`))).map(bandImg).join('');
+const bandList = REAL.filter((p) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.id}-a-400.webp`)));
+// Mỗi dải dùng đủ mọi mẫu để luôn phủ kín bề ngang màn hình rộng; dải B đảo thứ tự cho khác dải A.
+const HOME_BAND_A = bandList.map(bandImg).join('');
+const HOME_BAND_B = [...bandList.slice(bandHalf), ...bandList.slice(0, bandHalf)].reverse().map(bandImg).join('');
 const storyCard = (c) => { const inner = `<span class="tale__img"><img src="/assets/img/home/${c.code}-640.webp?v=${IMGV}" srcset="/assets/img/home/${c.code}-640.webp?v=${IMGV} 640w, /assets/img/home/${c.code}-1200.webp?v=${IMGV} 1200w" sizes="(min-width:760px) 360px, 82vw" width="1200" height="800" alt="${esc(c.alt)}" loading="lazy" decoding="async"></span><span class="tale__ct">${esc(c.title)}</span><span class="tale__cl">${esc(c.line)}</span>`;
   return `<li class="tale__c">${c.link ? `<a class="tale__a" href="${esc(c.link)}">${inner}</a>` : `<div class="tale__a">${inner}</div>`}</li>`; };
 const storyPost = (p) => `<li class="tale__c"><a class="tale__a" href="/blog/${p.slug}/"><span class="tale__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:760px) 360px, 82vw', true)}</span><span class="tale__ct">${esc(p.h1)}</span><span class="tale__cl">Đọc bài trên blog của tiệm</span></a></li>`;

@@ -300,6 +300,5 @@ button{cursor:pointer;background:none;border:0;padding:0}
   .band__tilt{transform:rotate(-6deg);margin:5.4vw 0}
 }
 @media (prefers-reduced-motion:reduce){
-  .hx{height:auto}.hx__f{position:relative;top:0;height:min(86vh,760px)}.hx__bg picture{transition:none}
-  .band{height:auto;margin-top:0}.band__f{position:relative;top:0;height:auto;min-height:100svh}.band__end{opacity:1;transform:none}
+  .hx__bg picture{transition:none}
 }

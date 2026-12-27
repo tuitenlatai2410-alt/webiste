@@ -82,4 +82,5 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 - **Hiệu ứng cuộn:**
   - Cả trang dùng chung một vòng `requestAnimationFrame` (`scrollJobs` trong main.js).
   - Chỉ đổi transform và opacity, để máy yếu vẫn mượt.
-- **Người bật "giảm chuyển động":** không phóng, không tách lát, không trượt.
+- **Người bật "giảm chuyển động" (Windows tắt hiệu ứng):** vẫn chạy hiệu ứng cuộn ở đầu trang và đoạn 500 bó, vì chủ tiệm yêu cầu (27/12) và hiệu ứng chỉ chạy theo tay cuộn. Ảnh nền đổi thì không có hiệu ứng mờ dần.
+- **Dải ảnh:** mỗi dải có đủ mọi mẫu, JS nhân bản thêm cho đến khi dải dài ≥ 2,4 lần bề ngang màn hình, để luôn phủ kín hai mép trên mọi màn hình. Số đo được tính khi tải trang và khi đổi cỡ màn hình, không tính lại mỗi khung hình.
