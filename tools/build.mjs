@@ -545,14 +545,20 @@ const STORY_ON = ctOk.length >= 3;
 if (!SPOT_ON) HIDDEN.push(`Trang chủ – khối "Mẫu tiêu biểu" (có ${tbOk.length}/${HA.TIEU_BIEU.length} ô đủ ảnh và chữ; ảnh TB-01…08)`);
 if (!STORY_ON) HIDDEN.push(`Trang chủ – khối "Chuyện của tiệm" (có ${ctOk.length}/3 thẻ tối thiểu; ảnh và chữ CT-01…06)`);
 else if (ctOk.length < HA.CHUYEN.length) HIDDEN.push(`Trang chủ – ${HA.CHUYEN.length - ctOk.length} thẻ "Chuyện của tiệm" còn thiếu ảnh hoặc chữ`);
+const spotTile = (t, i) => { const big = i === 0, w = big ? [800, 1200] : [400, 800];
+  return `<li class="reveal"><a class="spot__it" href="/hoa-sap/${t.group}/"><span class="spot__img"><img src="/assets/img/home/${t.code}-${w[0]}.webp?v=${IMGV}" srcset="${w.filter((x) => fs.existsSync(homeImg(t.code, x))).map((x) => `/assets/img/home/${t.code}-${x}.webp?v=${IMGV} ${x}w`).join(', ')}" sizes="${big ? '(min-width:900px) 50vw, 100vw' : '(min-width:900px) 25vw, 50vw'}" width="${w[0]}" height="${w[0]}" alt="${esc(t.alt)}" loading="lazy" decoding="async"></span><span class="spot__no">${String(i + 1).padStart(2, '0')}</span><span class="spot__l">${esc(t.label)}</span><span class="spot__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a></li>`; };
 const HOME_SPOTLIGHT = SPOT_ON ? `<section class="section spot" aria-labelledby="spot-title">
   <div class="wrap">
-    <div class="spot__head reveal"><h2 id="spot-title" class="spot__t">${esc(HA.TIEU_BIEU_HEAD.title)}</h2><p class="spot__s">${esc(HA.TIEU_BIEU_HEAD.sub)}</p></div>
-    <ul class="spot__grid">${tbOk.map((t) => `<li class="reveal"><a class="spot__it" href="/hoa-sap/${t.group}/"><span class="spot__img"><img src="/assets/img/home/${t.code}-400.webp?v=${IMGV}" srcset="/assets/img/home/${t.code}-400.webp?v=${IMGV} 400w, /assets/img/home/${t.code}-800.webp?v=${IMGV} 800w" sizes="(min-width:900px) 120px, 22vw" width="400" height="400" alt="${esc(t.alt)}" loading="lazy" decoding="async"></span><span class="spot__l">${esc(t.label)}</span></a></li>`).join('')}</ul>
-    <p class="spot__more reveal"><a class="mbtn" href="/san-pham/">Xem tất cả ${REAL.length} mẫu</a></p>
+    <div class="spot__head reveal"><div><h2 id="spot-title" class="spot__t">${esc(HA.TIEU_BIEU_HEAD.title)}</h2><p class="spot__s">${esc(HA.TIEU_BIEU_HEAD.sub)}</p></div><p class="spot__more"><a class="spot__all" href="/san-pham/">Xem tất cả ${REAL.length} mẫu →</a></p></div>
+    <ul class="spot__grid">${tbOk.map(spotTile).join('')}</ul>
   </div>
 </section>
 ` : '';
+/* Đoạn "năm đầu tiên": hai dải ảnh mẫu thật chạy ngược chiều theo tay cuộn */
+const bandImg = (p) => `<img src="/assets/img/products/${p.id}-a-400.webp?v=${IMGV}" width="400" height="500" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
+const bandHalf = Math.ceil(REAL.length / 2);
+const HOME_BAND_A = REAL.slice(0, bandHalf).filter((p) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.id}-a-400.webp`))).map(bandImg).join('');
+const HOME_BAND_B = REAL.slice(bandHalf).filter((p) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.id}-a-400.webp`))).map(bandImg).join('');
 const storyCard = (c) => { const inner = `<span class="tale__img"><img src="/assets/img/home/${c.code}-640.webp?v=${IMGV}" srcset="/assets/img/home/${c.code}-640.webp?v=${IMGV} 640w, /assets/img/home/${c.code}-1200.webp?v=${IMGV} 1200w" sizes="(min-width:760px) 360px, 82vw" width="1200" height="800" alt="${esc(c.alt)}" loading="lazy" decoding="async"></span><span class="tale__ct">${esc(c.title)}</span><span class="tale__cl">${esc(c.line)}</span>`;
   return `<li class="tale__c">${c.link ? `<a class="tale__a" href="${esc(c.link)}">${inner}</a>` : `<div class="tale__a">${inner}</div>`}</li>`; };
 const storyPost = (p) => `<li class="tale__c"><a class="tale__a" href="/blog/${p.slug}/"><span class="tale__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:760px) 360px, 82vw', true)}</span><span class="tale__ct">${esc(p.h1)}</span><span class="tale__cl">Đọc bài trên blog của tiệm</span></a></li>`;
@@ -763,6 +769,7 @@ for (const pg of ALL_PAGES) {
     HOME_STORIES: pg.key === 'home' ? HOME_STORY : '',
     HOME_FEATURED: pg.key === 'home' && pg.lang === 'vi' ? HOME_FEATURED : '',
     HOME_SPOTLIGHT: pg.key === 'home' && pg.lang === 'vi' ? HOME_SPOTLIGHT : '',
+    HOME_BAND_A, HOME_BAND_B,
     PAGE_EXTRA: pg.key === 'san-pham' ? '\n' + read('tools/partials/product-modal.html') : '',
   };
   const raw = read('tools/partials/head.html') + read('tools/partials/top.html') + (pg.content || read(`tools/pages/${pg.tpl}.html`)) + read('tools/partials/bottom.html');

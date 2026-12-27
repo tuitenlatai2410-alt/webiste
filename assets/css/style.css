@@ -736,18 +736,34 @@ a.footer__row:hover span{text-decoration:underline;text-underline-offset:3px}
 .sp-order__maps{margin-top:6px;font-size:.86rem}.sp-order__maps a{color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
 
 /* Trang chủ: Mẫu tiêu biểu + Chuyện của tiệm (dựng 24/12, hiện khi đủ ảnh) */
-.spot__head{text-align:center}
-.spot__t{font:700 clamp(2.2rem,6vw,3.6rem)/1.05 var(--serif)}
-.spot__s{margin-top:8px;color:var(--gray-700)}
-.spot__grid{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px}
-@media (min-width:900px){.spot__grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:22px}}
-.spot__it{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:inherit;text-decoration:none}
-.spot__img{display:block;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:var(--sage-soft)}
-.spot__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.spot__it:hover .spot__img img{transform:scale(1.04)}
-.spot__l{font-weight:600;font-size:.9rem;line-height:1.3}
-.spot__it:hover .spot__l{color:var(--pink-ink)}
-.spot__more{text-align:center;margin-top:28px}
+/* Mẫu tiêu biểu: lưới kiểu tạp chí — 1 ô lớn + các ô nhỏ, chữ nằm trên ảnh (28/12/2026) */
+.spot__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.spot__t{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--serif)}
+.spot__s{margin-top:10px;color:var(--gray-700)}
+.spot__more{margin:0}
+.spot__all{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--pink-ink);text-decoration:none}
+.spot__all:hover,.spot__all:focus-visible{text-decoration:underline}
+.spot__grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spot__grid>li:first-child,.spot__grid>li:last-child{grid-column:span 2}
+.spot__it{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;color:#fff;text-decoration:none;background:var(--sage-soft)}
+.spot__grid>li:first-child .spot__it{aspect-ratio:4/3}
+.spot__grid>li:last-child .spot__it{aspect-ratio:2/1}
+.spot__img{position:absolute;inset:0}
+.spot__img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.spot__it::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,14,20,.6),rgba(24,14,20,0) 52%),linear-gradient(to bottom,rgba(24,14,20,.32),rgba(24,14,20,0) 24%);transition:opacity .4s}
+.spot__no{position:absolute;z-index:1;left:14px;top:12px;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.spot__l{position:absolute;z-index:1;left:14px;right:54px;bottom:12px;font:600 clamp(1.3rem,2vw,1.75rem)/1.1 var(--serif)}
+.spot__grid>li:first-child .spot__l{font-size:clamp(1.9rem,3.4vw,3rem)}
+.spot__go{position:absolute;z-index:1;right:12px;bottom:12px;width:34px;height:34px;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s,transform .4s var(--ease)}
+.spot__go svg{width:14px;height:14px}
+.spot__it:hover .spot__img img,.spot__it:focus-visible .spot__img img{transform:scale(1.06)}
+.spot__it:hover .spot__go,.spot__it:focus-visible .spot__go{background:#fff;color:var(--pink-ink);transform:translateX(2px)}
+@media (min-width:900px){
+  .spot__grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,19vw,280px);gap:10px}
+  .spot__grid>li:first-child{grid-row:span 2}
+  .spot__grid .spot__it,.spot__grid>li:first-child .spot__it,.spot__grid>li:last-child .spot__it{aspect-ratio:auto;height:100%}
+  .spot__no{left:18px;top:16px}.spot__l{left:18px;bottom:16px}.spot__go{right:16px;bottom:16px}
+}
 .tale__head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .tale__t{font:700 clamp(1.9rem,4.5vw,2.8rem)/1.08 var(--serif)}
 .tale__s{margin-top:6px;color:var(--gray-700)}

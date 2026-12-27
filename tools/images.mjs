@@ -36,7 +36,7 @@ if (fs.existsSync(HRAW)) for (const file of fs.readdirSync(HRAW)) {
   const m = base.match(/^(tb|ct)-0?(\d)$/);
   if (!m) { console.log('⚠ Bỏ qua', file, '— tên phải là tb-01 … tb-08 hoặc ct-01 … ct-06'); continue; }
   const code = `${m[1]}-0${m[2]}`;
-  const sizes = m[1] === 'tb' ? [[400, 400], [800, 800]] : [[640, 427], [1200, 800]];
+  const sizes = m[1] === 'tb' ? [[400, 400], [800, 800], [1200, 1200]] : [[640, 427], [1200, 800]];
   for (const [w, h] of sizes) {
     let q = 82, buf;
     do {

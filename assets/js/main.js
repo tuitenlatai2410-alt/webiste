@@ -563,33 +563,81 @@
      ĐẦU TRANG CHỦ — ảnh lớn tự đổi mỗi 6 giây (lặp mãi);
      tên tiệm vẽ từng nét bút, hiện rõ 2 giây rồi viết lại
      ========================================================= */
-  /* Đoạn cuộn "năm đầu tiên": p = 0→1 khi cuộn qua đoạn; ảnh trượt lên, số lăn 001→500,
-     mũi tên đảo chiều khi cuộn ngược, cuối đoạn hiện câu ngắn */
-  function initLift() {
-    var sec = $('.lift');
+  /* Cuộn mượt: một vòng requestAnimationFrame cho cả đầu trang và đoạn "năm đầu tiên";
+     chỉ đổi transform/opacity, đọc vị trí một lần mỗi khung hình */
+  var scrollJobs = [];
+  (function () {
+    var ticking = false;
+    function run() { ticking = false; var vh = window.innerHeight, y = window.scrollY; for (var i = 0; i < scrollJobs.length; i++) scrollJobs[i](vh, y); }
+    function on() { if (!ticking) { ticking = true; requestAnimationFrame(run); } }
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    window._qnScrollKick = on;
+  })();
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  /* Đầu trang khi cuộn: p 0→0,5 ảnh phóng 1→1,18 và nghiêng 0→-3°, chữ trôi lên rồi mờ;
+     p 0,5→1 ảnh tách 6 lát trượt so le lên/xuống để lộ đoạn bên dưới */
+  function initHxScroll() {
+    var hero = $('.hx');
+    if (!hero || reduced) return;
+    var frame = $('.hx__f', hero), cam = $('.hx__cam', hero), wrap = $('.hx__wrap', hero), cuts = $$('.hx__cut', hero), state = '';
+    function fillCuts() {
+      var on = $('.hx__bg picture.on img', hero) || $('.hx__bg img', hero), src = on && (on.currentSrc || on.src);
+      if (!src) return;
+      cuts.forEach(function (c) { var im = c.firstElementChild; if (im.getAttribute('src') !== src) im.src = src; });
+    }
+    scrollJobs.push(function (vh) {
+      var r = hero.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var T = parseFloat(getComputedStyle(frame).top) || 0, span = hero.offsetHeight - frame.offsetHeight;
+      var p = span > 0 ? clamp01((T - r.top) / span) : 0;
+      var a = ease(clamp01(p / 0.5)), b = clamp01((p - 0.5) / 0.5);
+      cam.style.transform = p > 0 ? 'scale(' + (1 + 0.18 * a).toFixed(4) + ') rotate(' + (-3 * a).toFixed(3) + 'deg)' : '';
+      wrap.style.transform = p > 0 ? 'translateY(' + (-14 * a).toFixed(2) + 'vh)' : '';
+      wrap.style.opacity = p > 0 ? (1 - clamp01(p / 0.42)).toFixed(3) : '';
+      var cut = b > 0;
+      if (cut && state !== 'cut') fillCuts();
+      if ((cut ? 'cut' : '') !== state) { state = cut ? 'cut' : ''; hero.classList.toggle('is-cut', cut); }
+      if (cut) cuts.forEach(function (c, i) {
+        var k = ease(clamp01(b * 1.35 - i * 0.07));
+        c.style.transform = 'translateY(' + ((i % 2 ? 1 : -1) * 112 * k).toFixed(2) + '%)';
+      });
+    });
+    window._qnScrollKick();
+  }
+
+  /* Đoạn "năm đầu tiên": hai dải ảnh chạy ngược chiều theo tay cuộn; số lăn 001→500;
+     mũi tên đảo chiều khi cuộn ngược; cuối đoạn hiện câu ngắn */
+  function initBand() {
+    var sec = $('.band');
     if (!sec) return;
-    var cols = $$('.lift__d > span', sec), TOTAL = 500, lastY = window.scrollY, ticking = false, shown = -1;
+    var hero = $('.hx'), frame = $('.band__f', sec), cols = $$('.band__d > span', sec), rowA = $('.band__row--a', sec), rowB = $('.band__row--b', sec);
+    var TOTAL = 500, lastY = window.scrollY, shown = -1, down = false, end = false;
     function setNum(n) {
       if (n === shown) return; shown = n;
       var str = ('00' + n).slice(-3);
       for (var i = 0; i < cols.length; i++) cols[i].style.transform = 'translateY(-' + str.charAt(i) + 'em)';
     }
-    function update() {
-      ticking = false;
-      var r = sec.getBoundingClientRect(), span = sec.offsetHeight - window.innerHeight;
-      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-      sec.style.setProperty('--p', p.toFixed(4));
-      setNum(Math.max(1, Math.round(p * TOTAL)));
-      sec.classList.toggle('is-end', p > 0.92);
-      var y = window.scrollY;
-      if (y !== lastY) sec.classList.toggle('is-down', y < lastY);
+    if (reduced) { setNum(TOTAL); sec.classList.add('is-end'); return; }
+    scrollJobs.push(function (vh, y) {
+      var r = sec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh * 1.2) return;
+      var T = parseFloat(getComputedStyle(frame).top) || 0, span = sec.offsetHeight - frame.offsetHeight;
+      var P = span > 0 ? clamp01((T - r.top) / span) : 1;
+      // số chỉ bắt đầu chạy khi đầu trang đã cuộn qua hết (đoạn này lộ ra hoàn toàn)
+      var hb = hero ? hero.getBoundingClientRect().bottom : vh, D = r.bottom - hb;
+      var q = D > 0 ? clamp01((vh - hb) / D / 0.85) : 1;
+      var w = window.innerWidth;
+      if (rowA) { var tA = Math.max(0, rowA.scrollWidth - w * 1.1); rowA.style.transform = 'translate3d(' + (-tA * (1 - P)).toFixed(1) + 'px,0,0)'; }
+      if (rowB) { var tB = Math.max(0, rowB.scrollWidth - w * 1.1); rowB.style.transform = 'translate3d(' + (-tB * P).toFixed(1) + 'px,0,0)'; }
+      setNum(Math.max(1, Math.round(q * TOTAL)));
+      var e = q >= 1; if (e !== end) { end = e; sec.classList.toggle('is-end', e); }
+      if (y !== lastY) { var d = y < lastY; if (d !== down) { down = d; sec.classList.toggle('is-down', d); } }
       lastY = y;
-    }
-    if (reduced) { sec.style.setProperty('--p', 1); setNum(TOTAL); sec.classList.add('is-end'); return; }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
+    });
+    window._qnScrollKick();
   }
 
   function initHx() {
@@ -615,46 +663,42 @@
       }, 6000 + k * 1200);
     });
     if (!window.fetch || !('IntersectionObserver' in window)) return;
-    var svg = $('.hx__sign', hero), g = $('.hx__strokes', hero), pen = $('.hx__pen', hero), ink = $('.hx__ink', hero);
+    var svg = $('.hx__sign', hero), g = $('.hx__strokes', hero), ink = $('.hx__ink', hero);
     if (!svg || !g) return;
-    var NS = 'http://www.w3.org/2000/svg', SPEED = [0.8, 0.6, 2.4], HOLD = 2000, line = $('.hx__line', hero);
+    var NS = 'http://www.w3.org/2000/svg', SPEED = 0.9, HOLD = 2000;
     var lines = [], idx = 0, start = 0;
     function reset() {
       lines.forEach(function (el) { el.style.strokeDasharray = el._L + ' ' + el._L; el.style.strokeDashoffset = el._L; el.style.visibility = 'hidden'; });
     }
     function frame(now) {
       if (!start) start = now;
-      var el = lines[idx], dur = el._L / SPEED[el._li];
+      var el = lines[idx], dur = el._L / SPEED;
       var t = dur > 0 ? Math.min(1, (now - start) / dur) : 1;
       el.style.visibility = 'visible'; el.style.strokeDashoffset = el._L * (1 - t);
-      var pt = el.getPointAtLength(el._L * t);
-      pen.setAttribute('cx', pt.x); pen.setAttribute('cy', pt.y); pen.style.opacity = 1;
       if (t >= 1) { idx++; start = 0; }
       if (idx < lines.length) requestAnimationFrame(frame);
-      else { pen.style.opacity = 0; hero.classList.remove('is-writing'); hero.classList.add('is-done'); setTimeout(rewrite, HOLD); }
+      else { hero.classList.remove('is-writing'); hero.classList.add('is-done'); setTimeout(rewrite, HOLD); }
     }
     function play() {
       ink.classList.remove('out'); hero.classList.remove('is-done'); hero.classList.add('is-writing');
       reset(); idx = 0; start = 0; requestAnimationFrame(frame);
     }
     function rewrite() {
-      if (document.hidden) { setTimeout(rewrite, 1000); return; }
+      if (document.hidden || hero.getBoundingClientRect().bottom < 0) { setTimeout(rewrite, 1000); return; }
       ink.classList.add('out'); setTimeout(play, 700);
     }
-    fetch('/assets/data/net-but-v4.json').then(function (r) { return r.json(); }).then(function (net) {
+    fetch('/assets/data/net-but-v5.json').then(function (r) { return r.json(); }).then(function (net) {
       net.forEach(function (list, li) {
         list.forEach(function (it) {
           var el = doc.createElementNS(NS, 'path');
-          el.setAttribute('d', it[0]); el.setAttribute('class', 'l' + (li + 1));
-          
+          el.setAttribute('d', it[0]);
           g.appendChild(el); el._L = el.getTotalLength(); el._li = li;
           if (el._L > 0.5) lines.push(el);
         });
       });
       if (!lines.length) return;
-      if (line) { line._L = line.getTotalLength(); line._li = 2; lines.push(line); }
-      // Nét luôn dày khoảng 2,5px trên màn hình, dù chữ được phóng to hay thu nhỏ
-      function thick() { var u = 900 / (svg.clientWidth || 900); g.setAttribute('stroke-width', (2.5 * u).toFixed(2)); if (line) line.setAttribute('stroke-width', (1.5 * u).toFixed(2)); pen.setAttribute('r', (3 * u).toFixed(2)); }
+      // Nét luôn dày khoảng 2px trên màn hình, dù chữ được phóng to hay thu nhỏ
+      function thick() { var u = 1150 / (svg.clientWidth || 1150); g.setAttribute('stroke-width', (2.6 * u).toFixed(2)); }
       thick(); window.addEventListener('resize', thick);
       if (reduced) { lines.forEach(function (el) { el.style.visibility = 'visible'; }); return; }
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } });
@@ -1234,7 +1278,8 @@
   initStorySlider();
   initHeroSlider();
   initHx();
-  initLift();
+  initHxScroll();
+  initBand();
   initModal();
   initOrder();
   initStoryRow();
