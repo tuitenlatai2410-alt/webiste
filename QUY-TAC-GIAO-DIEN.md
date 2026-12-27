@@ -67,7 +67,7 @@ Mỗi bài phải qua checklist SEO 8 bước (`tools/seo-check.mjs`; build in k
 ## Trang chủ: đầu trang + đoạn "năm đầu tiên" + Mẫu tiêu biểu (bản 28/12/2026, theo mẫu chủ tiệm gửi)
 - Chỉ trang chủ tiếng Việt. Trang tiếng Anh giữ đầu trang cũ.
 - **Đầu trang (đoạn cao 200vh, khung dính ngay dưới menu):**
-  - Ảnh nền: hoa ly đính đá (phóng to bằng Canva) và hồng trắng, tự đổi mỗi 6 giây.
+  - Ảnh nền: hoa ly đính đá (phóng to bằng Canva), hồng trắng và bó hoa xanh dương giấy đen, tự đổi mỗi 6 giây.
   - Không đặt chữ lớn trên ảnh (chủ tiệm bỏ chữ "Quỳnh Như Florist" ngày 27/12). Chỉ có dòng nhỏ "Tiệm hoa nhỏ tại Thủ Dầu Một – Bình Dương" màu đậm ở góc, kèm icon mạng xã hội. Thẻ h1 ẩn, chỉ cho Google đọc.
   - Cuộn xuống: ảnh phóng lên và nghiêng nhẹ, sau đó tách 6 lát trượt so le để lộ đoạn "năm đầu tiên" nằm bên dưới.
 - **Đoạn "năm đầu tiên" `.band`:**
