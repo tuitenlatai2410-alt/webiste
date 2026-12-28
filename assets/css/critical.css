@@ -461,3 +461,4 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .tn .mband__t{margin:0;font:600 clamp(32px,3.6vw,60px)/1.1 var(--serif);color:var(--tn-ink)}
 @media (max-width:767.98px){.tn .mband{align-items:flex-end;min-height:440px}.tn .mband::after{background:linear-gradient(180deg,rgba(244,241,242,0) 18%,rgba(244,241,242,.88) 52%,rgba(244,241,242,.97) 100%)}}
 @media (max-width:767.98px){.tn .mband>img{object-position:25% 70%}.tn .mband::after{background:linear-gradient(180deg,rgba(244,241,242,0) 30%,rgba(244,241,242,.9) 60%,rgba(244,241,242,.97) 100%)}}
+html.tn body{background:var(--tn-ink)}
