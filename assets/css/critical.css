@@ -320,6 +320,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .th__bg picture.on{opacity:1}
 .th__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;pointer-events:none}
 .th__vid.on{opacity:1}
+.th__vbtn{position:absolute;z-index:3;left:clamp(16px,3vw,44px);top:calc(clamp(64px,9vh,96px) + clamp(64px,8vw,128px) + 14px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--tn-ink);cursor:pointer}
+.th__vbtn[hidden]{display:none}
+.th__vbtn svg{width:14px;height:14px;fill:currentColor}
+.th__vbtn .th__vbtn-pl,.th__vbtn[aria-pressed="true"] .th__vbtn-pa{display:none}
+.th__vbtn[aria-pressed="true"] .th__vbtn-pl{display:inline}
+.th__vbtn:focus-visible{outline:2px solid var(--tn-pk);outline-offset:3px}
 .th__bg img{width:100%;height:100%;object-fit:cover;max-width:none;transform:translate3d(0,var(--py,0),0) scale(1.06);will-change:transform}
 .th__mark{position:absolute;left:clamp(16px,3vw,44px);top:clamp(64px,9vh,96px);width:clamp(64px,8vw,128px);height:auto;color:var(--tn-pk);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.55))}
 .th__mark use{stroke-width:4}

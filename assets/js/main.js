@@ -711,27 +711,37 @@
         });
       }, 300);
     });
-    // Video nền đầu trang: tải sau khi trang xong; bỏ qua khi người xem chọn giảm chuyển động hoặc tiết kiệm dữ liệu
-    var vid = $('.th__vid', hero), vidOn = false;
+    // Video nền đầu trang: tải ngay khi trang dựng xong; chỉ bỏ qua khi người xem bật tiết kiệm dữ liệu.
+    // Có nút tạm dừng; người xem bật giảm chuyển động thì video đứng ở khung đầu cho tới khi họ bấm chạy.
+    var vid = $('.th__vid', hero), vbtn = $('.th__vbtn', hero), vidOn = false, held = false;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var save = navigator.connection && navigator.connection.saveData;
-    if (vid && !calm && !save) {
-      window.addEventListener('load', function () {
+    if (vid && !save) {
+      var go = function () { if (held) return; var q = vid.play(); if (q && q.catch) q.catch(function () {}); };
+      var setBtn = function () { if (!vbtn) return; vbtn.setAttribute('aria-pressed', held ? 'true' : 'false'); vbtn.setAttribute('aria-label', held ? 'Chạy video nền' : 'Tạm dừng video nền'); };
+      var start = function () {
         var wide = matchMedia('(min-width:760px)').matches;
         vid.poster = vid.getAttribute(wide ? 'data-dp' : 'data-mp');
         var src = vid.getAttribute(wide ? 'data-d' : 'data-m');
         // Trình duyệt không chạy được H.264 thì dùng bản WebM cùng tên
         if (!vid.canPlayType('video/mp4; codecs="avc1.640028"')) src = src.replace(/\.mp4$/, '.webm');
-        vid.src = src;
-        vid.muted = true;
-        vid.addEventListener('playing', function () { vid.classList.add('on'); vidOn = true; }, { once: true });
-        var p = vid.play(); if (p && p.catch) p.catch(function () {});
+        vid.muted = true; vid.defaultMuted = true; vid.setAttribute('muted', '');
+        vid.preload = 'auto'; vid.src = src;
+        // Hiện video ngay khi có khung hình đầu, kể cả khi máy chặn tự chạy (iPhone tiết kiệm pin)
+        vid.addEventListener('loadeddata', function () { vid.classList.add('on'); vidOn = true; if (vbtn) vbtn.hidden = false; }, { once: true });
+        held = calm; setBtn(); go();
+        // Máy chặn tự chạy: chạy lại ở lần chạm, cuộn hoặc bấm đầu tiên
+        var nudge = function () { if (vid.paused) go(); };
+        ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, nudge, { once: true, passive: true }); });
+        if (vbtn) vbtn.addEventListener('click', function () { held = !held; setBtn(); if (held) vid.pause(); else go(); });
         if ('IntersectionObserver' in window) {
-          new IntersectionObserver(function (es) {
-            es.forEach(function (e) { if (e.isIntersecting) { var q = vid.play(); if (q && q.catch) q.catch(function () {}); } else vid.pause(); });
-          }).observe(vid);
+          new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else vid.pause(); }); }).observe(vid);
         }
-      });
+      };
+      var once1 = function () { if (once1.done) return; once1.done = true; start(); };
+      // Chờ trang tải xong, nhưng không chờ quá 2,5 giây
+      if (document.readyState === 'complete') setTimeout(once1, 100);
+      else { window.addEventListener('load', function () { setTimeout(once1, 100); }); setTimeout(once1, 2500); }
     }
     $$('[data-cycle]', hero).forEach(function (box, k) {
       var items = Array.prototype.slice.call(box.children).filter(function (c) { return c.tagName === 'PICTURE' || c.tagName === 'IMG'; });
