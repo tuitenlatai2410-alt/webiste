@@ -664,6 +664,30 @@
     rows.forEach(build);
     var lw = window.innerWidth, rt;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (Math.abs(window.innerWidth - lw) > 40) { lw = window.innerWidth; rows.forEach(build); } }, 200); });
+    // Số đếm 1 → 500 khi dải giữa lên tới giữa màn hình; đoạn này khuất hẳn rồi quay lại thì đếm lại từ đầu
+    var mid = tj && $('.tj__mid', tj), dc = mid ? $$('.band__d > span', mid) : [];
+    if (mid && dc.length) {
+      var shown = -1, st = 'idle', raf = 0;
+      var setNum = function (n) {
+        if (n === shown) return; shown = n;
+        var str = ('00' + n).slice(-3);
+        for (var i = 0; i < dc.length; i++) dc[i].style.transform = 'translateY(-' + str.charAt(i) + 'em)';
+      };
+      setNum(1);
+      scrollJobs.push(function (vh) {
+        var r = mid.getBoundingClientRect(), t = tj.getBoundingClientRect();
+        if (t.bottom < 0 || t.top > vh) { if (st !== 'idle') { cancelAnimationFrame(raf); st = 'idle'; setNum(1); } return; }
+        if (st === 'idle' && r.top < vh * 0.7 && r.bottom > 0) {
+          st = 'run'; var t0 = 0;
+          raf = requestAnimationFrame(function step(tm) {
+            if (!t0) t0 = tm;
+            var k = Math.min(1, (tm - t0) / 1600);
+            setNum(Math.max(1, Math.round((1 - Math.pow(1 - k, 3)) * 500)));
+            if (k < 1) raf = requestAnimationFrame(step); else st = 'done';
+          });
+        }
+      });
+    }
     if (tj) {
       var off = null;
       scrollJobs.push(function (vh) {

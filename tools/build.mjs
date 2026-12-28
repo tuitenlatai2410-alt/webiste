@@ -555,12 +555,20 @@ const HOME_SPOTLIGHT = SPOT_ON ? `<section class="section spot" aria-labelledby=
 </section>
 ` : '';
 /* Đoạn "năm đầu tiên": hai dải ảnh mẫu thật chạy ngược chiều theo tay cuộn */
-const bandImg = (p) => `<img src="/assets/img/products/${p.id}-a-400.webp?v=${IMGV}" width="400" height="500" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
-const bandHalf = Math.ceil(REAL.length / 2);
-const bandList = REAL.filter((p) => fs.existsSync(path.join(ROOT, `assets/img/products/${p.id}-a-400.webp`)));
-// Mỗi dải dùng đủ mọi mẫu để luôn phủ kín bề ngang màn hình rộng; dải B đảo thứ tự cho khác dải A.
-const HOME_BAND_A = bandList.map(bandImg).join('');
-const HOME_BAND_B = [...bandList.slice(bandHalf), ...bandList.slice(0, bandHalf)].reverse().map(bandImg).join('');
+const bandImg = (src, alt) => `<img src="${src}?v=${IMGV}" width="400" height="500" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+const bandP = (id) => { const p = REAL.find((x) => x.id === id); const f = `assets/img/products/${id}-a-400.webp`;
+  return p && fs.existsSync(path.join(ROOT, f)) ? bandImg('/' + f, p.name) : ''; };
+const bandX = (f, alt) => fs.existsSync(path.join(ROOT, f)) ? bandImg('/' + f, alt) : '';
+// Hai dãy dùng hai bộ ảnh riêng, không bó hoa nào xuất hiện ở cả hai dãy; xếp xen màu để hai ảnh cạnh nhau khác tông.
+const HOME_BAND_A = [
+  bandP('sp-02'), bandP('sp-04'), bandP('sp-09'), bandP('sp-03'), bandX('assets/img/home/ct-01-640.webp', 'Hộp hồng đỏ nơ lụa đóng sẵn cạnh túi giấy'),
+  bandP('sp-05'), bandP('sp-01'), bandX('assets/img/hero/gallery-1-640.webp', 'Hai bó hoa sáp hồng pastel điểm cúc trắng, một bó trong túi giấy kraft'),
+  bandP('sp-06'), bandP('sp-10'), bandX('assets/img/blog/hong-no-lua-1-400.webp', 'Cận cảnh bó hồng sáp màu phấn'), bandP('sp-07'), bandP('sp-08'),
+].join('');
+const HOME_BAND_B = [
+  bandP('sp-20'), bandP('sp-11'), bandP('sp-15'), bandP('sp-16'), bandP('sp-13'), bandX('assets/img/hero/bo-hoa-hong-that-800.webp', 'Bó hoa sáp hồng pastel bọc giấy trắng cạnh túi giấy'),
+  bandP('sp-18'), bandP('sp-14'), bandP('sp-17'), bandP('sp-12'), bandX('assets/img/blog/hong-pastel-cuc-2-400.webp', 'Hộp hoa sáp hồng pastel điểm cúc'), bandP('sp-19'),
+].join('');
 const storyCard = (c) => { const inner = `<span class="tale__img"><img src="/assets/img/home/${c.code}-640.webp?v=${IMGV}" srcset="/assets/img/home/${c.code}-640.webp?v=${IMGV} 640w, /assets/img/home/${c.code}-1200.webp?v=${IMGV} 1200w" sizes="(min-width:760px) 360px, 82vw" width="1200" height="800" alt="${esc(c.alt)}" loading="lazy" decoding="async"></span><span class="tale__ct">${esc(c.title)}</span><span class="tale__cl">${esc(c.line)}</span>`;
   return `<li class="tale__c">${c.link ? `<a class="tale__a" href="${esc(c.link)}">${inner}</a>` : `<div class="tale__a">${inner}</div>`}</li>`; };
 const storyPost = (p) => `<li class="tale__c"><a class="tale__a" href="/blog/${p.slug}/"><span class="tale__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:760px) 360px, 82vw', true)}</span><span class="tale__ct">${esc(p.h1)}</span><span class="tale__cl">Đọc bài trên blog của tiệm</span></a></li>`;
