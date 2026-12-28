@@ -589,6 +589,7 @@
     if (!html.classList.contains('intro-on')) html.classList.add('tn-go');
 
     var tks = $$('.tn-page .tk').filter(function (el) { return !el.closest('.th'); });
+    var perks = $('.perks'); if (perks) { perks.classList.add('tk'); tks.push(perks); }
     function countUp(box) {
       $$('[data-to]', box).forEach(function (el) {
         var to = parseInt(el.getAttribute('data-to'), 10), t0 = 0;
@@ -630,10 +631,11 @@
     }
 
     // Logo nhỏ hiện khi qua đầu trang; ảnh đầu trang trôi nhẹ; thanh tiến trình + cột đang sáng ở đoạn Đặt hoa
-    var th = $('.th'), ph = th && $('.th__bg', th), tw = $('.tw'), bar = tw && $('.tw__bar i', tw), cols = tw ? $$('.tw__c', tw) : [], downOn = false, onN = -1;
+    var th = $('.th'), ph = th && $('.th__bg', th), tw = $('.tw'), bar = tw && $('.tw__bar i', tw), cols = tw ? $$('.tw__c', tw) : [], mb = $('.tn-page .mband'), mbi = mb && $('img', mb), downOn = false, onN = -1;
     scrollJobs.push(function (vh, y) {
       var dn = y > vh * 0.55; if (dn !== downOn) { downOn = dn; html.classList.toggle('tn-down', dn); }
       if (ph && y < vh * 1.2) ph.style.setProperty('--py', (y * 0.12).toFixed(1) + 'px');
+      if (mb) { var mr = mb.getBoundingClientRect(); if (mr.bottom > 0 && mr.top < vh) mbi.style.setProperty('--my', (((mr.top + mr.height / 2) - vh / 2) * -0.08).toFixed(1) + 'px'); }
       if (tw) {
         var r = tw.getBoundingClientRect();
         if (r.bottom > 0 && r.top < vh) {
