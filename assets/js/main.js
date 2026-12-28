@@ -711,12 +711,34 @@
         });
       }, 300);
     });
+    // Video nền đầu trang: tải sau khi trang xong; bỏ qua khi người xem chọn giảm chuyển động hoặc tiết kiệm dữ liệu
+    var vid = $('.th__vid', hero), vidOn = false;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (vid && !calm && !save) {
+      window.addEventListener('load', function () {
+        var wide = matchMedia('(min-width:760px)').matches;
+        vid.poster = vid.getAttribute(wide ? 'data-dp' : 'data-mp');
+        var src = vid.getAttribute(wide ? 'data-d' : 'data-m');
+        // Trình duyệt không chạy được H.264 thì dùng bản WebM cùng tên
+        if (!vid.canPlayType('video/mp4; codecs="avc1.640028"')) src = src.replace(/\.mp4$/, '.webm');
+        vid.src = src;
+        vid.muted = true;
+        vid.addEventListener('playing', function () { vid.classList.add('on'); vidOn = true; }, { once: true });
+        var p = vid.play(); if (p && p.catch) p.catch(function () {});
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { var q = vid.play(); if (q && q.catch) q.catch(function () {}); } else vid.pause(); });
+          }).observe(vid);
+        }
+      });
+    }
     $$('[data-cycle]', hero).forEach(function (box, k) {
       var items = Array.prototype.slice.call(box.children).filter(function (c) { return c.tagName === 'PICTURE' || c.tagName === 'IMG'; });
       if (items.length < 2) return;
       var i = 0;
       setTimeout(function loop() {
-        if (!document.hidden) { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }
+        if (!document.hidden && !vidOn) { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }
         setTimeout(loop, 6000);
       }, 6000 + k * 1200);
     });

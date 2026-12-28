@@ -318,6 +318,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .th__bg{position:absolute;inset:0}
 .th__bg picture{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .th__bg picture.on{opacity:1}
+.th__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.th__vid.on{opacity:1}
 .th__bg img{width:100%;height:100%;object-fit:cover;max-width:none;transform:translate3d(0,var(--py,0),0) scale(1.06);will-change:transform}
 .th__mark{position:absolute;left:clamp(16px,3vw,44px);top:clamp(64px,9vh,96px);width:clamp(64px,8vw,128px);height:auto;color:var(--tn-pk);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.55))}
 .th__mark use{stroke-width:4}
