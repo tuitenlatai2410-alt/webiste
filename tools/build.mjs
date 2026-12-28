@@ -556,18 +556,35 @@ const HOME_SPOTLIGHT = SPOT_ON ? `<section class="section spot" aria-labelledby=
 ` : '';
 /* Đoạn "năm đầu tiên": hai dải ảnh mẫu thật chạy ngược chiều theo tay cuộn */
 const bandImg = (src, alt) => `<img src="${src}?v=${IMGV}" width="400" height="500" alt="${esc(alt)}" loading="lazy" decoding="async">`;
-const bandP = (id) => { const p = REAL.find((x) => x.id === id); const f = `assets/img/products/${id}-a-400.webp`;
-  return p && fs.existsSync(path.join(ROOT, f)) ? bandImg('/' + f, p.name) : ''; };
 const bandX = (f, alt) => fs.existsSync(path.join(ROOT, f)) ? bandImg('/' + f, alt) : '';
-// Hai dãy dùng hai bộ ảnh riêng, không bó hoa nào xuất hiện ở cả hai dãy; xếp xen màu để hai ảnh cạnh nhau khác tông.
+// Hai dãy dùng 24 ảnh thật lấy từ album iCloud của tiệm, mỗi ảnh chỉ xuất hiện ở một dãy; xếp xen màu để hai ảnh cạnh nhau khác tông.
 const HOME_BAND_A = [
-  bandP('sp-02'), bandP('sp-04'), bandP('sp-09'), bandP('sp-03'), bandX('assets/img/home/ct-01-640.webp', 'Hộp hồng đỏ nơ lụa đóng sẵn cạnh túi giấy'),
-  bandP('sp-05'), bandP('sp-01'), bandX('assets/img/hero/gallery-1-640.webp', 'Hai bó hoa sáp hồng pastel điểm cúc trắng, một bó trong túi giấy kraft'),
-  bandP('sp-06'), bandP('sp-10'), bandX('assets/img/blog/hong-no-lua-1-400.webp', 'Cận cảnh bó hồng sáp màu phấn'), bandP('sp-07'), bandP('sp-08'),
+  bandX('assets/img/home/band-01-400.webp', 'Bó hoa sáp hồng trắng gói giấy trắng, đặt cạnh túi giấy'),
+  bandX('assets/img/home/band-02-400.webp', 'Bó hoa sáp xanh da trời gói giấy đen, thắt nơ lụa xanh'),
+  bandX('assets/img/home/band-03-400.webp', 'Bó hoa sáp đỏ và hồng có hoa ly, gói giấy đen'),
+  bandX('assets/img/home/band-04-400.webp', 'Bó cẩm tú cầu sáp tím xanh gói giấy đen'),
+  bandX('assets/img/home/band-05-400.webp', 'Bó hoa sáp hồng nhiều loại, có đồng tiền và cúc nhỏ'),
+  bandX('assets/img/home/band-06-400.webp', 'Bó hoa sáp xanh dương đậm nhạt gói giấy đen'),
+  bandX('assets/img/home/band-07-400.webp', 'Hồng sáp đỏ xếp hình trái tim trên nền giấy trắng'),
+  bandX('assets/img/home/band-08-400.webp', 'Bó hồng sáp xanh nhạt và trắng, thắt nơ trắng'),
+  bandX('assets/img/home/band-09-400.webp', 'Giỏ hoa sáp nhiều màu có hoa ly và hướng dương'),
+  bandX('assets/img/home/band-10-400.webp', 'Bó hoa sáp đỏ trắng gói giấy đen'),
+  bandX('assets/img/home/band-11-400.webp', 'Bó hồng sáp hồng phấn thắt nơ hồng'),
+  bandX('assets/img/home/band-12-400.webp', 'Bó cẩm tú cầu sáp xanh nhạt thắt nơ xanh'),
 ].join('');
 const HOME_BAND_B = [
-  bandP('sp-20'), bandP('sp-11'), bandP('sp-15'), bandP('sp-16'), bandP('sp-13'), bandX('assets/img/hero/bo-hoa-hong-that-800.webp', 'Bó hoa sáp hồng pastel bọc giấy trắng cạnh túi giấy'),
-  bandP('sp-18'), bandP('sp-14'), bandP('sp-17'), bandP('sp-12'), bandX('assets/img/blog/hong-pastel-cuc-2-400.webp', 'Hộp hoa sáp hồng pastel điểm cúc'), bandP('sp-19'),
+  bandX('assets/img/home/band-13-400.webp', 'Bó hồng sáp vàng đế xanh, thắt nơ đỏ đô'),
+  bandX('assets/img/home/band-14-400.webp', 'Bó hoa sáp xanh dương có hoa ly và bông tròn trắng'),
+  bandX('assets/img/home/band-15-400.webp', 'Bó hoa sáp hồng có hoa ly, gói giấy hồng'),
+  bandX('assets/img/home/band-16-400.webp', 'Bó hoa sáp đỏ đô và hồng gói giấy đen'),
+  bandX('assets/img/home/band-17-400.webp', 'Hai bó hoa sáp tím nhạt đặt trong túi giấy'),
+  bandX('assets/img/home/band-18-400.webp', 'Bó hoa sáp hồng có hoa ly lớn, kèm thiệp'),
+  bandX('assets/img/home/band-19-400.webp', 'Bó hoa sáp xanh tím gói giấy đen'),
+  bandX('assets/img/home/band-20-400.webp', 'Bó hoa sáp đỏ đô điểm hồng và trắng trong túi giấy kraft'),
+  bandX('assets/img/home/band-21-400.webp', 'Bó cẩm tú cầu sáp hồng gói giấy ren trắng'),
+  bandX('assets/img/home/band-22-400.webp', 'Bó hoa sáp xanh nhạt gói giấy xanh'),
+  bandX('assets/img/home/band-23-400.webp', 'Bó hồng sáp đỏ đô và hồng, nơ hồng kèm thiệp'),
+  bandX('assets/img/home/band-24-400.webp', 'Bó hoa sáp hồng pastel có hoa ly và cúc vàng'),
 ].join('');
 const storyCard = (c) => { const inner = `<span class="tale__img"><img src="/assets/img/home/${c.code}-640.webp?v=${IMGV}" srcset="/assets/img/home/${c.code}-640.webp?v=${IMGV} 640w, /assets/img/home/${c.code}-1200.webp?v=${IMGV} 1200w" sizes="(min-width:760px) 360px, 82vw" width="1200" height="800" alt="${esc(c.alt)}" loading="lazy" decoding="async"></span><span class="tale__ct">${esc(c.title)}</span><span class="tale__cl">${esc(c.line)}</span>`;
   return `<li class="tale__c">${c.link ? `<a class="tale__a" href="${esc(c.link)}">${inner}</a>` : `<div class="tale__a">${inner}</div>`}</li>`; };
