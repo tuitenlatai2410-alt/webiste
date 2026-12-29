@@ -720,7 +720,7 @@
       var go = function () { if (held) return; var q = vid.play(); if (q && q.catch) q.catch(function () {}); };
       var setBtn = function () { if (!vbtn) return; vbtn.setAttribute('aria-pressed', held ? 'true' : 'false'); vbtn.setAttribute('aria-label', held ? 'Chạy video nền' : 'Tạm dừng video nền'); };
       var start = function () {
-        var wide = matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)').matches; // màn hình đứng (máy tính bảng dọc) dùng bản dọc
+        var wide = matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)').matches; // máy tính bảng cầm dọc dùng bản dọc
         vid.poster = vid.getAttribute(wide ? 'data-dp' : 'data-mp');
         var src = vid.getAttribute(wide ? 'data-d' : 'data-m');
         // Trình duyệt không chạy được H.264 thì dùng bản WebM cùng tên
