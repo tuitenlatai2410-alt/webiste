@@ -615,3 +615,4 @@ html.v3 .tn-btn{border-radius:0}
 html.v3.tn .mband__txt,html.v3.tn .mband__txt p{text-align:left;margin-left:0}
 html.v3 .th__ph::before{content:"";position:absolute;inset:0 0 auto;height:30%;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.34),rgba(0,0,0,0));pointer-events:none}
 @media (max-width:759.98px){html.v3 .th__lt{padding-bottom:96px}html.v3 .th__vbtn{bottom:auto;top:84px}}
+html.v3 .intro__mark,html.v3 .intro__name em{color:#fff}html.v3 .intro__hello{color:#BDBDBD}
