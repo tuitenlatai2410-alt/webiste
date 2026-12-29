@@ -349,6 +349,9 @@ const HOME_FEATURED = REAL.length >= 5 ? `<section class="section mtiles" aria-l
 </section>
 ` : '';
 const HERO_P = REAL.find((p) => p.id === 'sp-14') || REAL[0];
+/* ---- Bản V3 (trắng đen tối giản): lưới 8 mẫu thật + hàng 3 nhóm hoa, ảnh gốc của tiệm ---- */
+const V3_GRID = REAL.length >= 4 ? `<ul class="v3-grid">${REAL.slice(0, 8).map((p) => `<li class="v3-grid__c"><a class="v3-grid__a" href="/san-pham/${p.id}/"><span class="v3-grid__img">${pimg(p).replace(cardSizes, 'sizes="(min-width:1024px) 25vw, 50vw"')}</span><span class="v3-grid__n">${esc(p.name)}</span><span class="v3-grid__s">Hoa sáp · nhắn Zalo hỏi giá</span></a></li>`).join('')}</ul>` : '';
+const V3_TRIO = CATS.length >= 2 ? `<ul class="v3-trio__row">${CATS.slice(0, 3).map(([k, t, d, p]) => `<li class="v3-trio__c"><a class="v3-trio__a" href="/san-pham/?kieu=${k}"><span class="v3-trio__img">${p ? pimg(p).replace(cardSizes, 'sizes="(min-width:760px) 33vw, 100vw"') : ''}</span><span class="v3-trio__t">${esc(t)}</span><span class="v3-trio__d">${esc(d)}</span></a></li>`).join('')}</ul>` : '';
 
 /* ---- Trang riêng từng mẫu: /san-pham/sp-01/ … (URL theo mã, đổi tên mẫu không hỏng link) ---- */
 const listVi = (xs) => xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' và ' + xs[xs.length - 1];
@@ -797,6 +800,7 @@ for (const pg of ALL_PAGES) {
     HOME_FEATURED: pg.key === 'home' && pg.lang === 'vi' ? HOME_FEATURED : '',
     HOME_SPOTLIGHT: pg.key === 'home' && pg.lang === 'vi' ? HOME_SPOTLIGHT : '',
     HOME_BAND_A, HOME_BAND_B,
+    V3_GRID: pg.key === 'home' ? V3_GRID : '', V3_TRIO: pg.key === 'home' ? V3_TRIO : '',
     // Bản thử nghiệm trang chủ (mẫu chủ tiệm gửi 27/12): viên thuốc chỉ đoạn đang xem + nút Zalo trên thanh menu
     TN_PILLS: pg.key === 'home' && pg.lang === 'vi' ? `      <p class="tn-sec" aria-hidden="true"><i></i><b>00</b><span>Trang chủ</span></p>
       <a class="tn-zalo" href="${C.ZALO_URL}" target="_blank" rel="noopener">Nhắn Zalo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -804,7 +808,8 @@ for (const pg of ALL_PAGES) {
     TN_COUNT: String(REAL.length),
     PAGE_EXTRA: pg.key === 'san-pham' ? '\n' + read('tools/partials/product-modal.html') : '',
   };
-  const headHtml = pg.key === 'home' && pg.lang === 'vi' ? read('tools/partials/head.html').replace('class="no-js"', 'class="no-js tn"') : read('tools/partials/head.html');
+  // Bản V3: mọi trang mang lớp v3 (giao diện trắng đen tối giản)
+  const headHtml = read('tools/partials/head.html').replace('class="no-js"', pg.key === 'home' && pg.lang === 'vi' ? 'class="no-js tn v3"' : 'class="no-js v3"');
   const raw = headHtml + read('tools/partials/top.html') + (pg.content || read(`tools/pages/${pg.tpl}.html`)) + read('tools/partials/bottom.html');
   // Thay nhiều lượt: phần chèn vào (popup sản phẩm, form) cũng chứa token như {{ZALO_URL}}
   let out = raw;

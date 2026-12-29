@@ -1,6 +1,6 @@
-<!-- TRANG CHỦ BẢN THỬ NGHIỆM (học bố cục từ mẫu chủ tiệm gửi 27/12): nền tối, các khối sáng / hồng có góc vát.
-     Thứ tự: 00 Đầu trang · 01 Con số · 02 Dịch vụ · 03 Cách tiệm làm · 04 Đặt hoa · 05 Mẫu hoa.
-     Mọi chuyển động dùng chung một kiểu: khối mở theo đường chéo (clip-path), 0,9s, cùng đường cong. -->
+<!-- TRANG CHỦ BẢN V3 (học cách trình bày các trang mẫu @ntmdesign): trắng đen tối giản, góc vuông, nhiều khoảng trắng.
+     Thứ tự: 00 Đầu trang (video phủ kín) · 01 Mẫu hoa (lưới 8 mẫu) · 02 Nhóm hoa (3 ảnh lớn) · 03 Về tiệm (câu chuyện + con số)
+     · 04 Triết lý · 05 Đặt hoa · 06 Năm đầu tiên (2 dãy ảnh + bộ đếm) · dải ảnh lớn · lời chúc. -->
 <div class="tn-page">
 
 <section class="th" id="tn-00" data-sec="00|Trang chủ" aria-labelledby="hero-title">
@@ -19,6 +19,7 @@
     <p class="th__chip">Quỳnh Như Florist · hoa sáp</p>
     <h1 id="hero-title" class="th__h tn-h">Tiệm hoa sáp nhỏ<br><em>tại Thủ Dầu Một – Bình Dương.</em></h1>
     <div class="th__foot">
+      <a class="v3-btn v3-btn--w" href="/san-pham/">Xem mẫu hoa</a>
       <ul class="th__social" aria-label="Mạng xã hội của Quỳnh Như Florist">
         <li><a href="{{FACEBOOK_URL}}" target="_blank" rel="noopener" aria-label="Facebook của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
         <li><a href="{{TIKTOK_URL}}" target="_blank" rel="noopener" aria-label="TikTok của Quỳnh Như Florist"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
@@ -28,33 +29,34 @@
   </div>
 </section>
 
-<section class="tf" id="tn-01" data-sec="01|Con số" aria-labelledby="tf-title">
-  <ul class="tf__grid">
-    <li class="tf__c tk tk--pk"><span class="tf__n" data-to="500">500</span><span class="tf__l">Gần 500 bó hoa đã gửi đến khách</span></li>
-    <li class="tf__c tk tk--pk"><span class="tf__n">&lt;1</span><span class="tf__l">Dưới 1 năm đồng hành cùng khách hàng</span></li>
-    <li class="tf__c tk tk--pk"><span class="tf__n" data-to="{{TN_COUNT}}">{{TN_COUNT}}</span><span class="tf__l">Mẫu hoa thật trên web, chụp lúc trao cho khách</span></li>
-    <li class="tf__c tk tk--pk"><span class="tf__n">4–5</span><span class="tf__l">Ngày đặt trước cho mẫu theo yêu cầu</span></li>
-  </ul>
-  <div class="tf__p tk tk--lt">
-    <h2 id="tf-title" class="tn-h">Tiệm còn mới,<br><em>mỗi bó hoa làm thật trọn vẹn.</em></h2>
-    <p class="tf__t">Trong chưa tới một năm, tiệm đã gửi đi gần 500 bó hoa đến khách hàng trong khu vực. Mỗi bó hoa đều được làm với mong muốn mang đến cho bạn một trải nghiệm thật trọn vẹn — từ lúc tư vấn đến khi hoa được trao tận tay người nhận.</p>
+<section class="v3-sec v3-new" id="tn-01" data-sec="01|Mẫu hoa" aria-labelledby="v3n-title">
+  <div class="v3-head">
+    <h2 id="v3n-title" class="v3-t">Mẫu đang có</h2>
+    <a class="v3-link" href="/san-pham/">Xem tất cả {{TN_COUNT}} mẫu</a>
   </div>
+  {{V3_GRID}}
 </section>
 
-<section class="ts tk tk--lt" id="tn-02" data-sec="02|Dịch vụ" aria-labelledby="ts-title">
-  <div class="ts__head">
-    <h2 id="ts-title" class="tn-h">Hoa sáp theo dịp<br><em>và trụ hoa để bàn decor.</em></h2>
-    <a class="tn-btn" href="/san-pham/">Xem mẫu hoa <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<section class="v3-sec v3-trio" id="tn-02" data-sec="02|Nhóm hoa" aria-labelledby="v3t-title">
+  <h2 id="v3t-title" class="sr-only">Nhóm hoa sáp</h2>
+  {{V3_TRIO}}
+</section>
+
+<section class="v3-sec v3-about" id="tn-03" data-sec="03|Về tiệm" aria-labelledby="tf-title">
+  <div class="v3-about__txt">
+    <p class="v3-k">Quỳnh Như Florist · Thủ Dầu Một</p>
+    <h2 id="tf-title" class="v3-about__h">Tiệm còn mới,<br><em>mỗi bó hoa làm thật trọn vẹn.</em></h2>
+    <p class="v3-about__p">Trong chưa tới một năm, tiệm đã gửi đi gần 500 bó hoa đến khách hàng trong khu vực. Mỗi bó hoa đều được làm với mong muốn mang đến cho bạn một trải nghiệm thật trọn vẹn — từ lúc tư vấn đến khi hoa được trao tận tay người nhận.</p>
   </div>
-  <ul class="ts__grid">
-    <li class="ts__c ts__c--pk tk tk--pk"><p class="ts__k"><span>01</span>Hoa sáp theo dịp</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s1"/></svg><p class="ts__d">Sinh nhật, kỷ niệm, tốt nghiệp, 20/10, 20/11. Bạn cho tiệm biết dịp và người nhận, tiệm gợi ý mẫu và màu.</p></li>
-    <li class="ts__c tk tk--dk"><p class="ts__k"><span>02</span>Làm theo mẫu bạn chọn</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s2"/></svg><p class="ts__d">Gửi ảnh mẫu qua Zalo. Mẫu theo yêu cầu đặt trước 4–5 ngày; nếu phải đổi màu hay loại hoa, tiệm báo trước.</p></li>
-    <li class="ts__c tk tk--dk"><p class="ts__k"><span>03</span>Nhận hoa</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s3"/></svg><p class="ts__d">Mẫu có sẵn nhận ngay trong ngày tại tiệm ở Phú Lợi, Thủ Dầu Một. Giờ làm việc 07:00 – 22:00.</p></li>
-    <li class="ts__c tk tk--dk"><p class="ts__k"><span>04</span>Trụ hoa để bàn decor</p><svg class="ts__i tn-draw" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-s4"/></svg><p class="ts__d">Hoa sáp giữ được dáng và màu lâu, nên món quà có thể ở lại bên người nhận thật lâu sau ngày trao.</p></li>
+  <ul class="v3-nums">
+    <li><span class="v3-nums__n" data-to="500">500</span><span class="v3-nums__l">Gần 500 bó hoa đã gửi đến khách</span></li>
+    <li><span class="v3-nums__n">&lt;1</span><span class="v3-nums__l">Dưới 1 năm đồng hành cùng khách hàng</span></li>
+    <li><span class="v3-nums__n">{{TN_COUNT}}</span><span class="v3-nums__l">Mẫu hoa thật trên web, chụp lúc trao cho khách</span></li>
+    <li><span class="v3-nums__n">4–5</span><span class="v3-nums__l">Ngày đặt trước cho mẫu theo yêu cầu</span></li>
   </ul>
 </section>
 
-<section class="tp tk tk--lt" id="tn-03" data-sec="03|Cách tiệm làm" aria-labelledby="tp-title">
+<section class="tp tk tk--lt" id="tn-04" data-sec="04|Triết lý" aria-labelledby="tp-title">
   <h2 id="tp-title" class="tp__h tn-h">Triết lý<br><em>của tiệm.</em></h2>
   <div class="tp__list">
     <details class="tp__it" open><summary><span class="tp__no">01</span>Đúng như hình<i aria-hidden="true"></i></summary><p>Tiệm làm hoa sát với mẫu đã thống nhất cùng bạn, để món quà nhận được đúng như những gì bạn chọn.</p></details>
@@ -62,10 +64,10 @@
     <details class="tp__it"><summary><span class="tp__no">03</span>Hỗ trợ tận tâm<i aria-hidden="true"></i></summary><p>Từ lúc bạn nhắn tin đến khi hoa được nhận, tiệm luôn sẵn sàng lắng nghe và hỗ trợ.</p></details>
     <a class="tp__more" href="/gioi-thieu/">Xem câu chuyện của tiệm <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
-  <figure class="tp__ph"><img src="/assets/img/home/ct-06-640.webp" srcset="/assets/img/home/ct-06-640.webp 640w, /assets/img/home/ct-06-1200.webp 1200w" sizes="(min-width:900px) 240px, 40vw" width="640" height="427" alt="Bó hồng trắng điểm hồng phấn, lót ren" loading="lazy" decoding="async"></figure>
+  <figure class="tp__ph"><img src="/assets/img/home/ct-06-640.webp" srcset="/assets/img/home/ct-06-640.webp 640w, /assets/img/home/ct-06-1200.webp 1200w" sizes="(min-width:900px) 45vw, 100vw" width="640" height="427" alt="Bó hồng trắng điểm hồng phấn, lót ren" loading="lazy" decoding="async"></figure>
 </section>
 
-<section class="tw" id="tn-04" data-sec="04|Đặt hoa" aria-labelledby="tw-title">
+<section class="tw" id="tn-05" data-sec="05|Đặt hoa" aria-labelledby="tw-title">
   <div class="tw__head">
     <div><h2 id="tw-title" class="tn-h">Từ lúc nhắn tin<br><em>đến khi nhận hoa.</em></h2><span class="tw__bar" aria-hidden="true"><i></i></span></div>
     <p class="tw__t">Gồm 4 bước: nhắn tin, tư vấn và chốt mẫu, làm hoa, nhận hoa. Bạn nhắn Zalo {{PHONE_DISPLAY}} dịp, ngày cần hoa và mẫu bạn thích.</p>
@@ -78,7 +80,7 @@
   </ol>
 </section>
 
-<section class="tj tk tk--lt" id="tn-05" data-sec="05|Mẫu hoa" aria-labelledby="tj-title">
+<section class="tj tk tk--lt" id="tn-06" data-sec="06|Năm đầu tiên" aria-labelledby="tj-title">
   <div class="tj__head">
     <div><h2 id="tj-title" class="tn-h">Mẫu hoa sáp<br><em>của tiệm.</em></h2><p class="tj__s">Hoa thật của tiệm, chụp lúc trao cho khách.</p></div>
   </div>
