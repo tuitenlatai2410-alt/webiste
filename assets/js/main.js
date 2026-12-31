@@ -158,6 +158,7 @@
     burger.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
     $$('#nav-menu a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); burger.focus(); } });
+    doc.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !nav.contains(e.target)) setOpen(false); });
 
     // Mục đang xem được đánh dấu sẵn trong HTML (aria-current="page") khi build từng trang
 
@@ -1086,18 +1087,41 @@
     compose();
   }
 
-  /* Trang chủ: hàng thẻ "Chuyện của tiệm" — nút ‹ › cuộn mỗi lần một thẻ */
+  /* V3: dải liên kết dọc mép trái — ẩn khi tới chân trang (nền tối) */
+  function initRail() {
+    var rail = $('.rail'), foot = $('footer') || $('.footer');
+    if (!rail || !foot || !window.IntersectionObserver) return;
+    new IntersectionObserver(function (es) { rail.classList.toggle('is-off', es[0].isIntersecting); }, { rootMargin: '0px 0px -40% 0px' }).observe(foot);
+  }
+
+  /* Trang chủ: hàng thẻ "Chuyện của tiệm" — lướt ngang (cảm ứng, kéo chuột), chấm nhỏ báo vị trí */
   function initStoryRow() {
     var row = $('.tale__row'); if (!row) return;
-    var btns = $$('[data-tale]');
-    function step() { var c = row.querySelector('.tale__c'); return c ? c.getBoundingClientRect().width + 16 : row.clientWidth; }
-    function sync() {
-      var max = row.scrollWidth - row.clientWidth - 2;
-      btns.forEach(function (b) { b.disabled = b.getAttribute('data-tale') === '-1' ? row.scrollLeft <= 2 : row.scrollLeft >= max; });
+    var box = $('.tale__dots'), cards = $$('.tale__c', row), dots = [];
+    function step() { var c = cards[0]; return c ? c.getBoundingClientRect().width + 16 : row.clientWidth; }
+    function pages() { return Math.max(1, Math.round((row.scrollWidth - row.clientWidth) / step()) + 1); }
+    function build() {
+      if (!box) return; var n = pages(); if (n === dots.length) return;
+      box.innerHTML = ''; dots = [];
+      if (n < 2) return;
+      for (var k = 0; k < n; k++) { (function (k) {
+        var d = doc.createElement('button'); d.type = 'button'; d.tabIndex = -1; d.className = 'tale__dot';
+        d.addEventListener('click', function () { row.scrollTo({ left: k * step(), behavior: reduced ? 'auto' : 'smooth' }); });
+        box.appendChild(d); dots.push(d);
+      })(k); }
     }
-    btns.forEach(function (b) { b.addEventListener('click', function () {
-      row.scrollBy({ left: step() * parseInt(b.getAttribute('data-tale'), 10), behavior: reduced ? 'auto' : 'smooth' });
-    }); });
+    function sync() {
+      build(); var at = Math.round(row.scrollLeft / step());
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === Math.min(at, dots.length - 1)); });
+    }
+    // kéo chuột để lướt trên máy tính
+    var drag = null;
+    row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, l: row.scrollLeft, moved: false }; row.classList.add('is-drag'); });
+    window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; row.scrollLeft = drag.l - dx; });
+    window.addEventListener('pointerup', function () { if (!drag) return; var moved = drag.moved; drag = null; row.classList.remove('is-drag');
+      row.scrollTo({ left: Math.round(row.scrollLeft / step()) * step(), behavior: reduced ? 'auto' : 'smooth' });
+      if (moved) row.addEventListener('click', function stop(ev) { ev.preventDefault(); ev.stopPropagation(); row.removeEventListener('click', stop, true); }, true); });
+    row.addEventListener('dragstart', function (e) { e.preventDefault(); });
     row.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync);
     if (window.ResizeObserver) new ResizeObserver(sync).observe(row);
     sync();
@@ -1329,7 +1353,7 @@
   initTn();
   initModal();
   initOrder();
-  initStoryRow();
+  initStoryRow(); initRail();
   initMotion();
   initForm();
   initFab();

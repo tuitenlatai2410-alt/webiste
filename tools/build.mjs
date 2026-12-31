@@ -167,6 +167,8 @@ const UBAR = `<div class="ubar" role="region" aria-label="${esc(T.ubar_label)}">
   </div>
 </div>`;
 const NAV_UTIL = `      <ul class="nav__util">${utilLis}</ul>`;
+// Bản V3: 4 liên kết phụ chạy dọc mép trái màn hình (máy tính)
+const RAIL = `<nav class="rail" aria-label="${esc(T.ubar_label)}"><ul>${utilLis}</ul></nav>`;
 
 /* ---- Menu chính + menu thả xuống ---- */
 function navItems(cur) {
@@ -227,7 +229,7 @@ const CONTACT_HOURS = HOURS_ON ? `          <div><dt>${esc(T.hours_dt)}</dt><dd>
 
 
 const otherLangs = LANGS.filter((x) => x !== L);
-return { T, U, UBAR, NAV_UTIL, navItems, MEGA_PANELS, WISH_BTN, WISH_PANEL, FOOT_MENU, FOOT_HOURS, CONTACT_HOURS };
+return { T, U, UBAR, RAIL, NAV_UTIL, navItems, MEGA_PANELS, WISH_BTN, WISH_PANEL, FOOT_MENU, FOOT_HOURS, CONTACT_HOURS };
 }
 
 /* ---- Mã phiên bản ảnh sản phẩm: /assets/* cache 1 năm, nên gắn ?v=<mã> để khách thấy ảnh mới khi đổi ảnh ---- */
@@ -594,9 +596,9 @@ const storyCard = (c) => { const inner = `<span class="tale__img"><img src="/ass
 const storyPost = (p) => `<li class="tale__c"><a class="tale__a" href="/blog/${p.slug}/"><span class="tale__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:760px) 360px, 82vw', true)}</span><span class="tale__ct">${esc(p.h1)}</span><span class="tale__cl">Đọc bài trên blog của tiệm</span></a></li>`;
 const HOME_STORY = STORY_ON ? `<section class="section tale" aria-labelledby="tale-title">
   <div class="wrap">
-    <div class="tale__head reveal"><div><h2 id="tale-title" class="tale__t">${esc(HA.CHUYEN_HEAD.title)}</h2><p class="tale__s">${esc(HA.CHUYEN_HEAD.sub)}</p></div>
-      <div class="tale__nav"><button type="button" class="tale__btn" data-tale="-1" aria-label="Thẻ trước"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="tale__btn" data-tale="1" aria-label="Thẻ sau"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+    <div class="tale__head reveal"><div><h2 id="tale-title" class="tale__t">${esc(HA.CHUYEN_HEAD.title)}</h2><p class="tale__s">${esc(HA.CHUYEN_HEAD.sub)}</p></div></div>
     <ul class="tale__row" tabindex="0" aria-label="${esc(HA.CHUYEN_HEAD.title)}">${ctOk.map(storyCard).join('')}${BLOG_ON ? POSTS.slice(0, 3).map(storyPost).join('') : ''}</ul>
+    <div class="tale__dots" aria-hidden="true"></div>
   </div>
 </section>
 ` : HOME_STORIES;
@@ -778,7 +780,7 @@ for (const pg of ALL_PAGES) {
   const tokens = {
     ...common,
     ...tTokensOf(ch.T),
-    UBAR: ch.UBAR, NAV_UTIL: ch.NAV_UTIL + `\n      <ul class="nav__langs" aria-label="${esc(ch.T.lang_label)}">${langLinks(pg)}</ul>`,
+    UBAR: ch.UBAR, RAIL: ch.RAIL, NAV_UTIL: ch.NAV_UTIL + `\n      <ul class="nav__langs" aria-label="${esc(ch.T.lang_label)}">${langLinks(pg)}</ul>`,
     MEGA_PANELS: ch.MEGA_PANELS, WISH_BTN: ch.WISH_BTN, WISH_PANEL: ch.WISH_PANEL,
     FOOT_MENU: ch.FOOT_MENU, FOOT_HOURS: ch.FOOT_HOURS, CONTACT_HOURS: ch.CONTACT_HOURS,
     HOME_URL: ch.U('home'),
