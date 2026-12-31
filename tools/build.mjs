@@ -90,6 +90,9 @@ const HOURS_M = HOURS_ON && String(C.HOURS).match(/(\d{1,2}:\d{2})\s*[–-]\s*(\
 const LOI_CHUC = JSON.parse(read('assets/data/loi-chuc.json'));
 const dayIndex = (ms) => Math.floor((ms + 7 * 3600e3) / 864e5) % LOI_CHUC.length;
 const TODAY_QUOTE = LOI_CHUC[dayIndex(Date.now())];
+// Thẻ "Lời chúc hôm nay" trên ảnh đầu trang chủ: ngày (giờ Việt Nam) + câu chúc + một mẫu hoa thật của ngày.
+// Lúc build ghi sẵn theo ngày build; trình duyệt tự đổi sang hôm nay (main.js → initQuote).
+const VN_DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 /* ---- Trợ giúp: 30 câu hỏi (tools/content/tro-giup.mjs) ---- */
 const FAQ_GROUPS = (await import('./content/tro-giup.mjs')).default({ C, FORM_ON })
@@ -603,6 +606,19 @@ const HOME_STORY = STORY_ON ? `<section class="section tale" aria-labelledby="ta
 </section>
 ` : HOME_STORIES;
 
+/* ---- Trang chủ: thẻ "Lời chúc hôm nay" ---- */
+const TODAY_CARD = (() => {
+  const t = Date.now() + 7 * 3600e3, d = new Date(t), day = Math.floor(t / 864e5);
+  const p = REAL[day % REAL.length];
+  const list = REAL.map((x) => [x.id, x.name, x.images[0]]);
+  return `<aside class="tday" aria-label="Lời chúc hôm nay" data-src="/assets/data/loi-chuc.json" data-products="${esc(JSON.stringify(list))}">
+  <p class="tday__date"><span class="tday__d">${String(d.getUTCDate()).padStart(2, '0')}</span><span class="tday__m"><b>${VN_DOW[d.getUTCDay()]}</b><span>${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}</span></span></p>
+  <p class="tday__k">Lời chúc hôm nay</p>
+  <p class="tday__q">${esc(TODAY_QUOTE)}</p>
+  <a class="tday__pick" href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"><span><small>Mẫu hoa của hôm nay</small><b>${esc(p.name)}</b></span></a>
+</aside>`;
+})();
+
 /* ---- Các trang (tiêu đề, mô tả lấy từ tools/i18n/<lang>.json) ---- */
 const PAGE_DEFS = [
   { key: 'home', path: '' },
@@ -736,7 +752,7 @@ const common = {
   PRODUCT_CARDS, FAQ_ITEMS, EMAIL_ROW, FILTERS,
   POLICY_TOC, POLICY_SECTIONS,
   GROUP_LINK: GROUP_ON ? `<p class="sec-sub"><a class="mlink" href="/hoa-sap/">Xem theo màu, loại hoa, kiểu →</a></p>` : '',
-  TODAY_QUOTE: esc(TODAY_QUOTE),
+  TODAY_QUOTE: esc(TODAY_QUOTE), TODAY_CARD,
   PHONE: C.PHONE, PHONE_DISPLAY: C.PHONE_DISPLAY, ZALO_URL: C.ZALO_URL,
   ADDRESS_FULL: esc(C.ADDRESS_FULL), HOURS: esc(C.HOURS),
   TIKTOK_URL: C.TIKTOK_URL, FACEBOOK_URL: C.FACEBOOK_URL, INSTAGRAM_URL: C.INSTAGRAM_URL,

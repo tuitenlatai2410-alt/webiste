@@ -134,12 +134,27 @@
      LỜI CHÚC HÔM NAY — mỗi ngày (giờ Việt Nam) một câu từ kho lời chúc (trang chủ)
      ========================================================= */
   function initQuote() {
-    var box = $('.loichuc'), src = box && box.getAttribute('data-src');
+    var box = $('.tday'); if (!box) return;
+    var t = Date.now() + 7 * 3600e3, d = new Date(t), day = Math.floor(t / 864e5);
+    var dow = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function set(sel, v) { var el = $(sel, box); if (el && el.textContent !== v) el.textContent = v; }
+    // ngày hôm nay (giờ Việt Nam)
+    set('.tday__d', pad(d.getUTCDate())); set('.tday__m b', dow[d.getUTCDay()]); set('.tday__m span', pad(d.getUTCMonth() + 1) + '.' + d.getUTCFullYear());
+    // mẫu hoa thật của hôm nay: đổi id trong link và tên ảnh, giữ nguyên đường dẫn gốc
+    try {
+      var list = JSON.parse(box.getAttribute('data-products') || '[]'), p = list[day % list.length], a = $('.tday__pick', box), im = a && $('img', a);
+      if (p && a && a.getAttribute('href').indexOf(p[0] + '/') < 0) {
+        a.setAttribute('href', a.getAttribute('href').replace(/sp-\d+/, p[0]));
+        if (im) im.setAttribute('src', im.getAttribute('src').replace(/sp-\d+-[a-z]/, p[2]));
+        set('.tday__pick b', p[1]);
+      }
+    } catch (e) {}
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+    var src = box.getAttribute('data-src');
     if (!src || !window.fetch) return;
-    fetch(src).then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
-      if (!list || !list.length) return;
-      var q = list[Math.floor((Date.now() + 7 * 3600e3) / 864e5) % list.length], el = $('.loichuc__q', box);
-      if (el && el.textContent !== q) el.textContent = q;
+    fetch(src).then(function (r) { return r.ok ? r.json() : null; }).then(function (q) {
+      if (q && q.length) set('.tday__q', q[day % q.length]);
     }).catch(function () {});
   }
 

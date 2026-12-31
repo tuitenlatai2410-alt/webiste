@@ -646,3 +646,31 @@ html.v3 .intro__mark,html.v3 .intro__name em{color:#fff}html.v3 .intro__hello{co
   html.v3 .rail a{pointer-events:auto;display:block;padding:4px 0;font:500 .66rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#111;opacity:.55;text-decoration:none;transition:opacity .3s,letter-spacing .4s}
   html.v3 .rail a:hover,html.v3 .rail a:focus-visible{opacity:1;letter-spacing:.26em}
 }
+/* V3 (31/12): thẻ "Lời chúc hôm nay" — ngày, câu chúc, mẫu hoa thật của ngày */
+.tn-page{position:relative}
+.tday{position:relative;z-index:3;margin:0;padding:26px 20px 24px;background:#fff;color:#111;border-bottom:1px solid #E6E6E6}
+.tday p{margin:0}
+.tday__date{display:flex;align-items:flex-end;gap:12px}
+.tday__d{display:inline-block;font:500 56px/.82 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+.tday__m{display:flex;flex-direction:column;gap:4px;padding-bottom:2px;font:500 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#777}
+.tday__m b{font-weight:600;color:inherit;color:#111}
+.tday__k{margin-top:18px!important;font:600 .62rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#777}
+.tday__q{margin-top:10px!important;font:italic 500 1.25rem/1.45 var(--serif)}
+.tday__pick{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid #E6E6E6;color:inherit;text-decoration:none}
+.tday__pick img{flex:none;width:56px;height:70px;object-fit:cover}
+.tday__pick span{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tday__pick small{font:600 .6rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#777}
+.tday__pick b{font:500 1.05rem/1.25 var(--serif)}
+.tday__pick:hover b{font-style:italic}
+.tday__d,.tday__m,.tday__k,.tday__q,.tday__pick{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.tday.is-in .tday__d,.tday.is-in .tday__m,.tday.is-in .tday__k,.tday.is-in .tday__q,.tday.is-in .tday__pick{opacity:1;transform:none}
+.tday.is-in .tday__m{transition-delay:.08s}.tday.is-in .tday__k{transition-delay:.16s}.tday.is-in .tday__q{transition-delay:.24s}.tday.is-in .tday__pick{transition-delay:.34s}
+html.no-js .tday *{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.tday *{opacity:1!important;transform:none!important;transition:none!important}}
+@media (min-width:1024px){
+  .tday{position:absolute;right:clamp(20px,3vw,48px);top:max(100svh,560px);width:min(380px,30vw);padding:24px 26px 22px;transform:translateY(calc(-100% - clamp(28px,4vw,56px)));color:#fff;background:rgba(17,17,17,.34);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(255,255,255,.24)}
+  .tday__m,.tday__k,.tday__pick small{color:rgba(255,255,255,.72)}
+  .tday__m b{color:#fff}
+  .tday__pick{border-top-color:rgba(255,255,255,.22)}
+  .tday__q{font-size:1.18rem}
+}
