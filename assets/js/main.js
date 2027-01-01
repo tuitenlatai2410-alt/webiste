@@ -734,11 +734,11 @@
     });
     // Video nền đầu trang: tải ngay khi trang dựng xong; chỉ bỏ qua khi người xem bật tiết kiệm dữ liệu.
     // Có nút tạm dừng; người xem bật giảm chuyển động thì video đứng ở khung đầu cho tới khi họ bấm chạy.
-    var vid = $('.th__vid', hero), vbtn = $('.th__vbtn', hero), vidOn = false, held = false;
+    var vid = $('.th__vid', hero), vbtn = $('.th__vbtn', hero), vidOn = false, held = false, T0 = Date.now();
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var save = navigator.connection && navigator.connection.saveData;
     if (vid && !save) {
-      var go = function () { if (held) return; var q = vid.play(); if (q && q.catch) q.catch(function () {}); };
+      var go = function () { if (held || (vidOn && !vid.classList.contains('on'))) return; var q = vid.play(); if (q && q.catch) q.catch(function () {}); };
       var setBtn = function () { if (!vbtn) return; vbtn.setAttribute('aria-pressed', held ? 'true' : 'false'); vbtn.setAttribute('aria-label', held ? 'Chạy video nền' : 'Tạm dừng video nền'); };
       var start = function () {
         var wide = matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)').matches; // máy tính bảng cầm dọc dùng bản dọc
@@ -764,15 +764,33 @@
       if (document.readyState === 'complete') setTimeout(once1, 100);
       else { window.addEventListener('load', function () { setTimeout(once1, 100); }); setTimeout(once1, 2500); }
     }
-    $$('[data-cycle]', hero).forEach(function (box, k) {
-      var items = Array.prototype.slice.call(box.children).filter(function (c) { return c.tagName === 'PICTURE' || c.tagName === 'IMG'; });
-      if (items.length < 2) return;
-      var i = 0;
-      setTimeout(function loop() {
-        if (!document.hidden && !vidOn) { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }
-        setTimeout(loop, 6000);
-      }, 6000 + k * 1200);
+    // Vòng đầu trang: video chạy hết → lần lượt từng ảnh (mỗi ảnh HOLD ms) → video chạy lại từ đầu.
+    // Không có video (tiết kiệm dữ liệu, máy chặn) thì ảnh tự đổi mỗi HOLD ms.
+    var HOLD = 5000, box = $('[data-cycle]', hero);
+    var pics = box ? Array.prototype.slice.call(box.children).filter(function (c) { return c.tagName === 'PICTURE' || c.tagName === 'IMG'; }) : [];
+    var pi = 0, ptimer = 0;
+    function showPic(i) { pics.forEach(function (x, k) { x.classList.toggle('on', k === i); }); pi = i; }
+    function picLoop(left) {
+      clearTimeout(ptimer);
+      ptimer = setTimeout(function () {
+        if (document.hidden) return picLoop(left);
+        if (left === 1 && vid && vidOn && !held) { // hết ảnh → quay lại video
+          vid.currentTime = 0; vid.classList.add('on'); var q = vid.play(); if (q && q.catch) q.catch(function () {});
+          return;
+        }
+        showPic((pi + 1) % pics.length);
+        picLoop(left > 0 ? left - 1 : 0);
+      }, HOLD);
+    }
+    if (vid) vid.addEventListener('ended', function () {
+      if (pics.length < 1) { vid.currentTime = 0; vid.play(); return; }
+      vid.classList.remove('on'); showPic((pi + 1) % pics.length); picLoop(pics.length);
     });
+    if (pics.length > 1) setTimeout(function wait() {
+      if (vid && vidOn) return; // video đang chạy: ảnh chỉ đổi sau khi video hết
+      if (vid && !vidOn && !save && (Date.now() - T0) < 4000) return setTimeout(wait, 500);
+      picLoop(0);
+    }, HOLD);
   }
 
   /* =========================================================
@@ -1357,86 +1375,101 @@
     doc.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; $('summary', d).focus(); } });
   }
-
-
   /* =========================================================
-     NGÂN SÁCH CỦA BẠN (trang chủ) — kéo thanh giá, hiện các mẫu thật trong mức đó
+     TRƯNG BÀY HÔM NAY (trang chủ) — thước giá + sân khấu bục xoay + hàng mẫu; dải mốc giá dưới đầu trang
      ========================================================= */
-  function initPrice() {
-    var sec = $('.pr'); if (!sec) return;
-    var stops = (sec.getAttribute('data-stops') || '').split(',').map(Number), inp = $('.pr__in', sec), out = $('.pr__n', sec);
-    var items = $$('.pr__it', sec), none = $('.pr__none', sec), z = $('.pr__z', sec), ticks = $$('.pr__ticks li', sec);
-    function money(v) { return v + '.000đ'; }
-    function upd() {
-      var i = +inp.value, last = i === stops.length - 1, hi = last ? Infinity : stops[i], lo = i ? stops[i - 1] : 0, n = 0;
-      out.textContent = money(stops[i]) + (last ? ' trở lên' : '');
-      inp.setAttribute('aria-valuetext', 'khoảng ' + stops[i] + '.000 đồng' + (last ? ' trở lên' : ''));
-      inp.style.setProperty('--p', (i / (stops.length - 1) * 100) + '%');
-      ticks.forEach(function (t, j) { t.classList.toggle('is-on', j === i); });
-      items.forEach(function (li) {
-        var v = +li.getAttribute('data-price'), on = v > lo && v <= hi;
-        if (on) { n++; li.hidden = false; li.style.animationDelay = (n * 0.06) + 's'; li.classList.remove('is-in'); void li.offsetWidth; li.classList.add('is-in'); } else li.hidden = true;
-      });
-      none.hidden = n > 0;
-      if (z) z.setAttribute('data-zmsg', 'Mình có ngân sách khoảng ' + money(stops[i]) + ', tiệm gửi mình xem vài bó hoa sáp trong tầm giá này nhé. Mình tặng…, cần ngày…');
-    }
-    inp.addEventListener('input', upd);
-    ticks.forEach(function (t, j) { t.addEventListener('click', function () { inp.value = j; upd(); }); });
-    sec.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('[data-zmsg]'); if (!a) return;
-      try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(a.getAttribute('data-zmsg') || ''); } catch (er) {}
-      toast('Đã chép tin nhắn – dán vào Zalo rồi gửi');
-    });
-    upd();
-  }
 
-  /* =========================================================
-     TRƯNG BÀY TỪNG BÓ (trang chủ) — khung đứng yên, cuộn là đổi bó; nền theo màu bó
-     ========================================================= */
+
   function initShow() {
-    var sec = $('.show'); if (!sec || !$('.show__tile', sec)) return;
-    var tiles = $$('.show__tile', sec), cut = $('.show__cut', sec), real = $('.show__real', sec), zoom = $('.show__zoom', sec);
-    var nm = $('.show__n', sec), kk = $('.show__k', sec), z = $('.show__z', sec), more = $('.show__more', sec), main = $('.show__main', sec);
-    var V = (cut.getAttribute('src').split('?')[1] || '');
-    // 4 mẫu đổi theo ngày (giờ Việt Nam) – cùng công thức với lúc build, để trang cũ trong bộ nhớ đệm vẫn đổi đúng ngày
-    try {
-      var pool = JSON.parse(sec.getAttribute('data-pool') || '[]'), day = Math.floor((Date.now() + 7 * 3600e3) / 864e5);
-      if (pool.length >= tiles.length) tiles.forEach(function (t, i) {
-        var p = pool[(day * tiles.length + i) % pool.length];
-        if (t.getAttribute('data-id') === p[0]) return;
-        t.setAttribute('data-id', p[0]); t.setAttribute('data-name', p[1]); t.setAttribute('data-img', p[2]);
-        $('img', t).setAttribute('src', '/assets/img/cut/' + p[0] + '-400.webp?' + V); $('span', t).textContent = p[1];
-      });
-    } catch (e) {}
-    function pick(t, anim) {
-      var id = t.getAttribute('data-id'), name = t.getAttribute('data-name'), img = t.getAttribute('data-img');
-      tiles.forEach(function (x) { var on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    var sec = $('#tn-show'); if (!sec || !$('.show__rule', sec)) return;
+    var pool = [], stops = (sec.getAttribute('data-stops') || '').split(',').map(Number), V = sec.getAttribute('data-v') || '';
+    try { pool = JSON.parse(sec.getAttribute('data-pool') || '[]'); } catch (e) {}
+    var grid = $('.show__grid', sec), stage = $('.show__stage', sec), cut = $('.show__cut', sec), real = $('.show__real', sec), zoom = $('.show__zoom', sec);
+    var nm = $('.show__n', sec), pr = $('.show__price', sec), note = $('.show__note', sec), z = $('.show__z', sec), main = $('.show__main', sec);
+    var cnt = $('.show__cnt', sec), scale = $('.show__scale', sec), inp = $('.show__in', sec), all = $('.show__all', sec), marks = $$('.show__marks button', sec);
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, stop = -1;
+    var money = function (v) { return v >= 1000 ? Math.floor(v / 1000) + '.' + ('00' + (v % 1000)).slice(-3) + '.000đ' : v + '.000đ'; };
+    var byId = {}; pool.forEach(function (g) { byId[g[0]] = g; });
+    var src = function (g, w) { return g[4] ? '/assets/img/gia-cut/' + g[0] + '-' + w + '.webp?v=' + V : '/assets/img/gia/' + g[0] + '-' + w + '.webp?v=' + V; };
+    var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    function inTier(p, i) { var n = stops.length; return i === 0 ? p < stops[1] : i === n - 1 ? p >= stops[n - 1] : p >= stops[i] && p < stops[i + 1]; }
+    function daily() { // 4 bó đổi theo ngày – cùng công thức lúc build
+      var day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), cutL = pool.filter(function (g) { return g[4]; }), order = cutL.concat(pool.filter(function (g) { return !g[4]; })), n = cutL.length || pool.length, out = [];
+      for (var i = 0; i < 4; i++) out.push(order[(day * 4 + i) % n]);
+      return out;
+    }
+    function tiles() { return $$('.show__tile', sec); }
+    function pick(id, anim) {
+      var g = byId[id]; if (!g) return;
+      tiles().forEach(function (t) { var on = t.getAttribute('data-id') === id; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
       function swap() {
-        cut.src = '/assets/img/cut/' + id + '-800.webp?' + V; cut.alt = name + ' (ảnh đã tách nền)';
-        real.src = zoom.src = '/assets/img/products/' + img + '-800.webp?' + V;
-        nm.textContent = name; kk.textContent = 'Mẫu ' + id.replace('sp-', '') + ' · Hoa sáp'; more.href = more.getAttribute('href').replace(/sp-\d+/, id);
-        z.setAttribute('data-zmsg', z.getAttribute('data-zmsg').replace(/SP-\d+ – [^(]+\(([^)]*?)sp-\d+\//, 'SP-' + id.replace('sp-', '') + ' – ' + name + ' ($1' + id + '/'));
+        stage.classList.toggle('is-photo', !g[4]);
+        cut.src = src(g, 800); cut.setAttribute('data-big', cut.src); cut.alt = 'Bó hoa sáp ' + g[1];
+        real.src = zoom.src = '/assets/img/gia/' + g[0] + '-800.webp?v=' + V;
+        nm.textContent = g[1]; pr.textContent = money(g[2]); note.textContent = g[3]; note.hidden = !g[3];
+        z.setAttribute('data-zmsg', 'Mình muốn hỏi mẫu “' + g[1] + '” (' + money(g[2]) + ') trên web Quỳnh Như Florist. Mình tặng…, cần ngày…');
         main.classList.remove('is-swap');
       }
-      if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
-      main.classList.add('is-swap'); setTimeout(swap, 260);
+      if (!anim || reduce) return swap();
+      main.classList.add('is-swap'); setTimeout(swap, 240);
     }
-    var first = tiles[0], now = (more.getAttribute('href').match(/sp-\d+/) || [])[0];
-    if (first && first.getAttribute('data-id') !== now) pick(first, false);
-    tiles.forEach(function (t) { t.addEventListener('click', function () { if (!t.classList.contains('is-on')) pick(t, true); }); });
+    function render(list) {
+      grid.classList.add('is-out');
+      setTimeout(function () {
+        grid.innerHTML = list.map(function (g, i) {
+          return '<li><button type="button" class="show__tile' + (i ? '' : ' is-on') + '" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-id="' + g[0] + '"><span class="show__ti' + (g[4] ? '' : ' is-photo') + '"><img src="' + src(g, 400) + '" width="400" height="500" alt="" decoding="async"></span><span class="show__tn">' + esc(g[1]) + '</span><b class="show__tp">' + money(g[2]) + '</b></button></li>';
+        }).join('');
+        grid.classList.remove('is-out');
+      }, reduce ? 0 : 200);
+      if (list[0]) pick(list[0][0], true);
+    }
+    function setStop(i, fromInput) {
+      stop = i;
+      all.classList.toggle('is-on', i < 0);
+      marks.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      scale.classList.toggle('is-set', i >= 0);
+      scale.style.setProperty('--p', i < 0 ? 0 : i / (stops.length - 1));
+      if (!fromInput) inp.value = Math.max(0, i);
+      var list;
+      if (i < 0) { list = daily(); cnt.textContent = '4 bó hôm nay · đổi mỗi ngày'; inp.setAttribute('aria-valuetext', 'Tất cả tầm giá'); }
+      else {
+        list = pool.filter(function (g) { return inTier(g[2], i); }).sort(function (a, b) { return b[4] - a[4] || a[2] - b[2]; });
+        var lab = i === stops.length - 1 ? 'từ ' + stops[i] + 'k trở lên' : i === 0 ? 'dưới ' + stops[1] + 'k' : stops[i] + 'k – dưới ' + stops[i + 1] + 'k';
+        cnt.textContent = list.length + ' bó trong tầm ' + lab; inp.setAttribute('aria-valuetext', lab);
+      }
+      render(list);
+    }
+    // ngày mới: trang cũ trong bộ nhớ đệm vẫn hiện đúng 4 bó của hôm nay
+    var d0 = daily(), t0 = tiles();
+    if (t0.length && d0[0] && t0[0].getAttribute('data-id') !== d0[0][0]) setStop(-1);
+    all.addEventListener('click', function () { setStop(-1); });
+    marks.forEach(function (m, k) { m.addEventListener('click', function () { setStop(k); }); });
+    inp.addEventListener('input', function () { var v = +inp.value; if (v !== stop) setStop(v, true); });
+    grid.addEventListener('click', function (e) { var t = e.target.closest('.show__tile'); if (t && !t.classList.contains('is-on')) pick(t.getAttribute('data-id'), true); });
     sec.addEventListener('keydown', function (e) {
-      var i = tiles.indexOf(document.activeElement); if (i < 0) return;
-      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (j < 0 || j >= tiles.length) return;
-      e.preventDefault(); tiles[j].focus(); pick(tiles[j], true);
+      var ts = tiles(), i = ts.indexOf(document.activeElement); if (i < 0) return;
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (j < 0 || j >= ts.length) return;
+      e.preventDefault(); ts[j].focus(); pick(ts[j].getAttribute('data-id'), true);
     });
-    // bấm "Hỏi mẫu này qua Zalo": chép sẵn tin nhắn rồi mới mở Zalo
     z.addEventListener('click', function () {
       var text = z.getAttribute('data-zmsg') || '';
       try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text); } catch (er) {}
       toast('Đã chép tin nhắn về mẫu này – dán vào Zalo rồi gửi');
     });
+    sec.qnfStop = setStop;
   }
 
+  // dải mốc giá dưới đầu trang: cuộn xuống "Trưng bày" và đặt đúng tầm giá
+  function initPrice() {
+    var strip = $('.pstrip'), sec = $('#tn-show'); if (!strip || !sec) return;
+    strip.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-stop]'); if (!a) return;
+      e.preventDefault();
+      if (sec.qnfStop) sec.qnfStop(+a.getAttribute('data-stop'));
+      var top = sec.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
 
   /* Bục xoay + kính lúp cho khối Trưng bày hôm nay.
      Ảnh hiện có chỉ chụp một mặt bó hoa, nên bục quay tròn 360° còn bó hoa nghiêng qua lại theo bục (không lật ra mặt sau).
@@ -1494,7 +1527,7 @@
     st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
     st.addEventListener('pointerleave', function (e) { if (!drag && e.pointerType === 'mouse') zoomOff(); });
     // đổi mẫu: cập nhật ảnh lớn cho kính lúp
-    new MutationObserver(function () { cut.setAttribute('data-big', cut.src.replace('-800.webp', '-1200.webp')); }).observe(cut, { attributes: true, attributeFilter: ['src'] });
+    new MutationObserver(function () { if (!cut.getAttribute('data-big')) cut.setAttribute('data-big', cut.src); }).observe(cut, { attributes: true, attributeFilter: ['src'] });
   }
 
   /* ---------- Khởi động ---------- */

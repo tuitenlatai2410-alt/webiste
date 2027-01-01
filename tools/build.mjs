@@ -622,52 +622,56 @@ const TODAY_CARD = (() => {
 })();
 
 /* ---- Trang chủ: thanh kéo "Ngân sách của bạn" – dữ liệu tools/data/bang-gia.json (tên, giá bán tham khảo, nghìn đồng), ảnh assets/img/gia/ (main.js: initPrice) ---- */
+/* ---- Trang chủ: dải mốc giá nhỏ dưới đầu trang – bấm một mốc thì cuộn xuống "Trưng bày" đúng tầm giá (main.js: initPrice) ---- */
 const PRICE_STOPS = [265, 300, 350, 400, 450, 500];
+// Bảng giá: tools/data/bang-gia.json – mỗi bó {id, name, price (nghìn đồng), note, cut}. Sửa giá/tên ngay trong file này.
+// cut = true: có ảnh đã tách nền trong assets/img/gia-cut/ (đặt lên bục); false: hiện ảnh thật trong assets/img/gia/
 const BANG_GIA = JSON.parse(read('tools/data/bang-gia.json'));
-const PRICE_BAR = (() => {
-  const money = (v) => `${v}.000đ`;
-  const items = BANG_GIA.map((g) => `<li class="pr__it" data-price="${g.price}" hidden><a href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(`Mình muốn hỏi mẫu “${g.name}” (${money(g.price)}) trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`)}"><img src="/assets/img/gia/${g.id}-400.webp?v=${IMGV}" width="400" height="500" alt="Bó hoa sáp ${esc(g.name)}" loading="lazy" decoding="async"><span>${esc(g.name)}</span><b>${money(g.price)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ''}<em>Hỏi mẫu này qua Zalo</em></a></li>`).join('');
-  return `<aside class="pr" id="tn-gia" aria-labelledby="pr-title" data-stops="${PRICE_STOPS.join(',')}">
-  <div class="pr__top">
-    <h2 id="pr-title" class="pr__t">Ngân sách của bạn</h2>
-    <p class="pr__v" aria-live="polite"><b class="pr__n">300.000đ</b></p>
-  </div>
-  <div class="pr__bar">
-    <input class="pr__in" type="range" min="0" max="${PRICE_STOPS.length - 1}" step="1" value="1" aria-labelledby="pr-title" aria-valuetext="khoảng 300.000 đồng">
-    <ol class="pr__ticks" aria-hidden="true">${PRICE_STOPS.map((v, i) => `<li>${v}${i === PRICE_STOPS.length - 1 ? '+' : ''}</li>`).join('')}</ol>
-  </div>
-  <ul class="pr__list">${items}</ul>
-  <div class="pr__none" hidden><p>Chưa có mẫu đúng mức này trên web.</p><a class="pr__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="">Nhắn Zalo ngân sách này</a></div>
-  <p class="pr__note">Giá bán tham khảo · bấm một bó để hỏi qua Zalo</p>
-</aside>`;
-})();
+const money = (v) => v >= 1000 ? `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, '0')}.000đ` : `${v}.000đ`;
+const PRICE_BAR = BANG_GIA.length ? `<nav class="pstrip" aria-label="Xem mẫu theo tầm giá">
+  <span class="pstrip__k">Xem mẫu theo tầm giá</span>
+  <ol class="pstrip__l">${PRICE_STOPS.map((v, i) => `<li><a href="#tn-show" data-stop="${i}">${v}k${i === PRICE_STOPS.length - 1 ? '+' : ''}</a></li>`).join('')}</ol>
+</nav>` : '';
 
-/* ---- Trang chủ: "Trưng bày hôm nay" – sân khấu (ảnh tách nền trên bục) + ảnh thật + ảnh cận; lưới 4 mẫu để chọn (main.js: initShow) ----
-   Ảnh tách nền: assets/img/cut/sp-XX-{400,800}.webp (chỉ mẫu tách nền đẹp mới vào danh sách) */
-const CUT_IDS = REAL.filter((p) => fs.existsSync(path.join(ROOT, `assets/img/cut/${p.id}-800.webp`)));
-const SHOWCASE = CUT_IDS.length >= 4 ? (() => {
+/* ---- Trang chủ: "Trưng bày hôm nay" – thước giá + sân khấu (bó tách nền trên bục xoay, kính lúp) + ảnh thật + ảnh cận + hàng mẫu (main.js: initShow, initSpin) ---- */
+const SHOWCASE = BANG_GIA.length >= 4 ? (() => {
   const day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), N = 4;
-  const pick = Array.from({ length: N }, (_, i) => CUT_IDS[(day * N + i) % CUT_IDS.length]);
-  const pool = CUT_IDS.map((p) => [p.id, p.name, p.images[0]]);
-  const zmsg = (p) => `Mình muốn hỏi mẫu ${p.id.toUpperCase()} – ${p.name} (${SITE}/san-pham/${p.id}/). Mình tặng…, cần ngày…`;
-  const p0 = pick[0];
-  return `<section class="show" id="tn-show" aria-labelledby="show-title" data-pool="${esc(JSON.stringify(pool))}">
-  <div class="show__head"><h2 id="show-title" class="show__t">Trưng bày hôm nay</h2><p class="show__sub">4 mẫu thật, đổi mỗi ngày. Chọn một mẫu để xem kỹ.</p></div>
+  const order = [...BANG_GIA.filter((g) => g.cut), ...BANG_GIA.filter((g) => !g.cut)];
+  const cutN = BANG_GIA.filter((g) => g.cut).length || BANG_GIA.length;
+  const pick = Array.from({ length: N }, (_, i) => order[(day * N + i) % cutN]);
+  const pool = BANG_GIA.map((g) => [g.id, g.name, g.price, g.note || '', g.cut ? 1 : 0]);
+  const zmsg = (g) => `Mình muốn hỏi mẫu “${g.name}” (${money(g.price)}) trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`;
+  const src = (g, w) => g.cut ? `/assets/img/gia-cut/${g.id}-${w}.webp?v=${IMGV}` : `/assets/img/gia/${g.id}-${w}.webp?v=${IMGV}`;
+  const tile = (g, i) => `<li><button type="button" class="show__tile${i ? '' : ' is-on'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-id="${g.id}"><span class="show__ti${g.cut ? '' : ' is-photo'}"><img src="${src(g, 400)}" width="400" height="500" alt="" loading="lazy" decoding="async"></span><span class="show__tn">${esc(g.name)}</span><b class="show__tp">${money(g.price)}</b></button></li>`;
+  const g0 = pick[0];
+  return `<section class="show" id="tn-show" aria-labelledby="show-title" data-pool="${esc(JSON.stringify(pool))}" data-stops="${PRICE_STOPS.join(',')}" data-v="${IMGV}">
+  <div class="show__head">
+    <h2 id="show-title" class="show__t">Trưng bày hôm nay</h2>
+    <div class="show__rule" role="group" aria-label="Chọn theo tầm giá">
+      <button type="button" class="show__all is-on" data-stop="-1">Tất cả</button>
+      <div class="show__scale" style="--p:0">
+        <ol class="show__marks">${PRICE_STOPS.map((v, i) => `<li><button type="button" data-stop="${i}"><b>${v}</b><small>k${i === PRICE_STOPS.length - 1 ? '+' : ''}</small></button></li>`).join('')}</ol>
+        <div class="show__track"><span class="show__fill"></span><span class="show__knob"></span><input class="show__in" type="range" min="0" max="${PRICE_STOPS.length - 1}" step="1" value="0" aria-label="Tầm giá" aria-valuetext="Tất cả tầm giá"></div>
+      </div>
+    </div>
+    <p class="show__cnt" aria-live="polite">4 bó hôm nay · đổi mỗi ngày</p>
+  </div>
   <div class="show__main">
-    <figure class="show__stage">
+    <figure class="show__stage${g0.cut ? '' : ' is-photo'}">
       <div class="show__pod" aria-hidden="true"><span class="show__disc"></span></div>
       <span class="show__lens" aria-hidden="true"></span>
       <span class="show__hint" aria-hidden="true">Kéo để xoay · rê chuột hoặc giữ ngón tay để phóng to</span>
-      <img class="show__cut" src="/assets/img/cut/${p0.id}-800.webp?v=${IMGV}" data-big="/assets/img/cut/${p0.id}-1200.webp?v=${IMGV}" draggable="false" width="800" height="1000" alt="${esc(p0.name)} (ảnh đã tách nền)" loading="lazy" decoding="async">
-      <figcaption class="show__cap"><span class="show__k">Mẫu ${p0.id.replace('sp-', '')} · Hoa sáp</span><span class="show__n">${esc(p0.name)}</span>
-        <span class="show__acts"><a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(zmsg(p0))}">Hỏi mẫu này qua Zalo</a><a class="show__more" href="/san-pham/${p0.id}/">Xem chi tiết</a></span></figcaption>
+      <img class="show__cut" src="${src(g0, 800)}" data-big="${src(g0, 800)}" draggable="false" width="800" height="1000" alt="Bó hoa sáp ${esc(g0.name)}" loading="lazy" decoding="async">
+      <figcaption class="show__cap"><span class="show__k">Hoa sáp · giá bán</span><span class="show__n">${esc(g0.name)}</span><span class="show__price">${money(g0.price)}</span><span class="show__note"${g0.note ? '' : ' hidden'}>${esc(g0.note || '')}</span>
+        <span class="show__acts"><a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(zmsg(g0))}">Hỏi mẫu này qua Zalo</a><a class="show__more" href="/san-pham/">Xem tất cả mẫu</a></span></figcaption>
     </figure>
     <div class="show__side">
-      <figure class="show__ph"><img class="show__real" src="/assets/img/products/${p0.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Ảnh thật</figcaption></figure>
-      <figure class="show__ph show__ph--zoom"><img class="show__zoom" src="/assets/img/products/${p0.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Cận chi tiết</figcaption></figure>
+      <figure class="show__ph"><img class="show__real" src="/assets/img/gia/${g0.id}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Ảnh thật</figcaption></figure>
+      <figure class="show__ph show__ph--zoom"><img class="show__zoom" src="/assets/img/gia/${g0.id}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Cận chi tiết</figcaption></figure>
     </div>
   </div>
-  <ul class="show__grid" role="tablist" aria-label="Chọn mẫu">${pick.map((p, i) => `<li><button type="button" class="show__tile${i ? '' : ' is-on'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-id="${p.id}" data-name="${esc(p.name)}" data-img="${p.images[0]}"><img src="/assets/img/cut/${p.id}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"><span>${esc(p.name)}</span></button></li>`).join('')}</ul>
+  <ul class="show__grid" role="tablist" aria-label="Chọn mẫu">${pick.map(tile).join('')}</ul>
+  <p class="show__foot">Giá bán tham khảo, có thể đổi theo lượng hoa và kích thước. Tiệm gửi ảnh bó thật trước khi giao.</p>
 </section>`;
 })() : '';
 
