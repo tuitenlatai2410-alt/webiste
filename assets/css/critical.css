@@ -880,3 +880,10 @@ html.v3 .v3-grid__s{font-size:.74rem;letter-spacing:.12em;text-transform:upperca
   .show__cap{max-width:30%}
 }
 .show__tile img{height:auto;max-width:100%}
+.mag__fbw{margin-top:clamp(40px,5vw,72px);padding-top:24px;border-top:1px solid #111}
+.mag__fbt{margin:0 0 20px;font:500 clamp(22px,2.2vw,32px)/1.15 var(--serif);font-style:italic;color:#111}
+.mag__fb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:start}
+.mag__fb li{background:#111;padding:10px;box-shadow:0 24px 40px -28px rgba(0,0,0,.6)}
+.mag__fb img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:520px;object-fit:cover;object-position:top}
+.mag__fbn{margin:14px 0 0;font-size:.78rem;color:#555}
+@media (max-width:899px){.mag__fb{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.mag__fb li{scroll-snap-align:start}}

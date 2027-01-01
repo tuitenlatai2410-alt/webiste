@@ -680,8 +680,9 @@ const MAGAZINE = POSTS.length >= 2 ? (() => {
   <div class="mag__grid">
     <a class="mag__lead" href="/blog/${lead.slug}/"><span class="mag__img">${blogImg(lead.cover, altOf(lead, lead.cover), '(min-width:960px) 55vw, 100vw', true)}</span><span class="mag__kick">Câu chuyện từ tiệm</span><span class="mag__h">${esc(lead.h1)}</span><span class="mag__p">${exc(lead)}</span><span class="mag__go">Đọc bài</span></a>
     <div class="mag__col">${rest.map((p) => `<a class="mag__it" href="/blog/${p.slug}/"><span class="mag__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:960px) 18vw, 40vw', true)}</span><span class="mag__tx"><span class="mag__kick">Câu chuyện từ tiệm</span><span class="mag__h">${esc(p.h1)}</span><span class="mag__go">Đọc bài</span></span></a>`).join('')}
-    ${FEEDBACK.length ? `<ul class="mag__fb">${FEEDBACK.slice(0, 3).map((f) => `<li><img src="${f.img}" alt="${esc(f.alt || 'Tin nhắn khách gửi tiệm, đã che tên')}" loading="lazy" decoding="async"></li>`).join('')}</ul>` : ''}</div>
+</div>
   </div>
+  ${FEEDBACK.length ? `<div class="mag__fbw"><p class="mag__fbt">Người nhận nhắn lại cho tiệm</p><ul class="mag__fb">${FEEDBACK.slice(0, 4).map((f) => `<li><img src="${f.img}" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async"></li>`).join('')}</ul><p class="mag__fbn">Ảnh chụp tin nhắn thật, đã che tên và ảnh đại diện của khách.</p></div>` : ''}
 </section>`;
 })() : '';
 
