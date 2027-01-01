@@ -1400,7 +1400,7 @@
     try {
       var box = $('.tday'), list = box ? JSON.parse(box.getAttribute('data-products') || '[]') : [], day = Math.floor((Date.now() + 7 * 3600e3) / 864e5);
       if (list.length) items.forEach(function (li, i) {
-        var p = list[(day + 1 + i) % list.length], a = $$('a[href^="/san-pham/"]', li), im = $('.show__img img', li), d = dots[i] && $('img', dots[i]);
+        var p = list[(day + 1 + i) % list.length], a = $$('a[href*="san-pham/sp-"]', li), im = $('.show__img img', li), d = dots[i] && $('img', dots[i]);
         if (a[0].getAttribute('href').indexOf(p[0] + '/') >= 0) return;
         a.forEach(function (x) { x.setAttribute('href', x.getAttribute('href').replace(/sp-\d+/, p[0])); });
         [im, d].forEach(function (x) { if (x) x.setAttribute('src', x.getAttribute('src').replace(/sp-\d+-[a-z]/, p[2])); });
