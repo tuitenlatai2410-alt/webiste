@@ -642,26 +642,48 @@ const PRICE_BAR = (() => {
 </aside>`;
 })();
 
-/* ---- Trang chủ: khối "Trưng bày từng bó" – 6 mẫu của hôm nay, cuộn là đổi bó (main.js: initShow) ---- */
-const SHOW_TINT = { 'hồng': '#F4D3DF', 'trắng': '#EFEBE6', 'vàng': '#F5E6B8', 'xanh dương': '#D3DDF3', 'đỏ': '#F1C9C9', 'đen': '#D9D9DE', 'pastel': '#E9DDF1' };
-const SHOWCASE = (() => {
-  const day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), N = 6;
-  const pick = Array.from({ length: N }, (_, i) => REAL[(day + 1 + i) % REAL.length]);
-  const pad = (n) => String(n).padStart(2, '0');
-  const slide = (p, i) => `<li class="show__it${i ? '' : ' is-on'}" data-i="${i}" data-tint="${SHOW_TINT[(p.colors || [])[0]] || '#EFEBE6'}">
-      <a class="show__img" href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="${esc(p.name)}" loading="lazy" decoding="async"></a><span class="show__img2" aria-hidden="true"><img src="/assets/img/products/${p.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"></span>
-      <div class="show__meta"><p class="show__k">Mẫu ${p.id.replace('sp-', '')} · Hoa sáp</p><h3 class="show__n"><a href="/san-pham/${p.id}/">${esc(p.name)}</a></h3><p class="show__s">Gửi ảnh bó thật trước khi giao</p>
-      <a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(`Mình muốn hỏi mẫu ${p.id.toUpperCase()} – ${p.name} (${SITE}/san-pham/${p.id}/). Mình tặng…, cần ngày…`)}">Hỏi mẫu này qua Zalo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </li>`;
-  return `<section class="show" id="tn-show" aria-labelledby="show-title" style="--n:${N}">
-  <div class="show__stick">
-    <h2 id="show-title" class="show__t">Trưng bày hôm nay</h2>
-    <ol class="show__list">${pick.map(slide).join('')}</ol>
-    <div class="show__count" aria-hidden="true"><b class="show__no">01</b><span>/ ${pad(N)} mẫu hôm nay</span></div>
-    <div class="show__dots" role="tablist" aria-label="Chọn mẫu">${pick.map((p, i) => `<button type="button" class="show__dot${i ? '' : ' is-on'}" data-go="${i}" aria-label="${esc(p.name)}"><img src="/assets/img/products/${p.images[0]}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
+/* ---- Trang chủ: "Trưng bày hôm nay" – sân khấu (ảnh tách nền trên bục) + ảnh thật + ảnh cận; lưới 4 mẫu để chọn (main.js: initShow) ----
+   Ảnh tách nền: assets/img/cut/sp-XX-{400,800}.webp (chỉ mẫu tách nền đẹp mới vào danh sách) */
+const CUT_IDS = REAL.filter((p) => fs.existsSync(path.join(ROOT, `assets/img/cut/${p.id}-800.webp`)));
+const SHOWCASE = CUT_IDS.length >= 4 ? (() => {
+  const day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), N = 4;
+  const pick = Array.from({ length: N }, (_, i) => CUT_IDS[(day * N + i) % CUT_IDS.length]);
+  const pool = CUT_IDS.map((p) => [p.id, p.name, p.images[0]]);
+  const zmsg = (p) => `Mình muốn hỏi mẫu ${p.id.toUpperCase()} – ${p.name} (${SITE}/san-pham/${p.id}/). Mình tặng…, cần ngày…`;
+  const p0 = pick[0];
+  return `<section class="show" id="tn-show" aria-labelledby="show-title" data-pool="${esc(JSON.stringify(pool))}">
+  <div class="show__head"><h2 id="show-title" class="show__t">Trưng bày hôm nay</h2><p class="show__sub">4 mẫu thật, đổi mỗi ngày. Chọn một mẫu để xem kỹ.</p></div>
+  <div class="show__main">
+    <figure class="show__stage">
+      <div class="show__pod" aria-hidden="true"></div>
+      <img class="show__cut" src="/assets/img/cut/${p0.id}-800.webp?v=${IMGV}" width="800" height="1000" alt="${esc(p0.name)} (ảnh đã tách nền)" loading="lazy" decoding="async">
+      <figcaption class="show__cap"><span class="show__k">Mẫu ${p0.id.replace('sp-', '')} · Hoa sáp</span><span class="show__n">${esc(p0.name)}</span>
+        <span class="show__acts"><a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(zmsg(p0))}">Hỏi mẫu này qua Zalo</a><a class="show__more" href="/san-pham/${p0.id}/">Xem chi tiết</a></span></figcaption>
+    </figure>
+    <div class="show__side">
+      <figure class="show__ph"><img class="show__real" src="/assets/img/products/${p0.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Ảnh thật</figcaption></figure>
+      <figure class="show__ph show__ph--zoom"><img class="show__zoom" src="/assets/img/products/${p0.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Cận chi tiết</figcaption></figure>
+    </div>
+  </div>
+  <ul class="show__grid" role="tablist" aria-label="Chọn mẫu">${pick.map((p, i) => `<li><button type="button" class="show__tile${i ? '' : ' is-on'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-id="${p.id}" data-name="${esc(p.name)}" data-img="${p.images[0]}"><img src="/assets/img/cut/${p.id}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"><span>${esc(p.name)}</span></button></li>`).join('')}</ul>
+</section>`;
+})() : '';
+
+/* ---- Trang chủ: "Sau bó hoa" – khối kiểu tạp chí thay cho "Mẫu đang có": bài viết của tiệm + cảm nhận khách (khi có ảnh tin nhắn đã che tên trong tools/data/feedback.json) ---- */
+const FEEDBACK = fs.existsSync(path.join(ROOT, 'tools/data/feedback.json')) ? JSON.parse(read('tools/data/feedback.json')).filter((f) => f.img && fs.existsSync(path.join(ROOT, f.img.replace(/^\//, '')))) : [];
+if (!FEEDBACK.length) HIDDEN.push('Trang chủ – ô cảm nhận khách trong khối "Sau bó hoa" (chờ ảnh tin nhắn khách đã che tên: tools/data/feedback.json)');
+const MAGAZINE = POSTS.length >= 2 ? (() => {
+  const [lead, ...rest] = POSTS.slice(0, 3);
+  const exc = (p) => esc(String(p.desc || '').slice(0, 150));
+  return `<section class="mag" id="tn-01" aria-labelledby="mag-title">
+  <div class="mag__head"><h2 id="mag-title" class="mag__t">Sau bó hoa</h2><p class="mag__sub">Chuyện về những bó hoa tiệm đã làm, và điều người nhận nhắn lại.</p><a class="v3-link" href="/blog/">Đọc tất cả bài viết</a></div>
+  <div class="mag__grid">
+    <a class="mag__lead" href="/blog/${lead.slug}/"><span class="mag__img">${blogImg(lead.cover, altOf(lead, lead.cover), '(min-width:960px) 55vw, 100vw', true)}</span><span class="mag__kick">Câu chuyện từ tiệm</span><span class="mag__h">${esc(lead.h1)}</span><span class="mag__p">${exc(lead)}</span><span class="mag__go">Đọc bài</span></a>
+    <div class="mag__col">${rest.map((p) => `<a class="mag__it" href="/blog/${p.slug}/"><span class="mag__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:960px) 18vw, 40vw', true)}</span><span class="mag__tx"><span class="mag__kick">Câu chuyện từ tiệm</span><span class="mag__h">${esc(p.h1)}</span><span class="mag__go">Đọc bài</span></span></a>`).join('')}
+    ${FEEDBACK.length ? `<ul class="mag__fb">${FEEDBACK.slice(0, 3).map((f) => `<li><img src="${f.img}" alt="${esc(f.alt || 'Tin nhắn khách gửi tiệm, đã che tên')}" loading="lazy" decoding="async"></li>`).join('')}</ul>` : ''}</div>
   </div>
 </section>`;
-})();
+})() : '';
 
 /* ---- Các trang (tiêu đề, mô tả lấy từ tools/i18n/<lang>.json) ---- */
 const PAGE_DEFS = [
@@ -796,7 +818,7 @@ const common = {
   PRODUCT_CARDS, FAQ_ITEMS, EMAIL_ROW, FILTERS,
   POLICY_TOC, POLICY_SECTIONS,
   GROUP_LINK: GROUP_ON ? `<p class="sec-sub"><a class="mlink" href="/hoa-sap/">Xem theo màu, loại hoa, kiểu →</a></p>` : '',
-  TODAY_QUOTE: esc(TODAY_QUOTE), TODAY_CARD, SHOWCASE, PRICE_BAR,
+  TODAY_QUOTE: esc(TODAY_QUOTE), TODAY_CARD, SHOWCASE, PRICE_BAR, MAGAZINE,
   PHONE: C.PHONE, PHONE_DISPLAY: C.PHONE_DISPLAY, ZALO_URL: C.ZALO_URL,
   ADDRESS_FULL: esc(C.ADDRESS_FULL), HOURS: esc(C.HOURS),
   TIKTOK_URL: C.TIKTOK_URL, FACEBOOK_URL: C.FACEBOOK_URL, INSTAGRAM_URL: C.INSTAGRAM_URL,
