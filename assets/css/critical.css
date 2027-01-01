@@ -677,3 +677,17 @@ html.no-js .tday *{opacity:1!important;transform:none!important}
   .tday__q{font-size:1.18rem}
 }
 @media (min-width:1024px){.tday__pick img{width:120px;height:150px}.tday__pick{gap:18px}}
+/* V3.1 – nền gradient lấy màu từ mẫu hoa hôm nay (--g1, --g2 do main.js đặt) + chữ nhỏ đậm hơn; ảnh sản phẩm giữ nguyên */
+html.v3{--g1:#F4D3DF;--g2:#D3DDF3;--gray-700:#2B2B2B;--gray-400:#5E5E5E;--sage:#5E5E5E}
+html.v3 body{color:#1F1F1F;background-color:#FAF8F6;background-image:radial-gradient(70vw 60vh at 0% 0%,var(--g1),transparent 70%),radial-gradient(70vw 70vh at 100% 55%,var(--g2),transparent 70%),radial-gradient(60vw 50vh at 10% 100%,var(--g1),transparent 70%);background-attachment:fixed;transition:background-color .6s}
+html.v3 .tn-page,html.v3 .tp,html.v3 .tw,html.v3 .tj,html.v3 .spot,html.v3 .v3-sec,html.v3 .tale{background:transparent}
+html.v3 .tp,html.v3 .tw,html.v3 .tj{border-top-color:rgba(17,17,17,.1)}
+html.v3 .th__ph::after{background:linear-gradient(to top,rgba(0,0,0,.58) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,0) 52%)}
+html.v3 .th .th__h,html.v3 .th__chip{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.v3-grid__s,.v3-trio__d,.tday__m,.tday__k,.tday__pick small{color:#444}
+.v3-nums__l,html.v3 .tw__t,html.v3 .tw__d{color:#333}
+@media (min-width:1024px){
+  html.v3.tn .nav__list a::before{color:#5E5E5E}
+  html.v3 .rail a{opacity:.82}
+  .tday .tday__m,.tday .tday__k,.tday .tday__pick small{color:rgba(255,255,255,.85)}
+}

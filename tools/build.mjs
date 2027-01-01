@@ -610,7 +610,7 @@ const HOME_STORY = STORY_ON ? `<section class="section tale" aria-labelledby="ta
 const TODAY_CARD = (() => {
   const t = Date.now() + 7 * 3600e3, d = new Date(t), day = Math.floor(t / 864e5);
   const p = REAL[day % REAL.length];
-  const list = REAL.map((x) => [x.id, x.name, x.images[0]]);
+  const list = REAL.map((x) => [x.id, x.name, x.images[0], (x.colors || []).slice(0, 2)]);
   return `<aside class="tday" aria-label="Lời chúc hôm nay" data-src="/assets/data/loi-chuc.json" data-products="${esc(JSON.stringify(list))}">
   <p class="tday__date"><span class="tday__d">${String(d.getUTCDate()).padStart(2, '0')}</span><span class="tday__m"><b>${VN_DOW[d.getUTCDay()]}</b><span>${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}</span></span></p>
   <p class="tday__k">Lời chúc hôm nay</p>

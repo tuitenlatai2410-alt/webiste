@@ -149,6 +149,10 @@
         if (im) im.setAttribute('src', im.getAttribute('src').replace(/sp-\d+-[a-z]/, p[2]));
         set('.tday__pick b', p[1]);
       }
+      // nền trang chuyển màu theo màu của mẫu hoa hôm nay
+      var T = { 'hồng': '#F4D3DF', 'trắng': '#EFEBE6', 'vàng': '#F5E6B8', 'xanh dương': '#D3DDF3', 'đỏ': '#F1C9C9', 'đen': '#D9D9DE', 'pastel': '#E9DDF1' };
+      var c = (p && p[3]) || [], g1 = T[c[0]], g2 = T[c[1]] || (c[0] === 'hồng' ? '#E9DDF1' : '#F4D3DF');
+      if (g1) { html.style.setProperty('--g1', g1); html.style.setProperty('--g2', g2); }
     } catch (e) {}
     requestAnimationFrame(function () { box.classList.add('is-in'); });
     var src = box.getAttribute('data-src');
