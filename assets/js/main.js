@@ -1367,9 +1367,9 @@
     var items = $$('.pr__it', sec), none = $('.pr__none', sec), z = $('.pr__z', sec), ticks = $$('.pr__ticks li', sec);
     function money(v) { return v + '.000đ'; }
     function upd() {
-      var i = +inp.value, hi = stops[i], lo = i ? stops[i - 1] : 0, n = 0;
-      out.textContent = money(hi);
-      inp.setAttribute('aria-valuetext', 'khoảng ' + hi + '.000 đồng');
+      var i = +inp.value, last = i === stops.length - 1, hi = last ? Infinity : stops[i], lo = i ? stops[i - 1] : 0, n = 0;
+      out.textContent = money(stops[i]) + (last ? ' trở lên' : '');
+      inp.setAttribute('aria-valuetext', 'khoảng ' + stops[i] + '.000 đồng' + (last ? ' trở lên' : ''));
       inp.style.setProperty('--p', (i / (stops.length - 1) * 100) + '%');
       ticks.forEach(function (t, j) { t.classList.toggle('is-on', j === i); });
       items.forEach(function (li) {
@@ -1377,12 +1377,12 @@
         if (on) { n++; li.hidden = false; li.style.animationDelay = (n * 0.06) + 's'; li.classList.remove('is-in'); void li.offsetWidth; li.classList.add('is-in'); } else li.hidden = true;
       });
       none.hidden = n > 0;
-      if (z) z.setAttribute('data-zmsg', 'Mình có ngân sách khoảng ' + money(hi) + ', tiệm gửi mình xem vài bó hoa sáp trong tầm giá này nhé. Mình tặng…, cần ngày…');
+      if (z) z.setAttribute('data-zmsg', 'Mình có ngân sách khoảng ' + money(stops[i]) + ', tiệm gửi mình xem vài bó hoa sáp trong tầm giá này nhé. Mình tặng…, cần ngày…');
     }
     inp.addEventListener('input', upd);
     ticks.forEach(function (t, j) { t.addEventListener('click', function () { inp.value = j; upd(); }); });
     sec.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('.pr__z'); if (!a) return;
+      var a = e.target.closest && e.target.closest('[data-zmsg]'); if (!a) return;
       try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(a.getAttribute('data-zmsg') || ''); } catch (er) {}
       toast('Đã chép tin nhắn – dán vào Zalo rồi gửi');
     });

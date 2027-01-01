@@ -619,10 +619,12 @@ const TODAY_CARD = (() => {
 </aside>`;
 })();
 
-/* ---- Trang chủ: thanh kéo "Ngân sách của bạn" – mẫu có trường price (nghìn đồng) trong products.js mới hiện (main.js: initPrice) ---- */
+/* ---- Trang chủ: thanh kéo "Ngân sách của bạn" – dữ liệu tools/data/bang-gia.json (tên, giá bán tham khảo, nghìn đồng), ảnh assets/img/gia/ (main.js: initPrice) ---- */
 const PRICE_STOPS = [265, 300, 350, 400, 450, 500];
+const BANG_GIA = JSON.parse(read('tools/data/bang-gia.json'));
 const PRICE_BAR = (() => {
-  const items = REAL.map((p) => `<li class="pr__it" data-price="${Number(p.price) || ''}" hidden><a href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"><span>${esc(p.name)}</span>${Number(p.price) ? `<b>${Number(p.price)}.000đ</b>` : ''}</a></li>`).join('');
+  const money = (v) => `${v}.000đ`;
+  const items = BANG_GIA.map((g) => `<li class="pr__it" data-price="${g.price}" hidden><a href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(`Mình muốn hỏi mẫu “${g.name}” (${money(g.price)}) trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`)}"><img src="/assets/img/gia/${g.id}-400.webp?v=${IMGV}" width="400" height="500" alt="Bó hoa sáp ${esc(g.name)}" loading="lazy" decoding="async"><span>${esc(g.name)}</span><b>${money(g.price)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ''}<em>Hỏi mẫu này qua Zalo</em></a></li>`).join('');
   return `<section class="pr" id="tn-gia" aria-labelledby="pr-title" data-stops="${PRICE_STOPS.join(',')}">
   <div class="pr__top">
     <h2 id="pr-title" class="pr__t">Ngân sách của bạn</h2>
@@ -630,10 +632,11 @@ const PRICE_BAR = (() => {
   </div>
   <div class="pr__bar">
     <input class="pr__in" type="range" min="0" max="${PRICE_STOPS.length - 1}" step="1" value="1" aria-labelledby="pr-title" aria-valuetext="khoảng 300.000 đồng">
-    <ol class="pr__ticks" aria-hidden="true">${PRICE_STOPS.map((v) => `<li>${v}k</li>`).join('')}</ol>
+    <ol class="pr__ticks" aria-hidden="true">${PRICE_STOPS.map((v, i) => `<li>${v}k${i === PRICE_STOPS.length - 1 ? '+' : ''}</li>`).join('')}</ol>
   </div>
+  <p class="pr__note">Giá bán tham khảo của các bó tiệm đã làm. Tiệm chỉnh lượng hoa và kích thước theo ngân sách của bạn.</p>
   <ul class="pr__list">${items}</ul>
-  <div class="pr__none" hidden><p>Mẫu ở mức giá này chưa có trên web. Nhắn Zalo ngân sách của bạn, tiệm gửi ảnh các bó thật trong tầm giá.</p><a class="show__z pr__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="">Nhắn Zalo ngân sách này<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="pr__none" hidden><p>Chưa có mẫu đúng mức giá này trên web. Nhắn Zalo ngân sách của bạn, tiệm gửi ảnh các bó thật trong tầm giá.</p><a class="show__z pr__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="">Nhắn Zalo ngân sách này<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </section>`;
 })();
 

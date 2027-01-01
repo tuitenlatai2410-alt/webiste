@@ -1,0 +1,128 @@
+[
+ {
+  "id": "g-01",
+  "name": "Ly ren",
+  "price": 255,
+  "note": ""
+ },
+ {
+  "id": "g-02",
+  "name": "Trụ tròn hồng đậm nơ",
+  "price": 265,
+  "note": ""
+ },
+ {
+  "id": "g-03",
+  "name": "Bó trụ tròn hồng",
+  "price": 265,
+  "note": ""
+ },
+ {
+  "id": "g-04",
+  "name": "Mix trụ tròn nơ hồng bao bố",
+  "price": 289,
+  "note": ""
+ },
+ {
+  "id": "g-05",
+  "name": "Đỏ vũ nữ trắng",
+  "price": 289,
+  "note": ""
+ },
+ {
+  "id": "g-06",
+  "name": "Mix tròn tone nơ đỏ giấy đen",
+  "price": 295,
+  "note": ""
+ },
+ {
+  "id": "g-08",
+  "name": "Dáng chữ H kitty",
+  "price": 335,
+  "note": ""
+ },
+ {
+  "id": "g-09",
+  "name": "Vũ nữ nơ đỏ dáng chữ H",
+  "price": 345,
+  "note": ""
+ },
+ {
+  "id": "g-10",
+  "name": "Bó đỏ tone trầm",
+  "price": 345,
+  "note": "size vừa 345k, size lớn 465k"
+ },
+ {
+  "id": "g-11",
+  "name": "Bó ren hồng trắng",
+  "price": 365,
+  "note": ""
+ },
+ {
+  "id": "g-12",
+  "name": "Hoa hồng bao bố",
+  "price": 365,
+  "note": ""
+ },
+ {
+  "id": "g-13",
+  "name": "Hoa gấu dâu",
+  "price": 385,
+  "note": ""
+ },
+ {
+  "id": "g-14",
+  "name": "Garden giấy xé",
+  "price": 385,
+  "note": ""
+ },
+ {
+  "id": "g-15",
+  "name": "Xanh đen dáng chữ H",
+  "price": 400,
+  "note": ""
+ },
+ {
+  "id": "g-16",
+  "name": "Tone hồng nhạt",
+  "price": 400,
+  "note": ""
+ },
+ {
+  "id": "g-17",
+  "name": "Công chúa kèm Hello Kitty",
+  "price": 405,
+  "note": ""
+ },
+ {
+  "id": "g-19",
+  "name": "Mix garden 3 ly",
+  "price": 449,
+  "note": ""
+ },
+ {
+  "id": "g-20",
+  "name": "Bó ren mix hồng tỷ muội",
+  "price": 450,
+  "note": "size vừa 450k, size đại 645k"
+ },
+ {
+  "id": "g-21",
+  "name": "Công chúa mix",
+  "price": 500,
+  "note": ""
+ },
+ {
+  "id": "g-22",
+  "name": "Art đỏ",
+  "price": 520,
+  "note": ""
+ },
+ {
+  "id": "g-23",
+  "name": "Art xanh",
+  "price": 520,
+  "note": ""
+ }
+]
