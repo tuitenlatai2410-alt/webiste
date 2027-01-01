@@ -1357,11 +1357,102 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; $('summary', d).focus(); } });
   }
 
+
+  /* =========================================================
+     NGÂN SÁCH CỦA BẠN (trang chủ) — kéo thanh giá, hiện các mẫu thật trong mức đó
+     ========================================================= */
+  function initPrice() {
+    var sec = $('.pr'); if (!sec) return;
+    var stops = (sec.getAttribute('data-stops') || '').split(',').map(Number), inp = $('.pr__in', sec), out = $('.pr__n', sec);
+    var items = $$('.pr__it', sec), none = $('.pr__none', sec), z = $('.pr__z', sec), ticks = $$('.pr__ticks li', sec);
+    function money(v) { return v + '.000đ'; }
+    function upd() {
+      var i = +inp.value, hi = stops[i], lo = i ? stops[i - 1] : 0, n = 0;
+      out.textContent = money(hi);
+      inp.setAttribute('aria-valuetext', 'khoảng ' + hi + '.000 đồng');
+      inp.style.setProperty('--p', (i / (stops.length - 1) * 100) + '%');
+      ticks.forEach(function (t, j) { t.classList.toggle('is-on', j === i); });
+      items.forEach(function (li) {
+        var v = +li.getAttribute('data-price'), on = v > lo && v <= hi;
+        if (on) { n++; li.hidden = false; li.style.animationDelay = (n * 0.06) + 's'; li.classList.remove('is-in'); void li.offsetWidth; li.classList.add('is-in'); } else li.hidden = true;
+      });
+      none.hidden = n > 0;
+      if (z) z.setAttribute('data-zmsg', 'Mình có ngân sách khoảng ' + money(hi) + ', tiệm gửi mình xem vài bó hoa sáp trong tầm giá này nhé. Mình tặng…, cần ngày…');
+    }
+    inp.addEventListener('input', upd);
+    ticks.forEach(function (t, j) { t.addEventListener('click', function () { inp.value = j; upd(); }); });
+    sec.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.pr__z'); if (!a) return;
+      try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(a.getAttribute('data-zmsg') || ''); } catch (er) {}
+      toast('Đã chép tin nhắn – dán vào Zalo rồi gửi');
+    });
+    upd();
+  }
+
+  /* =========================================================
+     TRƯNG BÀY TỪNG BÓ (trang chủ) — khung đứng yên, cuộn là đổi bó; nền theo màu bó
+     ========================================================= */
+  function initShow() {
+    var sec = $('.show'); if (!sec) return;
+    var items = $$('.show__it', sec), dots = $$('.show__dot', sec), no = $('.show__no', sec), n = items.length, cur = -1;
+    var T = { 'hồng': '#F4D3DF', 'trắng': '#EFEBE6', 'vàng': '#F5E6B8', 'xanh dương': '#D3DDF3', 'đỏ': '#F1C9C9', 'đen': '#D9D9DE', 'pastel': '#E9DDF1' };
+    // 6 mẫu đổi theo ngày (giờ Việt Nam), dùng danh sách của thẻ Lời chúc
+    try {
+      var box = $('.tday'), list = box ? JSON.parse(box.getAttribute('data-products') || '[]') : [], day = Math.floor((Date.now() + 7 * 3600e3) / 864e5);
+      if (list.length) items.forEach(function (li, i) {
+        var p = list[(day + 1 + i) % list.length], a = $$('a[href^="/san-pham/"]', li), im = $('.show__img img', li), d = dots[i] && $('img', dots[i]);
+        if (a[0].getAttribute('href').indexOf(p[0] + '/') >= 0) return;
+        a.forEach(function (x) { x.setAttribute('href', x.getAttribute('href').replace(/sp-\d+/, p[0])); });
+        [im, d].forEach(function (x) { if (x) x.setAttribute('src', x.getAttribute('src').replace(/sp-\d+-[a-z]/, p[2])); });
+        if (im) im.setAttribute('alt', p[1]);
+        $('.show__n a', li).textContent = p[1]; if (dots[i]) dots[i].setAttribute('aria-label', p[1]);
+        $('.show__k', li).textContent = 'Mẫu ' + p[0].replace('sp-', '') + ' · Hoa sáp';
+        var z = $('.show__z', li); z.setAttribute('data-zmsg', z.getAttribute('data-zmsg').replace(/SP-\d+ – [^(]+\(([^)]*?)sp-\d+\//, 'SP-' + p[0].replace('sp-', '') + ' – ' + p[1] + ' ($1' + p[0] + '/'));
+        li.setAttribute('data-tint', T[(p[3] || [])[0]] || '#EFEBE6');
+      });
+    } catch (e) {}
+    // bấm "Hỏi mẫu này qua Zalo": chép sẵn tin nhắn rồi mới mở Zalo
+    sec.addEventListener('click', function (e) {
+      var z = e.target.closest && e.target.closest('.show__z'); if (!z) return;
+      var text = z.getAttribute('data-zmsg') || '';
+      try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text); } catch (er) {}
+      toast('Đã chép tin nhắn về mẫu này – dán vào Zalo rồi gửi');
+    });
+    if (!('IntersectionObserver' in window) || n < 2) return;
+    $$('.show__it img', sec).forEach(function (im) { im.loading = 'eager'; });
+    sec.classList.add('is-live');
+    function show(i) {
+      if (i === cur) return;
+      items.forEach(function (li, j) { li.classList.toggle('is-on', j === i); li.classList.toggle('is-out', j === cur && j !== i); li.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); d.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      if (no) no.textContent = (i < 9 ? '0' : '') + (i + 1);
+      sec.style.setProperty('--st', items[i].getAttribute('data-tint') || '#EFEBE6');
+      cur = i;
+    }
+    function where() {
+      var r = sec.getBoundingClientRect(), run = r.height - window.innerHeight;
+      var t = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+      show(Math.min(n - 1, Math.floor(t * n)));
+    }
+    dots.forEach(function (d, j) {
+      d.addEventListener('click', function () {
+        var top = sec.getBoundingClientRect().top + window.pageYOffset, run = sec.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: top + run * (j + 0.5) / n, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    var ticking = false;
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; where(); }); } }, { passive: true });
+    window.addEventListener('resize', where);
+    where();
+  }
+
   /* ---------- Khởi động ---------- */
   initIntro();
   initNav();
   initLang();
   initQuote();
+  initShow();
+  initPrice();
   initSearch();
   initWish();
   initReveal();

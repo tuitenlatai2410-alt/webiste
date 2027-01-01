@@ -619,6 +619,45 @@ const TODAY_CARD = (() => {
 </aside>`;
 })();
 
+/* ---- Trang chủ: thanh kéo "Ngân sách của bạn" – mẫu có trường price (nghìn đồng) trong products.js mới hiện (main.js: initPrice) ---- */
+const PRICE_STOPS = [265, 300, 350, 400, 450, 500];
+const PRICE_BAR = (() => {
+  const items = REAL.map((p) => `<li class="pr__it" data-price="${Number(p.price) || ''}" hidden><a href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"><span>${esc(p.name)}</span>${Number(p.price) ? `<b>${Number(p.price)}.000đ</b>` : ''}</a></li>`).join('');
+  return `<section class="pr" id="tn-gia" aria-labelledby="pr-title" data-stops="${PRICE_STOPS.join(',')}">
+  <div class="pr__top">
+    <h2 id="pr-title" class="pr__t">Ngân sách của bạn</h2>
+    <p class="pr__v" aria-live="polite">khoảng <b class="pr__n">300.000đ</b></p>
+  </div>
+  <div class="pr__bar">
+    <input class="pr__in" type="range" min="0" max="${PRICE_STOPS.length - 1}" step="1" value="1" aria-labelledby="pr-title" aria-valuetext="khoảng 300.000 đồng">
+    <ol class="pr__ticks" aria-hidden="true">${PRICE_STOPS.map((v) => `<li>${v}k</li>`).join('')}</ol>
+  </div>
+  <ul class="pr__list">${items}</ul>
+  <div class="pr__none" hidden><p>Mẫu ở mức giá này chưa có trên web. Nhắn Zalo ngân sách của bạn, tiệm gửi ảnh các bó thật trong tầm giá.</p><a class="show__z pr__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="">Nhắn Zalo ngân sách này<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</section>`;
+})();
+
+/* ---- Trang chủ: khối "Trưng bày từng bó" – 6 mẫu của hôm nay, cuộn là đổi bó (main.js: initShow) ---- */
+const SHOW_TINT = { 'hồng': '#F4D3DF', 'trắng': '#EFEBE6', 'vàng': '#F5E6B8', 'xanh dương': '#D3DDF3', 'đỏ': '#F1C9C9', 'đen': '#D9D9DE', 'pastel': '#E9DDF1' };
+const SHOWCASE = (() => {
+  const day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), N = 6;
+  const pick = Array.from({ length: N }, (_, i) => REAL[(day + 1 + i) % REAL.length]);
+  const pad = (n) => String(n).padStart(2, '0');
+  const slide = (p, i) => `<li class="show__it${i ? '' : ' is-on'}" data-i="${i}" data-tint="${SHOW_TINT[(p.colors || [])[0]] || '#EFEBE6'}">
+      <a class="show__img" href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="${esc(p.name)}" loading="lazy" decoding="async"></a>
+      <div class="show__meta"><p class="show__k">Mẫu ${p.id.replace('sp-', '')} · Hoa sáp</p><h3 class="show__n"><a href="/san-pham/${p.id}/">${esc(p.name)}</a></h3><p class="show__s">Gửi ảnh bó thật trước khi giao</p>
+      <a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(`Mình muốn hỏi mẫu ${p.id.toUpperCase()} – ${p.name} (${SITE}/san-pham/${p.id}/). Mình tặng…, cần ngày…`)}">Hỏi mẫu này qua Zalo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </li>`;
+  return `<section class="show" id="tn-show" aria-labelledby="show-title" style="--n:${N}">
+  <div class="show__stick">
+    <h2 id="show-title" class="show__t">Trưng bày hôm nay</h2>
+    <ol class="show__list">${pick.map(slide).join('')}</ol>
+    <div class="show__count" aria-hidden="true"><b class="show__no">01</b><span>/ ${pad(N)} mẫu hôm nay</span></div>
+    <div class="show__dots" role="tablist" aria-label="Chọn mẫu">${pick.map((p, i) => `<button type="button" class="show__dot${i ? '' : ' is-on'}" data-go="${i}" aria-label="${esc(p.name)}"><img src="/assets/img/products/${p.images[0]}-400.webp?v=${IMGV}" width="400" height="500" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
+  </div>
+</section>`;
+})();
+
 /* ---- Các trang (tiêu đề, mô tả lấy từ tools/i18n/<lang>.json) ---- */
 const PAGE_DEFS = [
   { key: 'home', path: '' },
@@ -752,7 +791,7 @@ const common = {
   PRODUCT_CARDS, FAQ_ITEMS, EMAIL_ROW, FILTERS,
   POLICY_TOC, POLICY_SECTIONS,
   GROUP_LINK: GROUP_ON ? `<p class="sec-sub"><a class="mlink" href="/hoa-sap/">Xem theo màu, loại hoa, kiểu →</a></p>` : '',
-  TODAY_QUOTE: esc(TODAY_QUOTE), TODAY_CARD,
+  TODAY_QUOTE: esc(TODAY_QUOTE), TODAY_CARD, SHOWCASE, PRICE_BAR,
   PHONE: C.PHONE, PHONE_DISPLAY: C.PHONE_DISPLAY, ZALO_URL: C.ZALO_URL,
   ADDRESS_FULL: esc(C.ADDRESS_FULL), HOURS: esc(C.HOURS),
   TIKTOK_URL: C.TIKTOK_URL, FACEBOOK_URL: C.FACEBOOK_URL, INSTAGRAM_URL: C.INSTAGRAM_URL,

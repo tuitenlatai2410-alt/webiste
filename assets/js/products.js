@@ -14,6 +14,8 @@
        8-3, 20-10, 20-11, tiec-cuoi, su-kien         (bộ lọc "Dịp")
    - tags: 'hot' (Hot trend) và/hoặc 'ban-chay' (Bán chạy) — CHỈ chủ tiệm gắn, cho mẫu thật
    - keywords: từ khóa thêm cho ô tìm kiếm, ví dụ ['người yêu', 'valentine']
+   - price: giá tham khảo, tính bằng nghìn đồng, ví dụ price: 350 (= 350.000đ). Có price thì mẫu hiện ở thanh
+       "Ngân sách của bạn" trên trang chủ, theo các mức 265 / 300 / 350 / 400 / 450 / 500. Chưa có giá thì bỏ trống.
    Mẫu chưa có ảnh (images: []) là mẫu tham khảo: không hiện kích thước, không có nút tim.
    Sửa xong chạy: node tools/build.mjs
    ========================================================= */
