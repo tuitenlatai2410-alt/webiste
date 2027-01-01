@@ -1437,12 +1437,72 @@
     });
   }
 
+
+  /* Bục xoay + kính lúp cho khối Trưng bày hôm nay.
+     Ảnh hiện có chỉ chụp một mặt bó hoa, nên bục quay tròn 360° còn bó hoa nghiêng qua lại theo bục (không lật ra mặt sau).
+     Khi có bộ ảnh chụp vòng quanh bó (assets/img/spin/sp-XX/01…24.webp) có thể thay bằng xoay đủ 360°. */
+  function initSpin() {
+    var st = $('.show__stage'); if (!st) return;
+    var cut = $('.show__cut', st), lens = $('.show__lens', st), hint = $('.show__hint', st);
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var a = 0, v = reduce ? 0 : 0.35, drag = null, zoom = false, last = 0;
+    function paint() {
+      st.style.setProperty('--a', (a % 360) + 'deg');
+      var tilt = zoom ? 0 : Math.sin(a * Math.PI / 180) * 26;
+      cut.style.transform = 'perspective(1400px) rotateY(' + tilt.toFixed(2) + 'deg)';
+      cut.style.filter = 'drop-shadow(' + (-tilt * 0.6).toFixed(1) + 'px 26px 22px rgba(40,25,20,.28)) drop-shadow(0 4px 6px rgba(40,25,20,.18)) brightness(' + (1 - Math.abs(tilt) / 300).toFixed(3) + ')';
+    }
+    function tick(t) {
+      var dt = last ? Math.min(50, t - last) : 16; last = t;
+      if (!drag && !zoom) a += v * dt / 16;
+      paint(); requestAnimationFrame(tick);
+    }
+    if (!reduce) requestAnimationFrame(tick); else paint();
+    // kính lúp
+    function lensAt(x, y) {
+      var r = cut.getBoundingClientRect(), s = st.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom) { lens.classList.remove('is-on'); return false; }
+      var k = 2.6, L = lens.offsetWidth / 2;
+      lens.style.left = (x - s.left - L) + 'px'; lens.style.top = (y - s.top - L) + 'px';
+      lens.style.backgroundImage = 'url("' + (cut.getAttribute('data-big') || cut.src) + '")';
+      lens.style.backgroundSize = (r.width * k) + 'px ' + (r.height * k) + 'px';
+      lens.style.backgroundPosition = (-(x - r.left) * k + L) + 'px ' + (-(y - r.top) * k + L) + 'px';
+      lens.classList.add('is-on'); return true;
+    }
+    function zoomOn(x, y) { zoom = true; st.classList.add('is-zoom'); paint(); lensAt(x, y); if (hint) hint.classList.add('is-gone'); }
+    function zoomOff() { zoom = false; st.classList.remove('is-zoom'); lens.classList.remove('is-on'); }
+    // chuột: rê vào bó hoa là phóng to; giữ chuột kéo ngang là xoay
+    st.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('a,button')) return;
+      drag = { x: e.clientX, a: a, moved: false, touch: e.pointerType !== 'mouse', id: e.pointerId, timer: 0 };
+      if (drag.touch) drag.timer = setTimeout(function () { if (drag && !drag.moved) { drag.hold = true; zoomOn(drag.lx || e.clientX, drag.ly || e.clientY); } }, 260);
+      drag.lx = e.clientX; drag.ly = e.clientY;
+      try { st.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    st.addEventListener('pointermove', function (e) {
+      if (drag) {
+        drag.lx = e.clientX; drag.ly = e.clientY;
+        if (drag.hold) { lensAt(e.clientX, e.clientY); return; }
+        var dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 6) { drag.moved = true; clearTimeout(drag.timer); if (zoom) zoomOff(); if (hint) hint.classList.add('is-gone'); }
+        if (drag.moved) { a = drag.a + dx * 0.6; if (reduce) paint(); }
+        return;
+      }
+      if (e.pointerType === 'mouse') { if (!lensAt(e.clientX, e.clientY)) { if (zoom) zoomOff(); } else if (!zoom) zoomOn(e.clientX, e.clientY); }
+    });
+    function up() { if (!drag) return; clearTimeout(drag.timer); if (drag.hold || drag.touch) zoomOff(); drag = null; }
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+    st.addEventListener('pointerleave', function (e) { if (!drag && e.pointerType === 'mouse') zoomOff(); });
+    // đổi mẫu: cập nhật ảnh lớn cho kính lúp
+    new MutationObserver(function () { cut.setAttribute('data-big', cut.src.replace('-800.webp', '-1200.webp')); }).observe(cut, { attributes: true, attributeFilter: ['src'] });
+  }
+
   /* ---------- Khởi động ---------- */
   initIntro();
   initNav();
   initLang();
   initQuote();
-  initShow();
+  initShow(); initSpin();
   initPrice();
   initSearch();
   initWish();

@@ -655,8 +655,10 @@ const SHOWCASE = CUT_IDS.length >= 4 ? (() => {
   <div class="show__head"><h2 id="show-title" class="show__t">Trưng bày hôm nay</h2><p class="show__sub">4 mẫu thật, đổi mỗi ngày. Chọn một mẫu để xem kỹ.</p></div>
   <div class="show__main">
     <figure class="show__stage">
-      <div class="show__pod" aria-hidden="true"></div>
-      <img class="show__cut" src="/assets/img/cut/${p0.id}-800.webp?v=${IMGV}" width="800" height="1000" alt="${esc(p0.name)} (ảnh đã tách nền)" loading="lazy" decoding="async">
+      <div class="show__pod" aria-hidden="true"><span class="show__disc"></span></div>
+      <span class="show__lens" aria-hidden="true"></span>
+      <span class="show__hint" aria-hidden="true">Kéo để xoay · rê chuột hoặc giữ ngón tay để phóng to</span>
+      <img class="show__cut" src="/assets/img/cut/${p0.id}-800.webp?v=${IMGV}" data-big="/assets/img/cut/${p0.id}-1200.webp?v=${IMGV}" draggable="false" width="800" height="1000" alt="${esc(p0.name)} (ảnh đã tách nền)" loading="lazy" decoding="async">
       <figcaption class="show__cap"><span class="show__k">Mẫu ${p0.id.replace('sp-', '')} · Hoa sáp</span><span class="show__n">${esc(p0.name)}</span>
         <span class="show__acts"><a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(zmsg(p0))}">Hỏi mẫu này qua Zalo</a><a class="show__more" href="/san-pham/${p0.id}/">Xem chi tiết</a></span></figcaption>
     </figure>
