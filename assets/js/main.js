@@ -1405,6 +1405,7 @@
         if (a[0].getAttribute('href').indexOf(p[0] + '/') >= 0) return;
         a.forEach(function (x) { x.setAttribute('href', x.getAttribute('href').replace(/sp-\d+/, p[0])); });
         [im, d].forEach(function (x) { if (x) x.setAttribute('src', x.getAttribute('src').replace(/sp-\d+-[a-z]/, p[2])); });
+        var im2 = $('.show__img2 img', li); if (im2) im2.setAttribute('src', im2.getAttribute('src').replace(/sp-\d+-[a-z]/, p[2]));
         if (im) im.setAttribute('alt', p[1]);
         $('.show__n a', li).textContent = p[1]; if (dots[i]) dots[i].setAttribute('aria-label', p[1]);
         $('.show__k', li).textContent = 'Mẫu ' + p[0].replace('sp-', '') + ' · Hoa sáp';

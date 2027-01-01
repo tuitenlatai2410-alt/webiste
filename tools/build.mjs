@@ -171,7 +171,8 @@ const UBAR = `<div class="ubar" role="region" aria-label="${esc(T.ubar_label)}">
 </div>`;
 const NAV_UTIL = `      <ul class="nav__util">${utilLis}</ul>`;
 // Bản V3: 4 liên kết phụ chạy dọc mép trái màn hình (máy tính)
-const RAIL = `<nav class="rail" aria-label="${esc(T.ubar_label)}"><ul>${utilLis}</ul></nav>`;
+// V3.1: bỏ dải dọc mép trái; 4 liên kết nằm ngay trên thanh menu (trang chủ) và thanh đen trên cùng (các trang khác)
+const RAIL = `<ul class="nav__quick" aria-label="${esc(T.ubar_label)}">${utilLis}</ul>`;
 
 /* ---- Menu chính + menu thả xuống ---- */
 function navItems(cur) {
@@ -246,7 +247,7 @@ const PRODUCT_CARDS = PRODUCTS.map((p, i) => {
   // Mẫu tham khảo (chưa có ảnh thật): không hiện kích thước, không có nút tim
   const real = isReal(p);
   const media = real
-    ? img(p.images[0], `${p.name}: ${p.look || ''} – Quỳnh Như Florist`, false)
+    ? img(p.images[0], `${p.name}: ${p.look || ''} – Quỳnh Như Florist`, false) + (p.images[1] ? img(p.images[1], '', false).replace('<img ', '<img class="pcard__alt" aria-hidden="true" ') : '')
     : `<div class="ph${i % 3 ? ' ph--' + ((i % 3) + 1) : ''}"><svg aria-hidden="true"><use href="#i-flower"/></svg></div>`;
   const data = [
     `data-cat="${p.category}"`,
@@ -355,7 +356,8 @@ const HOME_FEATURED = REAL.length >= 5 ? `<section class="section mtiles" aria-l
 ` : '';
 const HERO_P = REAL.find((p) => p.id === 'sp-14') || REAL[0];
 /* ---- Bản V3 (trắng đen tối giản): lưới 8 mẫu thật + hàng 3 nhóm hoa, ảnh gốc của tiệm ---- */
-const V3_GRID = REAL.length >= 4 ? `<ul class="v3-grid">${REAL.slice(0, 8).map((p) => `<li class="v3-grid__c"><a class="v3-grid__a" href="/san-pham/${p.id}/"><span class="v3-grid__img">${pimg(p).replace(cardSizes, 'sizes="(min-width:1024px) 25vw, 50vw"')}</span><span class="v3-grid__n">${esc(p.name)}</span><span class="v3-grid__s">Hoa sáp · nhắn Zalo hỏi giá</span></a></li>`).join('')}</ul>` : '';
+const alt2 = (p) => p.images[1] ? img(p.images[1], '', false).replace('<img ', '<img class="v3-grid__alt" aria-hidden="true" ').replace('sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"', 'sizes="(min-width:1024px) 25vw, 50vw"') : '';
+const V3_GRID = REAL.length >= 4 ? `<ul class="v3-grid v3-grid--bento">${REAL.slice(0, 9).map((p, i) => `<li class="v3-grid__c${i ? '' : ' v3-grid__c--big'}"><a class="v3-grid__a" href="/san-pham/${p.id}/"><span class="v3-grid__img">${pimg(p).replace(cardSizes, i ? 'sizes="(min-width:1024px) 25vw, 50vw"' : 'sizes="(min-width:1024px) 50vw, 100vw"')}${alt2(p)}<span class="v3-grid__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></span><span class="v3-grid__n">${esc(p.name)}</span><span class="v3-grid__s">Hoa sáp · nhắn Zalo hỏi giá</span></a></li>`).join('')}</ul>` : '';
 const V3_TRIO = CATS.length >= 2 ? `<ul class="v3-trio__row">${CATS.slice(0, 3).map(([k, t, d, p]) => `<li class="v3-trio__c"><a class="v3-trio__a" href="/san-pham/?kieu=${k}"><span class="v3-trio__img">${p ? pimg(p).replace(cardSizes, 'sizes="(min-width:760px) 33vw, 100vw"') : ''}</span><span class="v3-trio__t">${esc(t)}</span><span class="v3-trio__d">${esc(d)}</span></a></li>`).join('')}</ul>` : '';
 
 /* ---- Trang riêng từng mẫu: /san-pham/sp-01/ … (URL theo mã, đổi tên mẫu không hỏng link) ---- */
@@ -625,19 +627,19 @@ const BANG_GIA = JSON.parse(read('tools/data/bang-gia.json'));
 const PRICE_BAR = (() => {
   const money = (v) => `${v}.000đ`;
   const items = BANG_GIA.map((g) => `<li class="pr__it" data-price="${g.price}" hidden><a href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(`Mình muốn hỏi mẫu “${g.name}” (${money(g.price)}) trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`)}"><img src="/assets/img/gia/${g.id}-400.webp?v=${IMGV}" width="400" height="500" alt="Bó hoa sáp ${esc(g.name)}" loading="lazy" decoding="async"><span>${esc(g.name)}</span><b>${money(g.price)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ''}<em>Hỏi mẫu này qua Zalo</em></a></li>`).join('');
-  return `<section class="pr" id="tn-gia" aria-labelledby="pr-title" data-stops="${PRICE_STOPS.join(',')}">
+  return `<aside class="pr" id="tn-gia" aria-labelledby="pr-title" data-stops="${PRICE_STOPS.join(',')}">
   <div class="pr__top">
     <h2 id="pr-title" class="pr__t">Ngân sách của bạn</h2>
-    <p class="pr__v" aria-live="polite">khoảng <b class="pr__n">300.000đ</b></p>
+    <p class="pr__v" aria-live="polite"><b class="pr__n">300.000đ</b></p>
   </div>
   <div class="pr__bar">
     <input class="pr__in" type="range" min="0" max="${PRICE_STOPS.length - 1}" step="1" value="1" aria-labelledby="pr-title" aria-valuetext="khoảng 300.000 đồng">
-    <ol class="pr__ticks" aria-hidden="true">${PRICE_STOPS.map((v, i) => `<li>${v}k${i === PRICE_STOPS.length - 1 ? '+' : ''}</li>`).join('')}</ol>
+    <ol class="pr__ticks" aria-hidden="true">${PRICE_STOPS.map((v, i) => `<li>${v}${i === PRICE_STOPS.length - 1 ? '+' : ''}</li>`).join('')}</ol>
   </div>
-  <p class="pr__note">Giá bán tham khảo của các bó tiệm đã làm. Tiệm chỉnh lượng hoa và kích thước theo ngân sách của bạn.</p>
   <ul class="pr__list">${items}</ul>
-  <div class="pr__none" hidden><p>Chưa có mẫu đúng mức giá này trên web. Nhắn Zalo ngân sách của bạn, tiệm gửi ảnh các bó thật trong tầm giá.</p><a class="show__z pr__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="">Nhắn Zalo ngân sách này<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-</section>`;
+  <div class="pr__none" hidden><p>Chưa có mẫu đúng mức này trên web.</p><a class="pr__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="">Nhắn Zalo ngân sách này</a></div>
+  <p class="pr__note">Giá bán tham khảo · bấm một bó để hỏi qua Zalo</p>
+</aside>`;
 })();
 
 /* ---- Trang chủ: khối "Trưng bày từng bó" – 6 mẫu của hôm nay, cuộn là đổi bó (main.js: initShow) ---- */
@@ -647,7 +649,7 @@ const SHOWCASE = (() => {
   const pick = Array.from({ length: N }, (_, i) => REAL[(day + 1 + i) % REAL.length]);
   const pad = (n) => String(n).padStart(2, '0');
   const slide = (p, i) => `<li class="show__it${i ? '' : ' is-on'}" data-i="${i}" data-tint="${SHOW_TINT[(p.colors || [])[0]] || '#EFEBE6'}">
-      <a class="show__img" href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="${esc(p.name)}" loading="lazy" decoding="async"></a>
+      <a class="show__img" href="/san-pham/${p.id}/"><img src="/assets/img/products/${p.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="${esc(p.name)}" loading="lazy" decoding="async"></a><span class="show__img2" aria-hidden="true"><img src="/assets/img/products/${p.images[0]}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"></span>
       <div class="show__meta"><p class="show__k">Mẫu ${p.id.replace('sp-', '')} · Hoa sáp</p><h3 class="show__n"><a href="/san-pham/${p.id}/">${esc(p.name)}</a></h3><p class="show__s">Gửi ảnh bó thật trước khi giao</p>
       <a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(`Mình muốn hỏi mẫu ${p.id.toUpperCase()} – ${p.name} (${SITE}/san-pham/${p.id}/). Mình tặng…, cần ngày…`)}">Hỏi mẫu này qua Zalo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </li>`;
