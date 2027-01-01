@@ -16,6 +16,7 @@
   </div>
   <button type="button" class="th__vbtn" hidden aria-label="Tạm dừng video nền" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="th__vbtn-pa" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="th__vbtn-pl" d="M5 3l8 5-8 5z"/></svg></button>
   <div class="th__lt tk tk--lt">
+{{TODAY_CARD}}
     <p class="th__chip">Quỳnh Như Florist · hoa sáp</p>
     <h1 id="hero-title" class="th__h tn-h">Tiệm hoa sáp nhỏ<br><em>tại Thủ Dầu Một – Bình Dương.</em></h1>
     <div class="th__foot">
@@ -29,24 +30,17 @@
   </div>
 </section>
 
-{{TODAY_CARD}}
-
 {{PRICE_BAR}}
 
 {{SHOWCASE}}
 
 {{MAGAZINE}}
 
-<section class="v3-sec v3-trio" id="tn-02" data-sec="02|Nhóm hoa" aria-labelledby="v3t-title">
-  <h2 id="v3t-title" class="sr-only">Nhóm hoa sáp</h2>
-  {{V3_TRIO}}
-</section>
-
 {{HOME_SPOTLIGHT}}
 <section class="tj tk tk--lt hb-line" id="tn-06" data-sec="03|Năm đầu tiên" aria-labelledby="tj-title">
   <h2 id="tj-title" class="sr-only">Gần 500 bó hoa trong năm đầu tiên</h2>
   <div class="tj__rows" aria-label="Một số mẫu hoa sáp của tiệm">
-    <div class="band__row band__row--a">{{HOME_BAND_A}}{{HOME_BAND_B}}</div>
+    <div class="band__row band__row--a">{{HOME_BAND_A}}</div>
     <div class="tj__mid">
       <div class="tj__ml">
         <p class="tj__k">Quỳnh Như Florist · Năm đầu tiên</p>
@@ -55,29 +49,30 @@
       </div>
       <div class="tj__mr" aria-hidden="true"><div class="band__n"><span class="band__d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="band__d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="band__d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></div><p class="tj__u">bó hoa đã gửi đi</p></div>
     </div>
+    <div class="band__row band__row--b">{{HOME_BAND_B}}</div>
   </div>
 </section>
 
-<section class="tw hb-line" id="tn-05" data-sec="04|Đặt hoa" aria-labelledby="tw-title">
+<section class="tw tw--chain hb-line" id="tn-05" data-sec="04|Đặt hoa" aria-labelledby="tw-title">
   <div class="tw__head">
     <div><h2 id="tw-title" class="tn-h">Từ lúc nhắn tin<br><em>đến khi nhận hoa.</em></h2><span class="tw__bar" aria-hidden="true"><i></i></span></div>
-    <p class="tw__t">Gồm 4 bước: nhắn tin, tư vấn và chốt mẫu, làm hoa, nhận hoa. Bạn nhắn Zalo {{PHONE_DISPLAY}} dịp, ngày cần hoa và mẫu bạn thích.</p>
+    <a class="v3-btn tw__z" href="{{ZALO_URL}}" target="_blank" rel="noopener">Nhắn Zalo đặt hoa · {{PHONE_DISPLAY}}</a>
   </div>
-  <ol class="tw__cols reveal hb-st">
-    <li class="tw__c"><figure><img src="/assets/img/hero/gallery-1-640.webp" width="640" height="427" alt="Hai bó hoa sáp hồng pastel điểm cúc trắng, một bó trong túi giấy kraft" loading="lazy" decoding="async"></figure><p class="tw__k"><span>01</span>Nhắn tin</p><p class="tw__d">Gửi dịp, ngày cần hoa và mẫu bạn thích qua Zalo.</p></li>
-    <li class="tw__c"><figure><img src="/assets/img/home/ct-02-640.webp" width="640" height="427" alt="Cận cảnh bó hoa xanh dương giấy đen cạnh túi giấy" loading="lazy" decoding="async"></figure><p class="tw__k"><span>02</span>Tư vấn &amp; chốt mẫu</p><p class="tw__d">Tiệm gợi ý mẫu, màu và báo giá theo nhu cầu.</p></li>
-    <li class="tw__c"><figure><img src="/assets/img/home/ct-03-640.webp" width="640" height="427" alt="Bó hồng nhiều lớp giấy, hoa ly viền ren" loading="lazy" decoding="async"></figure><p class="tw__k"><span>03</span>Làm hoa</p><p class="tw__d">Mẫu theo yêu cầu đặt trước 4–5 ngày; mẫu có sẵn có thể nhận ngay trong ngày.</p></li>
-    <li class="tw__c"><figure><img src="/assets/img/home/ct-01-640.webp" width="640" height="427" alt="Hộp hồng đỏ nơ lụa đóng sẵn cạnh túi giấy, chờ giao" loading="lazy" decoding="async"></figure><p class="tw__k"><span>04</span>Nhận hoa</p><p class="tw__d">Nhận tại tiệm hoặc trao đổi thêm về giao hoa.</p></li>
+  <ol class="tw__chain reveal hb-st">
+    <li class="tw__s"><span class="tw__n" aria-hidden="true">1</span><p class="tw__k">Nhắn tin</p><p class="tw__d">Nhắn Zalo {{PHONE_DISPLAY}}: dịp tặng, ngày cần hoa, tầm giá và mẫu bạn thích. Có thể gửi ảnh mẫu trên web, trên TikTok của tiệm hoặc ảnh bạn đã lưu.</p></li>
+    <li class="tw__s"><span class="tw__n" aria-hidden="true">2</span><p class="tw__k">Tư vấn &amp; chốt mẫu</p><p class="tw__d">Tiệm gợi ý mẫu, màu giấy và báo giá theo nhu cầu. Nếu mẫu chưa hợp dịp, tiệm nói thẳng và cùng bạn chọn mẫu khác. Khi chốt mẫu, bạn đặt cọc 50% giá trị đơn, phần còn lại thanh toán sau khi nhận hoa.</p></li>
+    <li class="tw__s"><span class="tw__n" aria-hidden="true">3</span><p class="tw__k">Làm hoa</p><p class="tw__d">Mẫu theo yêu cầu đặt trước 4–5 ngày; mẫu có sẵn có thể nhận ngay trong ngày. Làm xong, tiệm gửi ảnh bó thật để bạn xem trước khi giao.</p></li>
+    <li class="tw__s"><span class="tw__n" aria-hidden="true">4</span><p class="tw__k">Nhận hoa</p><p class="tw__d">Nhận tại tiệm hoặc giao trong khu vực Bình Dương cũ. Phí giao: 5 km đầu miễn phí, mỗi km tiếp theo 4.000đ; tiệm xác nhận phí khi chốt đơn qua Zalo.</p></li>
   </ol>
 </section>
 
 <section class="tp tk tk--lt hb-line" id="tn-04" data-sec="05|Triết lý" aria-labelledby="tp-title">
-  <div class="tp__mq" aria-hidden="true"><span>Đúng như hình<i></i>Dám nói “chưa phù hợp”<i></i>Hỗ trợ tận tâm<i></i>Đúng như hình<i></i>Dám nói “chưa phù hợp”<i></i>Hỗ trợ tận tâm<i></i></span><span>Đúng như hình<i></i>Dám nói “chưa phù hợp”<i></i>Hỗ trợ tận tâm<i></i>Đúng như hình<i></i>Dám nói “chưa phù hợp”<i></i>Hỗ trợ tận tâm<i></i></span></div>
+  <div class="tp__mq" aria-hidden="true"><div class="tp__mt"><span>Uy tín<i></i>Thấu hiểu<i></i>Tận tâm<i></i>Đúng hình<i></i>Uy tín<i></i>Thấu hiểu<i></i>Tận tâm<i></i>Đúng hình<i></i>Uy tín<i></i>Thấu hiểu<i></i>Tận tâm<i></i>Đúng hình<i></i></span><span>Uy tín<i></i>Thấu hiểu<i></i>Tận tâm<i></i>Đúng hình<i></i>Uy tín<i></i>Thấu hiểu<i></i>Tận tâm<i></i>Đúng hình<i></i>Uy tín<i></i>Thấu hiểu<i></i>Tận tâm<i></i>Đúng hình<i></i></span></div></div>
   <h2 id="tp-title" class="tp__h tn-h">Triết lý<br><em>của tiệm.</em></h2>
   <div class="tp__list reveal hb-st">
-    <details class="tp__it" open><summary><span class="tp__no">01</span>Đúng như hình<i aria-hidden="true"></i></summary><p>Tiệm làm hoa sát với mẫu đã thống nhất cùng bạn, để món quà nhận được đúng như những gì bạn chọn.</p></details>
-    <details class="tp__it" open><summary><span class="tp__no">02</span>Dám nói “chưa phù hợp”<i aria-hidden="true"></i></summary><p>Nếu một mẫu hoa không hợp với dịp bạn cần, tiệm sẵn sàng góp ý và từ chối làm mẫu đó, rồi cùng bạn tìm lựa chọn phù hợp hơn.</p></details>
-    <details class="tp__it" open><summary><span class="tp__no">03</span>Hỗ trợ tận tâm<i aria-hidden="true"></i></summary><p>Từ lúc bạn nhắn tin đến khi hoa được nhận, tiệm luôn sẵn sàng lắng nghe và hỗ trợ.</p></details>
+    <details class="tp__it" open><summary><span class="tp__no">01</span>Uy tín<i aria-hidden="true"></i></summary><p>Tiệm làm hoa sát với mẫu đã thống nhất cùng bạn, để món quà nhận được đúng như những gì bạn chọn.</p></details>
+    <details class="tp__it" open><summary><span class="tp__no">02</span>Thấu hiểu<i aria-hidden="true"></i></summary><p>Nếu một mẫu hoa không hợp với dịp bạn cần, tiệm sẵn sàng góp ý và từ chối làm mẫu đó, rồi cùng bạn tìm lựa chọn phù hợp hơn.</p></details>
+    <details class="tp__it" open><summary><span class="tp__no">03</span>Tận tâm<i aria-hidden="true"></i></summary><p>Từ lúc bạn nhắn tin đến khi hoa được nhận, tiệm luôn sẵn sàng lắng nghe và hỗ trợ.</p></details>
     <a class="tp__more" href="/gioi-thieu/">Xem câu chuyện của tiệm <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
   <figure class="tp__ph"><img src="/assets/img/home/ct-06-640.webp" srcset="/assets/img/home/ct-06-640.webp 640w, /assets/img/home/ct-06-1200.webp 1200w" sizes="(min-width:900px) 45vw, 100vw" width="640" height="427" alt="Bó hồng trắng điểm hồng phấn, lót ren" loading="lazy" decoding="async"></figure>
