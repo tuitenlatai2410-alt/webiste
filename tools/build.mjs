@@ -358,7 +358,7 @@ const HERO_P = REAL.find((p) => p.id === 'sp-14') || REAL[0];
 /* ---- Bản V3 (trắng đen tối giản): lưới 8 mẫu thật + hàng 3 nhóm hoa, ảnh gốc của tiệm ---- */
 const alt2 = (p) => p.images[1] ? img(p.images[1], '', false).replace('<img ', '<img class="v3-grid__alt" aria-hidden="true" ').replace('sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"', 'sizes="(min-width:1024px) 25vw, 50vw"') : '';
 const V3_GRID = REAL.length >= 4 ? `<ul class="v3-grid v3-grid--bento">${REAL.slice(0, 9).map((p, i) => `<li class="v3-grid__c${i ? '' : ' v3-grid__c--big'}"><a class="v3-grid__a" href="/san-pham/${p.id}/"><span class="v3-grid__img">${pimg(p).replace(cardSizes, i ? 'sizes="(min-width:1024px) 25vw, 50vw"' : 'sizes="(min-width:1024px) 50vw, 100vw"')}${alt2(p)}<span class="v3-grid__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></span><span class="v3-grid__n">${esc(p.name)}</span><span class="v3-grid__s">Hoa sáp · nhắn Zalo hỏi giá</span></a></li>`).join('')}</ul>` : '';
-const V3_TRIO = CATS.length >= 2 ? `<ul class="v3-trio__row">${CATS.slice(0, 3).map(([k, t, d, p]) => `<li class="v3-trio__c"><a class="v3-trio__a" href="/san-pham/?kieu=${k}"><span class="v3-trio__img">${p ? pimg(p).replace(cardSizes, 'sizes="(min-width:760px) 33vw, 100vw"') : ''}</span><span class="v3-trio__t">${esc(t)}</span><span class="v3-trio__d">${esc(d)}</span></a></li>`).join('')}</ul>` : '';
+const V3_TRIO = CATS.length >= 2 ? `<ul class="v3-trio__row reveal hb-st">${CATS.slice(0, 3).map(([k, t, d, p]) => `<li class="v3-trio__c"><a class="v3-trio__a" href="/san-pham/?kieu=${k}"><span class="v3-trio__img">${p ? pimg(p).replace(cardSizes, 'sizes="(min-width:760px) 33vw, 100vw"') : ''}</span><span class="v3-trio__t">${esc(t)}</span><span class="v3-trio__d">${esc(d)}</span></a></li>`).join('')}</ul>` : '';
 
 /* ---- Trang riêng từng mẫu: /san-pham/sp-01/ … (URL theo mã, đổi tên mẫu không hỏng link) ---- */
 const listVi = (xs) => xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' và ' + xs[xs.length - 1];
@@ -627,7 +627,7 @@ const PRICE_STOPS = [265, 300, 350, 400, 450, 500];
 // Bảng giá: tools/data/bang-gia.json – mỗi bó {id, name, price (nghìn đồng), note, cut}. Sửa giá/tên ngay trong file này.
 // cut = true: có ảnh đã tách nền trong assets/img/gia-cut/ (đặt lên bục); false: hiện ảnh thật trong assets/img/gia/
 const BANG_GIA = JSON.parse(read('tools/data/bang-gia.json'));
-const money = (v) => v >= 1000 ? `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, '0')}.000đ` : `${v}.000đ`;
+const money = (v) => v == null ? 'Hỏi giá qua Zalo' : v >= 1000 ? `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, '0')}.000đ` : `${v}.000đ`;
 const PRICE_BAR = BANG_GIA.length ? `<nav class="pstrip" aria-label="Xem mẫu theo tầm giá">
   <span class="pstrip__k">Xem mẫu theo tầm giá</span>
   <ol class="pstrip__l">${PRICE_STOPS.map((v, i) => `<li><a href="#tn-show" data-stop="${i}">${v}k${i === PRICE_STOPS.length - 1 ? '+' : ''}</a></li>`).join('')}</ol>
@@ -639,16 +639,17 @@ const SHOWCASE = BANG_GIA.length >= 4 ? (() => {
   const order = [...BANG_GIA.filter((g) => g.cut), ...BANG_GIA.filter((g) => !g.cut)];
   const cutN = BANG_GIA.filter((g) => g.cut).length || BANG_GIA.length;
   const pick = Array.from({ length: N }, (_, i) => order[(day * N + i) % cutN]);
-  const pool = BANG_GIA.map((g) => [g.id, g.name, g.price, g.note || '', g.cut ? 1 : 0]);
-  const zmsg = (g) => `Mình muốn hỏi mẫu “${g.name}” (${money(g.price)}) trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`;
+  const pool = BANG_GIA.map((g) => [g.id, g.name, g.price, g.note || '', g.cut ? 1 : 0, g.spin || 0]);
+  const hasNew = BANG_GIA.some((g) => g.price == null);
+  const zmsg = (g) => g.price == null ? `Mình muốn hỏi giá mẫu “${g.name}” trên web Quỳnh Như Florist. Mình tặng…, cần ngày…` : `Mình muốn hỏi mẫu “${g.name}” (${money(g.price)}) trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`;
   const src = (g, w) => g.cut ? `/assets/img/gia-cut/${g.id}-${w}.webp?v=${IMGV}` : `/assets/img/gia/${g.id}-${w}.webp?v=${IMGV}`;
-  const tile = (g, i) => `<li><button type="button" class="show__tile${i ? '' : ' is-on'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-id="${g.id}"><span class="show__ti${g.cut ? '' : ' is-photo'}"><img src="${src(g, 400)}" width="400" height="500" alt="" loading="lazy" decoding="async"></span><span class="show__tn">${esc(g.name)}</span><b class="show__tp">${money(g.price)}</b></button></li>`;
+  const tile = (g, i) => `<li><button type="button" class="show__tile${i ? '' : ' is-on'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-id="${g.id}"><span class="show__ti${g.cut ? '' : ' is-photo'}"><img src="${src(g, 400)}" width="400" height="500" alt="" loading="lazy" decoding="async"></span>${g.spin ? '<i class="show__badge">Kéo xoay</i>' : ''}<span class="show__tn">${esc(g.name)}</span><b class="show__tp${g.price == null ? ' is-ask' : ''}">${money(g.price)}</b></button></li>`;
   const g0 = pick[0];
   return `<section class="show" id="tn-show" aria-labelledby="show-title" data-pool="${esc(JSON.stringify(pool))}" data-stops="${PRICE_STOPS.join(',')}" data-v="${IMGV}">
   <div class="show__head">
     <h2 id="show-title" class="show__t">Trưng bày hôm nay</h2>
     <div class="show__rule" role="group" aria-label="Chọn theo tầm giá">
-      <button type="button" class="show__all is-on" data-stop="-1">Tất cả</button>
+      <button type="button" class="show__all is-on" data-stop="-1">Tất cả</button>${hasNew ? '<button type="button" class="show__new" data-stop="-2">Mẫu mới</button>' : ''}
       <div class="show__scale" style="--p:0">
         <ol class="show__marks">${PRICE_STOPS.map((v, i) => `<li><button type="button" data-stop="${i}"><b>${v}</b><small>k${i === PRICE_STOPS.length - 1 ? '+' : ''}</small></button></li>`).join('')}</ol>
         <div class="show__track"><span class="show__fill"></span><span class="show__knob"></span><input class="show__in" type="range" min="0" max="${PRICE_STOPS.length - 1}" step="1" value="0" aria-label="Tầm giá" aria-valuetext="Tất cả tầm giá"></div>
@@ -657,12 +658,12 @@ const SHOWCASE = BANG_GIA.length >= 4 ? (() => {
     <p class="show__cnt" aria-live="polite">4 bó hôm nay · đổi mỗi ngày</p>
   </div>
   <div class="show__main">
-    <figure class="show__stage${g0.cut ? '' : ' is-photo'}">
+    <figure class="show__stage${g0.cut ? '' : ' is-photo'}" data-id="${g0.id}" data-spin="${g0.spin || 0}">
       <div class="show__pod" aria-hidden="true"><span class="show__disc"></span></div>
       <span class="show__lens" aria-hidden="true"></span>
       <span class="show__hint" aria-hidden="true">Kéo để xoay · rê chuột hoặc giữ ngón tay để phóng to</span>
       <img class="show__cut" src="${src(g0, 800)}" data-big="${src(g0, 800)}" draggable="false" width="800" height="1000" alt="Bó hoa sáp ${esc(g0.name)}" loading="lazy" decoding="async">
-      <figcaption class="show__cap"><span class="show__k">Hoa sáp · giá bán</span><span class="show__n">${esc(g0.name)}</span><span class="show__price">${money(g0.price)}</span><span class="show__note"${g0.note ? '' : ' hidden'}>${esc(g0.note || '')}</span>
+      <figcaption class="show__cap"><span class="show__k">Hoa sáp · giá bán</span><span class="show__n">${esc(g0.name)}</span><span class="show__price${g0.price == null ? ' is-ask' : ''}">${money(g0.price)}</span><span class="show__note"${g0.note ? '' : ' hidden'}>${esc(g0.note || '')}</span>
         <span class="show__acts"><a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(zmsg(g0))}">Hỏi mẫu này qua Zalo</a><a class="show__more" href="/san-pham/">Xem tất cả mẫu</a></span></figcaption>
     </figure>
     <div class="show__side">
@@ -683,7 +684,7 @@ const MAGAZINE = POSTS.length >= 2 ? (() => {
   const exc = (p) => esc(String(p.desc || '').slice(0, 150));
   return `<section class="mag" id="tn-01" aria-labelledby="mag-title">
   <div class="mag__head"><h2 id="mag-title" class="mag__t">Sau bó hoa</h2><p class="mag__sub">Chuyện về những bó hoa tiệm đã làm, và điều người nhận nhắn lại.</p><a class="v3-link" href="/blog/">Đọc tất cả bài viết</a></div>
-  <div class="mag__grid">
+  <div class="mag__grid reveal">
     <a class="mag__lead" href="/blog/${lead.slug}/"><span class="mag__img">${blogImg(lead.cover, altOf(lead, lead.cover), '(min-width:960px) 55vw, 100vw', true)}</span><span class="mag__kick">Câu chuyện từ tiệm</span><span class="mag__h">${esc(lead.h1)}</span><span class="mag__p">${exc(lead)}</span><span class="mag__go">Đọc bài</span></a>
     <div class="mag__col">${rest.map((p) => `<a class="mag__it" href="/blog/${p.slug}/"><span class="mag__img">${blogImg(p.cover, altOf(p, p.cover), '(min-width:960px) 18vw, 40vw', true)}</span><span class="mag__tx"><span class="mag__kick">Câu chuyện từ tiệm</span><span class="mag__h">${esc(p.h1)}</span><span class="mag__go">Đọc bài</span></span></a>`).join('')}
 </div>

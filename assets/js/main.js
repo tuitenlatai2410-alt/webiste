@@ -230,7 +230,7 @@
     });
   }
   function initReveal() {
-    var els = $$('.reveal');
+    var els = $$('.reveal, .hb-line');
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -1386,13 +1386,13 @@
     try { pool = JSON.parse(sec.getAttribute('data-pool') || '[]'); } catch (e) {}
     var grid = $('.show__grid', sec), stage = $('.show__stage', sec), cut = $('.show__cut', sec), real = $('.show__real', sec), zoom = $('.show__zoom', sec);
     var nm = $('.show__n', sec), pr = $('.show__price', sec), note = $('.show__note', sec), z = $('.show__z', sec), main = $('.show__main', sec);
-    var cnt = $('.show__cnt', sec), scale = $('.show__scale', sec), inp = $('.show__in', sec), all = $('.show__all', sec), marks = $$('.show__marks button', sec);
+    var cnt = $('.show__cnt', sec), scale = $('.show__scale', sec), inp = $('.show__in', sec), all = $('.show__all', sec), nw = $('.show__new', sec), marks = $$('.show__marks button', sec);
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, stop = -1;
-    var money = function (v) { return v >= 1000 ? Math.floor(v / 1000) + '.' + ('00' + (v % 1000)).slice(-3) + '.000đ' : v + '.000đ'; };
+    var money = function (v) { return v == null ? 'Hỏi giá qua Zalo' : v >= 1000 ? Math.floor(v / 1000) + '.' + ('00' + (v % 1000)).slice(-3) + '.000đ' : v + '.000đ'; };
     var byId = {}; pool.forEach(function (g) { byId[g[0]] = g; });
     var src = function (g, w) { return g[4] ? '/assets/img/gia-cut/' + g[0] + '-' + w + '.webp?v=' + V : '/assets/img/gia/' + g[0] + '-' + w + '.webp?v=' + V; };
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    function inTier(p, i) { var n = stops.length; return i === 0 ? p < stops[1] : i === n - 1 ? p >= stops[n - 1] : p >= stops[i] && p < stops[i + 1]; }
+    function inTier(p, i) { if (p == null) return false; var n = stops.length; return i === 0 ? p < stops[1] : i === n - 1 ? p >= stops[n - 1] : p >= stops[i] && p < stops[i + 1]; }
     function daily() { // 4 bó đổi theo ngày – cùng công thức lúc build
       var day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), cutL = pool.filter(function (g) { return g[4]; }), order = cutL.concat(pool.filter(function (g) { return !g[4]; })), n = cutL.length || pool.length, out = [];
       for (var i = 0; i < 4; i++) out.push(order[(day * 4 + i) % n]);
@@ -1403,11 +1403,12 @@
       var g = byId[id]; if (!g) return;
       tiles().forEach(function (t) { var on = t.getAttribute('data-id') === id; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
       function swap() {
-        stage.classList.toggle('is-photo', !g[4]);
+        stage.classList.toggle('is-photo', !g[4]); stage.setAttribute('data-id', g[0]); stage.setAttribute('data-spin', g[5] || 0);
         cut.src = src(g, 800); cut.setAttribute('data-big', cut.src); cut.alt = 'Bó hoa sáp ' + g[1];
         real.src = zoom.src = '/assets/img/gia/' + g[0] + '-800.webp?v=' + V;
-        nm.textContent = g[1]; pr.textContent = money(g[2]); note.textContent = g[3]; note.hidden = !g[3];
-        z.setAttribute('data-zmsg', 'Mình muốn hỏi mẫu “' + g[1] + '” (' + money(g[2]) + ') trên web Quỳnh Như Florist. Mình tặng…, cần ngày…');
+        nm.textContent = g[1]; pr.textContent = money(g[2]); pr.classList.toggle('is-ask', g[2] == null); note.textContent = g[3]; note.hidden = !g[3];
+        z.setAttribute('data-zmsg', g[2] == null ? 'Mình muốn hỏi giá mẫu “' + g[1] + '” trên web Quỳnh Như Florist. Mình tặng…, cần ngày…' : 'Mình muốn hỏi mẫu “' + g[1] + '” (' + money(g[2]) + ') trên web Quỳnh Như Florist. Mình tặng…, cần ngày…');
+        if (stage.qnfSpin) stage.qnfSpin();
         main.classList.remove('is-swap');
       }
       if (!anim || reduce) return swap();
@@ -1417,7 +1418,7 @@
       grid.classList.add('is-out');
       setTimeout(function () {
         grid.innerHTML = list.map(function (g, i) {
-          return '<li><button type="button" class="show__tile' + (i ? '' : ' is-on') + '" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-id="' + g[0] + '"><span class="show__ti' + (g[4] ? '' : ' is-photo') + '"><img src="' + src(g, 400) + '" width="400" height="500" alt="" decoding="async"></span><span class="show__tn">' + esc(g[1]) + '</span><b class="show__tp">' + money(g[2]) + '</b></button></li>';
+          return '<li><button type="button" class="show__tile' + (i ? '' : ' is-on') + '" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-id="' + g[0] + '"><span class="show__ti' + (g[4] ? '' : ' is-photo') + '"><img src="' + src(g, 400) + '" width="400" height="500" alt="" decoding="async"></span>' + (g[5] ? '<i class="show__badge">Kéo xoay</i>' : '') + '<span class="show__tn">' + esc(g[1]) + '</span><b class="show__tp' + (g[2] == null ? ' is-ask' : '') + '">' + money(g[2]) + '</b></button></li>';
         }).join('');
         grid.classList.remove('is-out');
       }, reduce ? 0 : 200);
@@ -1425,13 +1426,14 @@
     }
     function setStop(i, fromInput) {
       stop = i;
-      all.classList.toggle('is-on', i < 0);
+      all.classList.toggle('is-on', i === -1); if (nw) nw.classList.toggle('is-on', i === -2);
       marks.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       scale.classList.toggle('is-set', i >= 0);
       scale.style.setProperty('--p', i < 0 ? 0 : i / (stops.length - 1));
       if (!fromInput) inp.value = Math.max(0, i);
       var list;
-      if (i < 0) { list = daily(); cnt.textContent = '4 bó hôm nay · đổi mỗi ngày'; inp.setAttribute('aria-valuetext', 'Tất cả tầm giá'); }
+      if (i === -2) { list = pool.filter(function (g) { return g[2] == null; }); cnt.textContent = list.length + ' mẫu mới · kéo để xem nhiều góc · hỏi giá qua Zalo'; inp.setAttribute('aria-valuetext', 'Mẫu mới'); }
+      else if (i < 0) { list = daily(); cnt.textContent = '4 bó hôm nay · đổi mỗi ngày'; inp.setAttribute('aria-valuetext', 'Tất cả tầm giá'); }
       else {
         list = pool.filter(function (g) { return inTier(g[2], i); }).sort(function (a, b) { return b[4] - a[4] || a[2] - b[2]; });
         var lab = i === stops.length - 1 ? 'từ ' + stops[i] + 'k trở lên' : i === 0 ? 'dưới ' + stops[1] + 'k' : stops[i] + 'k – dưới ' + stops[i + 1] + 'k';
@@ -1443,6 +1445,7 @@
     var d0 = daily(), t0 = tiles();
     if (t0.length && d0[0] && t0[0].getAttribute('data-id') !== d0[0][0]) setStop(-1);
     all.addEventListener('click', function () { setStop(-1); });
+    if (nw) nw.addEventListener('click', function () { setStop(-2); });
     marks.forEach(function (m, k) { m.addEventListener('click', function () { setStop(k); }); });
     inp.addEventListener('input', function () { var v = +inp.value; if (v !== stop) setStop(v, true); });
     grid.addEventListener('click', function (e) { var t = e.target.closest('.show__tile'); if (t && !t.classList.contains('is-on')) pick(t.getAttribute('data-id'), true); });
@@ -1472,15 +1475,32 @@
   }
 
   /* Bục xoay + kính lúp cho khối Trưng bày hôm nay.
-     Ảnh hiện có chỉ chụp một mặt bó hoa, nên bục quay tròn 360° còn bó hoa nghiêng qua lại theo bục (không lật ra mặt sau).
-     Khi có bộ ảnh chụp vòng quanh bó (assets/img/spin/sp-XX/01…24.webp) có thể thay bằng xoay đủ 360°. */
+     Bó chỉ có một ảnh: bục quay tròn, bó hoa nghiêng qua lại theo bục (không lật ra mặt sau).
+     Bó có bộ khung dựng từ video (data-spin = số khung, ảnh assets/img/spin/<id>/00…NN.webp): kéo hoặc tự quay thì đổi khung,
+     chạy tới rồi lui (video quay một cung trước mặt bó, chưa đủ một vòng). */
   function initSpin() {
     var st = $('.show__stage'); if (!st) return;
     var cut = $('.show__cut', st), lens = $('.show__lens', st), hint = $('.show__hint', st);
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var a = 0, v = reduce ? 0 : 0.35, drag = null, zoom = false, last = 0;
+    var sec = st.closest('[data-v]'), V = sec ? sec.getAttribute('data-v') : '', frames = [], nf = 0, fi = -1;
+    function loadSpin() {
+      nf = +st.getAttribute('data-spin') || 0; frames = []; fi = -1;
+      var id = st.getAttribute('data-id');
+      st.classList.toggle('is-spin', nf > 1);
+      if (nf > 1) for (var i = 0; i < nf; i++) { var im = new Image(); im.decoding = 'async'; im.src = '/assets/img/spin/' + id + '/' + ('0' + i).slice(-2) + '.webp?v=' + V; frames.push(im); }
+      paint();
+    }
+    st.qnfSpin = loadSpin;
     function paint() {
       st.style.setProperty('--a', (a % 360) + 'deg');
+      if (nf > 1) {
+        var per = 2 * nf - 2, k = Math.floor(a / 5) % per; if (k < 0) k += per; if (k >= nf) k = per - k;
+        if (k !== fi && frames[k] && frames[k].complete && frames[k].naturalWidth) { fi = k; cut.src = frames[k].src; cut.setAttribute('data-big', cut.src); }
+        cut.style.transform = 'none';
+        cut.style.filter = 'drop-shadow(0 26px 22px rgba(40,25,20,.28)) drop-shadow(0 4px 6px rgba(40,25,20,.18))';
+        return;
+      }
       var tilt = zoom ? 0 : Math.sin(a * Math.PI / 180) * 26;
       cut.style.transform = 'perspective(1400px) rotateY(' + tilt.toFixed(2) + 'deg)';
       cut.style.filter = 'drop-shadow(' + (-tilt * 0.6).toFixed(1) + 'px 26px 22px rgba(40,25,20,.28)) drop-shadow(0 4px 6px rgba(40,25,20,.18)) brightness(' + (1 - Math.abs(tilt) / 300).toFixed(3) + ')';
@@ -1491,6 +1511,7 @@
       paint(); requestAnimationFrame(tick);
     }
     if (!reduce) requestAnimationFrame(tick); else paint();
+    loadSpin();
     // kính lúp
     function lensAt(x, y) {
       var r = cut.getBoundingClientRect(), s = st.getBoundingClientRect();

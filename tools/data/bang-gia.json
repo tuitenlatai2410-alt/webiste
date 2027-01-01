@@ -145,5 +145,45 @@
   "price": 520,
   "note": "",
   "cut": false
+ },
+ {
+  "id": "m1",
+  "name": "Ly hồng giấy kem",
+  "price": null,
+  "note": "Mẫu mới",
+  "cut": true,
+  "spin": 24
+ },
+ {
+  "id": "m2",
+  "name": "Rose hồng phấn",
+  "price": null,
+  "note": "Mẫu mới",
+  "cut": true,
+  "spin": 24
+ },
+ {
+  "id": "m3",
+  "name": "Ren trắng mẫu đơn",
+  "price": null,
+  "note": "Mẫu mới",
+  "cut": true,
+  "spin": 22
+ },
+ {
+  "id": "m4",
+  "name": "Ly stargazer nơ hồng",
+  "price": null,
+  "note": "Mẫu mới",
+  "cut": true,
+  "spin": 24
+ },
+ {
+  "id": "m5",
+  "name": "Gương hồng Happy Day",
+  "price": null,
+  "note": "Mẫu mới",
+  "cut": true,
+  "spin": 24
  }
 ]
