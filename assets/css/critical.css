@@ -987,13 +987,9 @@ html.tn.v3 .th .tday *{opacity:1;transform:none}
 .gv__s{grid-column:1;margin:0;max-width:60ch;font-size:.92rem;color:#444}
 .gv__head .v3-link{grid-column:2;grid-row:1 / span 2}
 .gv__row{overflow:hidden;margin:0 calc(-1 * clamp(16px,3vw,48px))}
-.gv__row+.gv__row{margin-top:10px}
 .gv__track{display:flex;gap:10px;width:max-content;margin:0;padding:0;list-style:none;animation:gvL 70s linear infinite}
-.gv__row--b .gv__track{animation-name:gvR;animation-duration:80s}
 .gv__track li{flex:none;width:clamp(150px,15vw,220px);aspect-ratio:4/5;overflow:hidden;background:#EEE}
-.gv__track li.gv__msg{width:auto;background:#F4F4F4}
 .gv__track img{display:block;width:100%;height:100%;object-fit:cover}
-.gv__track li.gv__msg img{width:auto;object-fit:contain}
 @keyframes gvL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes gvR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .gv .mag__fbn{margin-top:12px}
@@ -1036,10 +1032,6 @@ html.tn.v3 .tp__mq i{display:inline-block;width:7px;height:7px;margin:0 clamp(20
   .qlinks a.is-active{color:#111;border-bottom-color:#111}
 }
 @media (prefers-reduced-motion:reduce){
-  .gv__track{animation:none;flex-wrap:nowrap}
-  .gv__row{overflow-x:auto}
-  html.tn.v3 .tp__mt{animation:none;width:auto;justify-content:center}
-  html.tn.v3 .tp__mt span+span{display:none}
   html.tn.v3 .tw__s::after{transition:none}
 }/* Trang chủ máy tính: liên kết chính hiện sẵn thay cho nút MENU */
 @media (min-width:1024px){
@@ -1055,7 +1047,28 @@ html.tn.v3 .tp__mq i{display:inline-block;width:7px;height:7px;margin:0 clamp(20
 .gv__track{align-items:flex-start}
 .gv__track li{height:clamp(190px,18.75vw,275px);width:auto;aspect-ratio:auto}
 .gv__track li img{height:100%;width:auto;aspect-ratio:4/5;object-fit:cover}
-.gv__track li.gv__msg img{aspect-ratio:auto;object-fit:contain}
 @media (max-width:759.98px){.gv__track li{height:165px;width:auto}}
 html.tn.v3 .tw__n{font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
 html.tn.v3 .tw__n{clip-path:none;border-radius:50%}
+
+/* V3.7 – một dải ảnh trao hoa chạy chậm; triết lý bằng ảnh; Chuyện của tiệm tự chạy */
+.gv__row{overflow:hidden!important}
+.gv__track{gap:12px;animation:gvL 120s linear infinite}
+.gv__track li{height:clamp(190px,17vw,250px)}
+@media (max-width:759.98px){.gv__track li{height:170px}}
+html.tn.v3 .tp__list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.2vw,32px)}
+.tp__card{min-width:0}
+.tp__img{margin:0 0 16px;aspect-ratio:4/5;overflow:hidden;background:#F2F2F2}
+.tp__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--tn-e,ease)}
+.tp__card:hover .tp__img img{transform:scale(1.04)}
+.tp__ct{display:flex;align-items:baseline;gap:12px;margin:0 0 8px;font:500 clamp(1.3rem,1.6vw,1.6rem)/1.2 var(--serif);color:#111}
+.tp__ct .tp__no{font:600 .7rem/1 var(--sans);letter-spacing:.12em}
+.tp__cd{margin:0;font-size:.9rem;line-height:1.65;color:#333}
+@media (max-width:759px){html.tn.v3 .tp__card{flex:0 0 78%;scroll-snap-align:start;margin-right:14px}}
+.tale__row.is-auto{scroll-snap-type:none!important;scrollbar-width:none}
+.tale__row.is-auto::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){
+  .gv__track{animation-duration:200s}
+  html.tn.v3 .tp__mt{animation-duration:55s}
+}
+.tale__row.is-auto~.tale__dots{display:none!important}

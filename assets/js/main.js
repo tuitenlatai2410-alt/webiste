@@ -1157,9 +1157,26 @@
     row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, l: row.scrollLeft, moved: false }; row.classList.add('is-drag'); });
     window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; row.scrollLeft = drag.l - dx; });
     window.addEventListener('pointerup', function () { if (!drag) return; var moved = drag.moved; drag = null; row.classList.remove('is-drag');
-      row.scrollTo({ left: Math.round(row.scrollLeft / step()) * step(), behavior: reduced ? 'auto' : 'smooth' });
+      if (!row.classList.contains('is-auto')) row.scrollTo({ left: Math.round(row.scrollLeft / step()) * step(), behavior: reduced ? 'auto' : 'smooth' });
       if (moved) row.addEventListener('click', function stop(ev) { ev.preventDefault(); ev.stopPropagation(); row.removeEventListener('click', stop, true); }, true); });
     row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // tự chạy vô hạn: nhân bản thẻ, cộng dần scrollLeft, qua nửa thì lùi về nửa; dừng khi đang kéo/vuốt, chạy lại sau 1,5 giây
+    if (cards.length > 1) {
+      cards.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); $$('a,button', k).forEach(function (x) { x.tabIndex = -1; }); row.appendChild(k); });
+      row.classList.add('is-auto'); if (box) box.hidden = true;
+      var sp = reduced ? 0.2 : 0.4, hold = 0, pos = row.scrollLeft, last = 0;
+      var pause = function () { hold = Date.now() + 1500; };
+      row.addEventListener('pointerdown', pause); row.addEventListener('touchstart', pause, { passive: true }); row.addEventListener('wheel', pause, { passive: true });
+      row.addEventListener('focusin', pause);
+      (function run(t) {
+        var dt = last ? Math.min(50, t - last) : 16; last = t;
+        var half = row.scrollWidth / 2;
+        if (drag || Date.now() < hold) pos = row.scrollLeft;
+        else { pos += sp * dt / 16; if (pos >= half) pos -= half; row.scrollLeft = pos; }
+        if (row.scrollLeft >= half) { row.scrollLeft -= half; pos = row.scrollLeft; }
+        requestAnimationFrame(run);
+      })(0);
+    }
     row.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync);
     if (window.ResizeObserver) new ResizeObserver(sync).observe(row);
     sync();
