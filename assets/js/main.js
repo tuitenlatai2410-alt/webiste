@@ -1569,8 +1569,30 @@
     new MutationObserver(function () { if (!cut.getAttribute('data-big')) cut.setAttribute('data-big', cut.src); }).observe(cut, { attributes: true, attributeFilter: ['src'] });
   }
 
+
+  /* ---------- Triết lý: video 3 đoạn, ý đang chiếu sáng lên theo thời gian ---------- */
+  function initPhilo() {
+    var box = $('.tp__wrap'); if (!box) return;
+    var v = $('video', box), btn = $('.tp__vbtn', box), sts = $$('.tp__st', box), on = 0, user = false, seen = false;
+    function load() { if (!v.getAttribute('src')) { v.src = v.getAttribute('data-src'); } }
+    function play() { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen && !user) play(); else if (!seen) v.pause(); }); }, { rootMargin: '120px 0px' }).observe(box);
+    else play();
+    function tick() {
+      var d = v.duration || 18.4, t = v.currentTime || 0, seg = d / sts.length, i = Math.min(sts.length - 1, Math.floor(t / seg));
+      if (i !== on) { sts[on].classList.remove('is-on'); sts[i].classList.add('is-on'); on = i; }
+      sts[on].style.setProperty('--p', ((t - on * seg) / seg).toFixed(3));
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    sts.forEach(function (li, i) { $('.tp__sb', li).addEventListener('click', function () { load(); var go = function () { v.currentTime = i * ((v.duration || 18.4) / sts.length) + 0.05; }; if (v.readyState) go(); else v.addEventListener('loadedmetadata', go, { once: true }); if (!user) play(); }); });
+    if (btn) btn.addEventListener('click', function () { if (v.paused) { user = false; play(); btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Tạm dừng video'); } else { user = true; v.pause(); btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Phát video'); } });
+    v.addEventListener('play', function () { box.classList.remove('is-paused'); }); v.addEventListener('pause', function () { box.classList.add('is-paused'); });
+  }
+
   /* ---------- Khởi động ---------- */
   initIntro();
+  initPhilo();
   initNav();
   initLang();
   initQuote();
