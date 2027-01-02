@@ -1507,6 +1507,8 @@
     var a = 0, v = reduce ? 0 : 0.18, drag = null, zoom = false, last = 0, tl = 0;
     var sec = st.closest('[data-v]'), V = sec ? sec.getAttribute('data-v') : '', frames = [], nf = 0, fi = -1;
     var vid = $('.show__vid', st), seen = false;
+    // xoay chậm hơn video gốc (0,55 lần)
+    if (vid) vid.addEventListener('loadedmetadata', function () { vid.playbackRate = 0.55; });
     // bó có video xoay nền trắng (assets/video/xoay/<id>.mp4): phát video thay cho ảnh tĩnh trên bục
     function setVid() {
       var on = st.getAttribute('data-vid') === '1', id = st.getAttribute('data-id');
@@ -1515,7 +1517,7 @@
       if (!on) { vid.pause(); return; }
       var s = '/assets/video/xoay/' + id + '.mp4?v=' + V;
       if (vid.getAttribute('data-cur') !== s) { vid.setAttribute('data-cur', s); vid.poster = '/assets/video/xoay/' + id + '.webp?v=' + V; if (seen) vid.src = s; else vid.removeAttribute('src'); }
-      if (seen) { if (!vid.getAttribute('src')) vid.src = s; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      if (seen) { if (!vid.getAttribute('src')) vid.src = s; vid.defaultPlaybackRate = vid.playbackRate = 0.55; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
     }
     if (vid && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen) setVid(); else vid.pause(); }); }, { rootMargin: '120px 0px' }).observe(st);
     else seen = true;
