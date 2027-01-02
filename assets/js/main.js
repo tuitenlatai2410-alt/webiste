@@ -1411,8 +1411,9 @@
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     function inTier(p, i) { return p != null && p === i; }
     function daily() { // 4 bó đổi theo ngày – cùng công thức lúc build
-      var day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), cutL = pool.filter(function (g) { return g[4]; }), order = cutL.concat(pool.filter(function (g) { return !g[4]; })), n = cutL.length || pool.length, out = [];
-      for (var i = 0; i < 4; i++) out.push(order[(day * 4 + i) % n]);
+      var day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), pins = pool.filter(function (g) { return g[6]; }), rest = pool.filter(function (g) { return !g[6]; });
+      var cutL = rest.filter(function (g) { return g[4]; }), order = cutL.concat(rest.filter(function (g) { return !g[4]; })), n = cutL.length || rest.length, M = 4 - pins.length, out = pins.slice();
+      for (var i = 0; i < M; i++) out.push(order[(day * M + i) % n]);
       return out;
     }
     function tiles() { return $$('.show__tile', sec); }
@@ -1420,9 +1421,13 @@
       var g = byId[id]; if (!g) return;
       tiles().forEach(function (t) { var on = t.getAttribute('data-id') === id; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
       function swap() {
-        stage.classList.toggle('is-photo', !g[4]); stage.setAttribute('data-id', g[0]); stage.setAttribute('data-spin', g[5] || 0);
+        stage.classList.toggle('is-photo', !g[4]); stage.setAttribute('data-id', g[0]); stage.setAttribute('data-spin', 0); stage.setAttribute('data-vid', g[5] ? 1 : 0);
         cut.src = src(g, 800); cut.setAttribute('data-big', cut.src); cut.alt = 'Bó hoa sáp ' + g[1];
-        real.src = zoom.src = '/assets/img/gia/' + g[0] + '-800.webp?v=' + V;
+        // bó chưa có ảnh chụp thật: hai ô bên cạnh là mặt trước / mặt sau lấy từ video xoay
+        if (g[7]) real.src = zoom.src = '/assets/img/gia/' + g[0] + '-800.webp?v=' + V;
+        else { real.src = '/assets/video/xoay/' + g[0] + '-a.webp?v=' + V; zoom.src = '/assets/video/xoay/' + g[0] + '-b.webp?v=' + V; }
+        var fc1 = real.parentNode.querySelector('figcaption');
+        if (fc1) fc1.textContent = g[7] ? 'Ảnh thật' : 'Mặt trước'; 
         nm.textContent = g[1]; pr.textContent = 'Hỏi giá qua Zalo'; pr.classList.add('is-ask'); if (kk) kk.textContent = 'Hoa sáp · ' + money(g[2]).toLowerCase(); note.textContent = g[3]; note.hidden = !g[3];
         z.setAttribute('data-zmsg', 'Mình muốn hỏi giá mẫu “' + g[1] + '” trên web Quỳnh Như Florist. Mình tặng…, cần ngày…');
         if (stage.qnfSpin) stage.qnfSpin();
@@ -1501,8 +1506,21 @@
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var a = 0, v = reduce ? 0 : 0.18, drag = null, zoom = false, last = 0, tl = 0;
     var sec = st.closest('[data-v]'), V = sec ? sec.getAttribute('data-v') : '', frames = [], nf = 0, fi = -1;
+    var vid = $('.show__vid', st), seen = false;
+    // bó có video xoay nền trắng (assets/video/xoay/<id>.mp4): phát video thay cho ảnh tĩnh trên bục
+    function setVid() {
+      var on = st.getAttribute('data-vid') === '1', id = st.getAttribute('data-id');
+      st.classList.toggle('is-vid', on);
+      if (!vid) return;
+      if (!on) { vid.pause(); return; }
+      var s = '/assets/video/xoay/' + id + '.mp4?v=' + V;
+      if (vid.getAttribute('data-cur') !== s) { vid.setAttribute('data-cur', s); vid.poster = '/assets/video/xoay/' + id + '.webp?v=' + V; if (seen) vid.src = s; else vid.removeAttribute('src'); }
+      if (seen) { if (!vid.getAttribute('src')) vid.src = s; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    if (vid && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen) setVid(); else vid.pause(); }); }, { rootMargin: '120px 0px' }).observe(st);
+    else seen = true;
     function loadSpin() {
-      nf = 0; frames = []; fi = -1;
+      nf = 0; frames = []; fi = -1; setVid();
       var id = st.getAttribute('data-id');
       st.classList.toggle('is-spin', nf > 1);
       if (nf > 1) for (var i = 0; i < nf; i++) { var im = new Image(); im.decoding = 'async'; im.src = '/assets/img/spin/' + id + '/' + ('0' + i).slice(-2) + '.webp?v=' + V; frames.push(im); }
@@ -1541,7 +1559,7 @@
       lens.style.backgroundPosition = (-(x - r.left) * k + L) + 'px ' + (-(y - r.top) * k + L) + 'px';
       lens.classList.add('is-on'); return true;
     }
-    function zoomOn(x, y) { zoom = true; st.classList.add('is-zoom'); paint(); lensAt(x, y); if (hint) hint.classList.add('is-gone'); }
+    function zoomOn(x, y) { if (st.classList.contains('is-vid')) return; zoom = true; st.classList.add('is-zoom'); paint(); lensAt(x, y); if (hint) hint.classList.add('is-gone'); }
     function zoomOff() { zoom = false; st.classList.remove('is-zoom'); lens.classList.remove('is-on'); }
     // chuột: rê vào bó hoa là phóng to; giữ chuột kéo ngang là xoay
     st.addEventListener('pointerdown', function (e) {

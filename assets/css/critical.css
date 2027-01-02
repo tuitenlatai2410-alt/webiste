@@ -1092,3 +1092,11 @@ html.tn.v3 .tp .tp__more{display:inline-flex;margin-top:22px}
   .tp__sn{font-size:1.6rem}
   .tp__st{padding:16px 0 18px}
 }
+/* V3.9 – Trưng bày nền trắng: bó có video xoay thì phát video thay ảnh tĩnh (vùng video trùng chỗ ảnh bó trên bục) */
+html.tn.v3 .show__stage{background:#FFFFFF}
+.show__vid{display:none}
+.show__stage.is-vid .show__vid{display:block;position:absolute;left:auto;right:2%;top:auto;bottom:0;width:62%;height:calc(100% - 14px);max-width:none;object-fit:contain;object-position:50% 100%;background:#FFFFFF;z-index:0}
+.show__stage.is-vid .show__cut{visibility:hidden}
+.show__stage.is-vid .show__pod,.show__stage.is-vid .show__hint,.show__stage.is-vid .show__lens{display:none!important}
+.show__stage.is-vid{cursor:default}
+@media (max-width:759.98px){.show__stage.is-vid .show__vid{right:0;width:100%;height:64%}}

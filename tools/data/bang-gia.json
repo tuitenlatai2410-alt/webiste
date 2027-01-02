@@ -152,7 +152,8 @@
   "price": null,
   "note": "Mẫu mới",
   "cut": true,
-  "spin": 24
+  "spin": 24,
+  "vid": true
  },
  {
   "id": "m2",
@@ -160,7 +161,8 @@
   "price": null,
   "note": "Mẫu mới",
   "cut": true,
-  "spin": 24
+  "spin": 24,
+  "vid": true
  },
  {
   "id": "m3",
@@ -176,7 +178,8 @@
   "price": null,
   "note": "Mẫu mới",
   "cut": true,
-  "spin": 24
+  "spin": 24,
+  "vid": true
  },
  {
   "id": "m5",
@@ -184,6 +187,16 @@
   "price": null,
   "note": "Mẫu mới",
   "cut": true,
-  "spin": 24
+  "spin": 24,
+  "vid": true
+ },
+ {
+  "id": "m6",
+  "name": "Ly hồng nơ hồng giấy kem",
+  "price": null,
+  "note": "",
+  "cut": true,
+  "vid": true,
+  "pin": true
  }
 ]

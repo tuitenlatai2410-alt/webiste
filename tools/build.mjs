@@ -641,13 +641,16 @@ const PRICE_BAR = BANG_GIA.length ? `<nav class="pstrip" aria-label="Xem mẫu t
 /* ---- Trang chủ: "Trưng bày hôm nay" – thước giá + sân khấu (bó tách nền trên bục xoay, kính lúp) + ảnh thật + ảnh cận + hàng mẫu (main.js: initShow, initSpin) ---- */
 const SHOWCASE = BANG_GIA.length >= 4 ? (() => {
   const day = Math.floor((Date.now() + 7 * 3600e3) / 864e5), N = 4;
-  const order = [...BANG_GIA.filter((g) => g.cut), ...BANG_GIA.filter((g) => !g.cut)];
-  const cutN = BANG_GIA.filter((g) => g.cut).length || BANG_GIA.length;
-  const pick = Array.from({ length: N }, (_, i) => order[(day * N + i) % cutN]);
+  // bó có pin (vd. bó có video xoay của tiệm) luôn đứng đầu; còn lại xoay vòng theo ngày
+  const pins = BANG_GIA.filter((g) => g.pin), rest = BANG_GIA.filter((g) => !g.pin), M = N - pins.length;
+  const order = [...rest.filter((g) => g.cut), ...rest.filter((g) => !g.cut)];
+  const cutN = rest.filter((g) => g.cut).length || rest.length;
+  const pick = [...pins, ...Array.from({ length: M }, (_, i) => order[(day * M + i) % cutN])];
+  const hasReal = (g) => fs.existsSync(path.join(ROOT, `assets/img/gia/${g.id}-800.webp`));
   // Không đưa giá chi tiết ra trang: chỉ số tầm giá (0…5) để lọc theo mốc, khách hỏi giá qua Zalo
   const tier = (v) => v == null ? null : Math.max(0, PRICE_STOPS.filter((x, i) => i === 0 || v >= x).length - 1);
   const tierLab = (v) => { const t = tier(v), n = PRICE_STOPS.length; return t == null ? 'Mẫu mới' : t === 0 ? `Tầm dưới ${PRICE_STOPS[1]}k` : t === n - 1 ? `Tầm từ ${PRICE_STOPS[n - 1]}k` : `Tầm ${PRICE_STOPS[t]}k – ${PRICE_STOPS[t + 1]}k`; };
-  const pool = BANG_GIA.map((g) => [g.id, g.name, tier(g.price), g.note || '', g.cut ? 1 : 0, 0]);
+  const pool = BANG_GIA.map((g) => [g.id, g.name, tier(g.price), g.note || '', g.cut ? 1 : 0, g.vid ? 1 : 0, g.pin ? 1 : 0, hasReal(g) ? 1 : 0]);
   const hasNew = BANG_GIA.some((g) => g.price == null);
   const zmsg = (g) => `Mình muốn hỏi giá mẫu “${g.name}” trên web Quỳnh Như Florist. Mình tặng…, cần ngày…`;
   const src = (g, w) => g.cut ? `/assets/img/gia-cut/${g.id}-${w}.webp?v=${IMGV}` : `/assets/img/gia/${g.id}-${w}.webp?v=${IMGV}`;
@@ -666,7 +669,8 @@ const SHOWCASE = BANG_GIA.length >= 4 ? (() => {
     <p class="show__cnt" aria-live="polite">4 bó hôm nay · đổi mỗi ngày</p>
   </div>
   <div class="show__main">
-    <figure class="show__stage${g0.cut ? '' : ' is-photo'}" data-id="${g0.id}" data-spin="0">
+    <figure class="show__stage${g0.cut ? '' : ' is-photo'}${g0.vid ? ' is-vid' : ''}" data-id="${g0.id}" data-spin="0" data-vid="${g0.vid ? 1 : 0}">
+      <video class="show__vid" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"${g0.vid ? ` poster="/assets/video/xoay/${g0.id}.webp?v=${IMGV}"` : ''}></video>
       <div class="show__pod" aria-hidden="true"><span class="show__disc"></span></div>
       <span class="show__lens" aria-hidden="true"></span>
       <span class="show__hint" aria-hidden="true">Kéo để xoay · rê chuột hoặc giữ ngón tay để phóng to</span>
@@ -675,8 +679,8 @@ const SHOWCASE = BANG_GIA.length >= 4 ? (() => {
         <span class="show__acts"><a class="show__z" href="${C.ZALO_URL}" target="_blank" rel="noopener" data-zmsg="${esc(zmsg(g0))}">Hỏi mẫu này qua Zalo</a><a class="show__more" href="/san-pham/">Xem tất cả mẫu</a></span></figcaption>
     </figure>
     <div class="show__side">
-      <figure class="show__ph"><img class="show__real" src="/assets/img/gia/${g0.id}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Ảnh thật</figcaption></figure>
-      <figure class="show__ph show__ph--zoom"><img class="show__zoom" src="/assets/img/gia/${g0.id}-800.webp?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Cận chi tiết</figcaption></figure>
+      <figure class="show__ph"><img class="show__real" src="${hasReal(g0) ? `/assets/img/gia/${g0.id}-800.webp` : `/assets/video/xoay/${g0.id}-a.webp`}?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>${hasReal(g0) ? 'Ảnh thật' : 'Mặt trước'}</figcaption></figure>
+      <figure class="show__ph show__ph--zoom"><img class="show__zoom" src="${hasReal(g0) ? `/assets/img/gia/${g0.id}-800.webp` : `/assets/video/xoay/${g0.id}-b.webp`}?v=${IMGV}" width="800" height="1000" alt="" loading="lazy" decoding="async"><figcaption>Cận chi tiết</figcaption></figure>
     </div>
   </div>
   <ul class="show__grid" role="tablist" aria-label="Chọn mẫu">${pick.map(tile).join('')}</ul>
